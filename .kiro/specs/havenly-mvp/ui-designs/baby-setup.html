@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Havenly - Baby Setup</title>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#a8c2b5", // Sage green - consistent across all pages
+                        "primary-hover": "#97b3a4",
+                        "background-light": "#FAF9F7", // Warm off-white - consistent
+                        "background-dark": "#171b19",
+                        "surface-light": "#ffffff", // White for surface elements
+                        "surface-dark": "#3c5165", // Darker surface for dark mode
+                        "text-main": "#4A4A4A", // Soft dark grey - consistent
+                        "text-muted": "#757575", // Consistent muted text
+                        "progress-bg-light": "#e0e7eb", // Progress bar background
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem", 
+                        "lg": "1.5rem",
+                        "xl": "2rem", 
+                        "2xl": "3rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        "soft": "0 4px 20px -2px rgba(168, 194, 181, 0.08)",
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-main antialiased transition-colors duration-200">
+    <div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+        <!-- Header -->
+        <header class="flex items-center justify-between px-6 py-4 md:px-10 lg:px-40">
+            <div class="flex items-center gap-2 text-text-main dark:text-white">
+                <div class="size-8 flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined" style="font-size: 32px;">spa</span>
+                </div>
+                <h2 class="text-xl font-bold tracking-tight">Havenly</h2>
+            </div>
+            <div class="hidden md:flex items-center gap-2 text-sm font-medium text-text-muted dark:text-stone-400">
+                <span class="text-primary">Step 1</span>
+                <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+                <span>Setup</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex flex-1 flex-col items-center px-4 pb-10 pt-2 md:px-6">
+            <div class="w-full max-w-[560px] flex flex-col gap-8">
+                <!-- Progress Bar -->
+                <div class="w-full">
+                    <div class="mb-2 flex justify-between text-xs font-medium text-text-muted dark:text-stone-400">
+                        <span>Just starting</span>
+                        <span>1 of 3</span>
+                    </div>
+                    <div class="h-2 w-full overflow-hidden rounded-full bg-progress-bg-light dark:bg-stone-700">
+                        <div class="h-full w-[33%] rounded-full bg-primary transition-all duration-500 ease-out"></div>
+                    </div>
+                </div>
+
+                <!-- Header Text -->
+                <div class="text-center space-y-3">
+                    <h1 class="text-3xl md:text-[32px] font-bold leading-tight tracking-tight text-text-main dark:text-white">
+                        Tell us a little about your baby
+                    </h1>
+                    <p class="text-base md:text-[17px] text-text-muted dark:text-stone-300 font-normal">
+                        Just the basics — you can change this anytime.
+                    </p>
+                </div>
+
+                <!-- Form Fields -->
+                <div class="flex flex-col gap-8">
+                    <!-- Baby Name Field -->
+                    <div class="flex flex-col gap-3 group">
+                        <label class="text-lg font-semibold text-text-main dark:text-white pl-1" for="babyname">
+                            What do you call your baby?
+                        </label>
+                        <div class="relative">
+                            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-text-muted">
+                                <span class="material-symbols-outlined">badge</span>
+                            </div>
+                            <input class="w-full rounded-lg border-0 bg-surface-light dark:bg-surface-dark py-4 pl-12 pr-4 text-lg text-text-main dark:text-white shadow-soft placeholder:text-text-muted focus:ring-2 focus:ring-primary/50" 
+                                   id="babyname" 
+                                   placeholder="Baby's name (Optional)" 
+                                   type="text"/>
+                        </div>
+                        <p class="text-sm text-text-muted dark:text-stone-500 pl-1">
+                            This helps us speak more gently with you. (Optional — you can add this later)
+                        </p>
+                    </div>
+
+                    <!-- Birth Date Field -->
+                    <div class="flex flex-col gap-3 group">
+                        <label class="text-lg font-semibold text-text-main dark:text-white pl-1" for="birthdate">
+                            When was your baby born?
+                        </label>
+                        <div class="relative">
+                            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-text-muted">
+                                <span class="material-symbols-outlined">calendar_today</span>
+                            </div>
+                            <input class="w-full rounded-lg border-0 bg-surface-light dark:bg-surface-dark py-4 pl-12 pr-4 text-lg text-text-main dark:text-white shadow-soft placeholder:text-text-muted focus:ring-2 focus:ring-primary/50 cursor-pointer" 
+                                   id="birthdate" 
+                                   placeholder="Select date" 
+                                   type="date"/>
+                        </div>
+                        <p class="text-sm text-text-muted dark:text-stone-500 pl-1">
+                            We use this to personalize your reassurance and guidance.
+                        </p>
+                    </div>
+
+                    <!-- Feeding Type Selection -->
+                    <div class="flex flex-col gap-4">
+                        <label class="text-lg font-semibold text-text-main dark:text-white pl-1">
+                            How are you feeding right now?
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <!-- Breast Option (Selected by default) -->
+                            <button class="relative flex flex-col items-center justify-center gap-3 rounded-xl border-2 border-primary bg-primary/5 p-6 shadow-sm transition-all hover:shadow-md focus:outline-none ring-offset-2 focus:ring-2 focus:ring-primary" 
+                                    data-feeding-type="breast">
+                                <div class="flex size-12 items-center justify-center rounded-full bg-white dark:bg-surface-dark text-primary shadow-sm">
+                                    <span class="material-symbols-outlined text-3xl">spa</span>
+                                </div>
+                                <span class="font-semibold text-primary">Breast</span>
+                                <div class="absolute top-3 right-3 text-primary">
+                                    <span class="material-symbols-outlined text-xl font-bold">check_circle</span>
+                                </div>
+                            </button>
+
+                            <!-- Formula Option -->
+                            <button class="group flex flex-col items-center justify-center gap-3 rounded-xl border border-transparent bg-surface-light dark:bg-surface-dark p-6 shadow-soft transition-all hover:bg-white hover:shadow-md focus:outline-none ring-offset-2 focus:ring-2 focus:ring-primary/50" 
+                                    data-feeding-type="formula">
+                                <div class="flex size-12 items-center justify-center rounded-full bg-[#e0e7eb] dark:bg-stone-700 text-text-muted group-hover:text-primary transition-colors">
+                                    <span class="material-symbols-outlined text-3xl">water_bottle</span>
+                                </div>
+                                <span class="font-semibold text-text-main dark:text-white group-hover:text-primary transition-colors">Formula</span>
+                            </button>
+
+                            <!-- Mixed Option -->
+                            <button class="group flex flex-col items-center justify-center gap-3 rounded-xl border border-transparent bg-surface-light dark:bg-surface-dark p-6 shadow-soft transition-all hover:bg-white hover:shadow-md focus:outline-none ring-offset-2 focus:ring-2 focus:ring-primary/50" 
+                                    data-feeding-type="mixed">
+                                <div class="flex size-12 items-center justify-center rounded-full bg-[#e0e7eb] dark:bg-stone-700 text-text-muted group-hover:text-primary transition-colors">
+                                    <span class="material-symbols-outlined text-3xl">restaurant</span>
+                                </div>
+                                <span class="font-semibold text-text-main dark:text-white group-hover:text-primary transition-colors">Mixed</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Partner Sharing Section -->
+                    <div class="flex flex-col gap-3 rounded-2xl bg-[#f8fcfc] dark:bg-surface-dark p-6 border border-transparent dark:border-stone-700">
+                        <div class="flex items-center gap-3">
+                            <div class="flex items-center justify-center rounded-full bg-white dark:bg-stone-600 p-2 text-primary shadow-sm">
+                                <span class="material-symbols-outlined">favorite</span>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-base font-bold text-text-main dark:text-white">Share the load</h3>
+                                <p class="text-sm text-text-muted dark:text-stone-400">Invite a partner to join (Optional)</p>
+                            </div>
+                        </div>
+                        <div class="mt-2">
+                            <div class="relative">
+                                <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-text-muted">
+                                    <span class="material-symbols-outlined">mail</span>
+                                </div>
+                                <input class="w-full rounded-lg border-0 bg-white dark:bg-stone-800 py-3.5 pl-12 pr-4 text-base text-text-main dark:text-white shadow-sm placeholder:text-text-muted focus:ring-2 focus:ring-primary/50" 
+                                       placeholder="Partner's email address" 
+                                       type="email"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Continue Button -->
+                <div class="mt-4 pb-8">
+                    <button class="w-full rounded-full bg-primary hover:bg-primary-hover text-white font-bold text-lg py-4 shadow-lg shadow-primary/30 dark:shadow-none transition-all transform active:scale-[0.98] flex items-center justify-center gap-2">
+                        <span>Continue</span>
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </button>
+                    <p class="mt-4 text-center text-sm text-text-muted dark:text-stone-500">
+                        You're doing great. We'll handle the rest.
+                    </p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Feeding type selection
+        document.querySelectorAll('[data-feeding-type]').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove selection from all buttons
+                document.querySelectorAll('[data-feeding-type]').forEach(btn => {
+                    btn.classList.remove('border-primary', 'bg-primary/5');
+                    btn.classList.add('border-transparent', 'bg-surface-light', 'dark:bg-surface-dark');
+                    const checkIcon = btn.querySelector('.absolute');
+                    if (checkIcon) checkIcon.remove();
+                });
+                
+                // Add selection to clicked button
+                this.classList.remove('border-transparent', 'bg-surface-light', 'dark:bg-surface-dark');
+                this.classList.add('border-primary', 'bg-primary/5');
+                
+                // Add check icon
+                const checkIcon = document.createElement('div');
+                checkIcon.className = 'absolute top-3 right-3 text-primary';
+                checkIcon.innerHTML = '<span class="material-symbols-outlined text-xl font-bold">check_circle</span>';
+                this.appendChild(checkIcon);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "name": "Havenly - Parenting Reassurance",
+  "short_name": "Havenly",
+  "description": "AI-powered reassurance for first-time parents. Track your baby's activities and get gentle, personalized support.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF9F7",
+  "theme_color": "#a8c2b5",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": ["health", "lifestyle", "medical"],
+  "shortcuts": [
+    {
+      "name": "Log Feed",
+      "short_name": "Feed",
+      "description": "Quickly log a feeding",
+      "url": "/dashboard?action=feed"
+    },
+    {
+      "name": "Get Reassurance",
+      "short_name": "Reassure",
+      "description": "Get AI-powered reassurance",
+      "url": "/reassurance?generate=true"
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
+}
