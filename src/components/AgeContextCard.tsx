@@ -17,11 +17,11 @@ interface AgeContextResponse {
 
 /**
  * AgeContextCard - Passive, zero-input, age-based reassurance component
- * 
+ *
  * This component displays calming, age-appropriate content based solely on
  * the baby's birth date. It requires NO user interaction and is designed
  * to feel reassuring and orienting, never instructional or evaluative.
- * 
+ *
  * Placement: Below the primary CTAs on the dashboard
  * Content: Probabilistic language that normalizes variability
  */
@@ -37,7 +37,7 @@ export function AgeContextCard() {
         setError(null);
 
         const response = await fetch("/api/age-context");
-        
+
         if (!response.ok) {
           // Silently fail - this is passive content, not critical
           setIsLoading(false);
@@ -45,7 +45,7 @@ export function AgeContextCard() {
         }
 
         const data: AgeContextResponse = await response.json();
-        
+
         if (data.success && data.ageContext) {
           setAgeContext(data.ageContext);
         }

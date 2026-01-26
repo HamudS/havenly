@@ -31,7 +31,7 @@ export function CategorySelectionModal({
     (category: MomentCategory) => {
       onSelectCategory(category);
     },
-    [onSelectCategory]
+    [onSelectCategory],
   );
 
   const handleBackdropClick = useCallback(
@@ -40,22 +40,22 @@ export function CategorySelectionModal({
         onClose();
       }
     },
-    [onClose]
+    [onClose],
   );
 
   // Handle escape key to close modal
   useEffect(() => {
     if (!isOpen) return;
-    
+
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         onClose();
       }
     };
-    
+
     document.addEventListener("keydown", handleEscape);
     document.body.style.overflow = "hidden";
-    
+
     return () => {
       document.removeEventListener("keydown", handleEscape);
       document.body.style.overflow = "";

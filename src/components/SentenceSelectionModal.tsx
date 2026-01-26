@@ -48,7 +48,9 @@ export function SentenceSelectionModal({
         setSentences(data.sentences || []);
       } catch (err) {
         console.error("Error fetching sentences:", err);
-        setError(err instanceof Error ? err.message : "Failed to load sentences");
+        setError(
+          err instanceof Error ? err.message : "Failed to load sentences",
+        );
       } finally {
         setIsLoading(false);
       }
@@ -61,7 +63,7 @@ export function SentenceSelectionModal({
     (sentence: PresetSentence) => {
       onSelectSentence(sentence);
     },
-    [onSelectSentence]
+    [onSelectSentence],
   );
 
   const handleBackdropClick = useCallback(
@@ -70,22 +72,22 @@ export function SentenceSelectionModal({
         onClose();
       }
     },
-    [onClose]
+    [onClose],
   );
 
   // Handle escape key to close modal
   useEffect(() => {
     if (!isOpen) return;
-    
+
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         onClose();
       }
     };
-    
+
     document.addEventListener("keydown", handleEscape);
     document.body.style.overflow = "hidden";
-    
+
     return () => {
       document.removeEventListener("keydown", handleEscape);
       document.body.style.overflow = "";
@@ -180,7 +182,10 @@ export function SentenceSelectionModal({
         {!isLoading && !error && sentences.length === 0 && (
           <div className="text-center py-8">
             <div className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4 bg-[#a8c2b5]/10 dark:bg-[#a8c2b5]/20">
-              <span className="material-symbols-outlined text-[#a8c2b5]" style={{ fontSize: "24px" }}>
+              <span
+                className="material-symbols-outlined text-[#a8c2b5]"
+                style={{ fontSize: "24px" }}
+              >
                 edit_note
               </span>
             </div>

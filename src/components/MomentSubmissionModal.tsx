@@ -45,16 +45,16 @@ export function MomentSubmissionModal({
   // Handle escape key to close modal (when not submitting)
   useEffect(() => {
     if (!isOpen) return;
-    
+
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === "Escape" && !createMomentMutation.isPending) {
         onClose();
       }
     };
-    
+
     document.addEventListener("keydown", handleEscape);
     document.body.style.overflow = "hidden";
-    
+
     return () => {
       document.removeEventListener("keydown", handleEscape);
       document.body.style.overflow = "";
@@ -90,9 +90,18 @@ export function MomentSubmissionModal({
           console.error("Failed to create moment:", error);
           // Error will be shown in the UI via mutation state
         },
-      }
+      },
     );
-  }, [category, babyId, text, presetId, createMomentMutation, onClose, onSuccess, router]);
+  }, [
+    category,
+    babyId,
+    text,
+    presetId,
+    createMomentMutation,
+    onClose,
+    onSuccess,
+    router,
+  ]);
 
   const handleBackdropClick = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
@@ -100,7 +109,7 @@ export function MomentSubmissionModal({
         onClose();
       }
     },
-    [onClose, createMomentMutation.isPending]
+    [onClose, createMomentMutation.isPending],
   );
 
   if (!isOpen || !category) return null;
@@ -166,7 +175,8 @@ export function MomentSubmissionModal({
         {createMomentMutation.isError && (
           <div className="mb-4 p-4 rounded-xl bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800">
             <p className="text-sm text-red-600 dark:text-red-400">
-              {createMomentMutation.error?.message || "Failed to save moment. Please try again."}
+              {createMomentMutation.error?.message ||
+                "Failed to save moment. Please try again."}
             </p>
           </div>
         )}

@@ -63,7 +63,11 @@ function ReassuranceContent() {
     async (
       generate: boolean = false,
       secondary: boolean = false,
-      momentContext?: { category?: string; textSnapshot?: string; momentId?: string },
+      momentContext?: {
+        category?: string;
+        textSnapshot?: string;
+        momentId?: string;
+      },
     ) => {
       setLoading(true);
       setError(null);
@@ -116,22 +120,24 @@ function ReassuranceContent() {
     const urlText = searchParams.get("text");
     const urlShouldGenerate = searchParams.get("generate") === "true";
     const urlIsSecondary = searchParams.get("secondary") === "true";
-    
+
     // Reset if this is a new moment (different momentId)
     if (urlMomentId && urlMomentId !== lastMomentIdRef.current) {
       hasFetchedRef.current = false;
       lastMomentIdRef.current = urlMomentId;
     }
-    
+
     // If we already fetched for this moment, don't fetch again
     if (hasFetchedRef.current) {
       return;
     }
-    
+
     hasFetchedRef.current = true;
 
     // Build moment context directly from URL params (no need to fetch!)
-    let momentContext: { category?: string; textSnapshot?: string; momentId?: string } | undefined;
+    let momentContext:
+      | { category?: string; textSnapshot?: string; momentId?: string }
+      | undefined;
     if (urlCategory && urlText) {
       momentContext = {
         category: urlCategory,
@@ -144,18 +150,20 @@ function ReassuranceContent() {
     const shouldGenerateFresh = urlShouldGenerate || !!momentContext;
 
     // Call fetch with the moment context directly
-    fetchReassurance(shouldGenerateFresh, urlIsSecondary, momentContext).then(() => {
-      // Clear the params from URL AFTER fetch completes to prevent regeneration on reload
-      if (typeof window !== "undefined") {
-        const url = new URL(window.location.href);
-        url.searchParams.delete("generate");
-        url.searchParams.delete("secondary");
-        url.searchParams.delete("momentId");
-        url.searchParams.delete("category");
-        url.searchParams.delete("text");
-        window.history.replaceState({}, "", url.pathname);
-      }
-    });
+    fetchReassurance(shouldGenerateFresh, urlIsSecondary, momentContext).then(
+      () => {
+        // Clear the params from URL AFTER fetch completes to prevent regeneration on reload
+        if (typeof window !== "undefined") {
+          const url = new URL(window.location.href);
+          url.searchParams.delete("generate");
+          url.searchParams.delete("secondary");
+          url.searchParams.delete("momentId");
+          url.searchParams.delete("category");
+          url.searchParams.delete("text");
+          window.history.replaceState({}, "", url.pathname);
+        }
+      },
+    );
   }, [fetchReassurance, searchParams]);
 
   const toggleSection = (section: string) => {

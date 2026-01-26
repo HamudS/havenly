@@ -4,11 +4,11 @@ import { DatabaseService } from "@/lib/database";
 
 /**
  * GET /api/age-context
- * 
+ *
  * Fetches the appropriate age-based reassurance content for the user's baby.
  * This is passive content that requires no user input - it simply uses
  * the baby's birth date to calculate age and return calming, age-appropriate content.
- * 
+ *
  * The content is static and can be cached safely.
  */
 export async function GET() {
@@ -24,7 +24,7 @@ export async function GET() {
     if (authError || !user) {
       return NextResponse.json(
         { error: "Authentication required" },
-        { status: 401 }
+        { status: 401 },
       );
     }
 
@@ -34,7 +34,7 @@ export async function GET() {
     if (babyProfiles.length === 0) {
       return NextResponse.json(
         { error: "No baby profile found" },
-        { status: 404 }
+        { status: 404 },
       );
     }
 
@@ -45,7 +45,7 @@ export async function GET() {
     const now = new Date();
     const birthDate = new Date(baby.birthDate);
     const ageInDays = Math.floor(
-      (now.getTime() - birthDate.getTime()) / (1000 * 60 * 60 * 24)
+      (now.getTime() - birthDate.getTime()) / (1000 * 60 * 60 * 24),
     );
 
     // Ensure non-negative age (handle future birth dates gracefully)
@@ -78,7 +78,7 @@ export async function GET() {
       console.error("Error fetching age context:", contextError);
       return NextResponse.json(
         { error: "Failed to fetch age context" },
-        { status: 500 }
+        { status: 500 },
       );
     }
 
@@ -96,7 +96,7 @@ export async function GET() {
     console.error("Unexpected error in GET /api/age-context:", error);
     return NextResponse.json(
       { error: "Internal server error" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
