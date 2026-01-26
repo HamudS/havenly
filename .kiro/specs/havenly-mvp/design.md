@@ -2,7 +2,9 @@
 
 ## Overview
 
-Havenly is a web-based AI-powered reassurance application designed to reduce anxiety in first-time parents through gentle event logging and contextual emotional support. The system prioritizes emotional regulation over data analysis, using a minimal logging interface combined with intelligent pattern recognition to provide calming, age-appropriate reassurance.
+Havenly is a web-based moment-based reassurance capture tool designed to reduce anxiety in first-time parents through pre-written sentence selection and immediate contextual emotional support. The system prioritizes emotional regulation over data analysis, using a minimal moment capture interface combined with intelligent AI reassurance to provide calming, age-appropriate support.
+
+The core philosophy: **One moment → One reassurance**. Parents might log once per day, once every few days, or only during rough moments—and that's perfect.
 
 The core architecture follows a mobile-first, server-side approach using Next.js with TypeScript, Supabase for data management, and server-side AI processing to ensure security and performance while maintaining the calming user experience that defines Havenly.
 
@@ -15,18 +17,23 @@ graph TB
     A[Landing Page] --> B[Magic Link Auth]
     B --> C[Baby Setup]
     C --> D[Home Dashboard]
-    D --> E[Event Logging]
-    D --> F[AI Reassurance]
-    D --> G[History View]
+    D --> E[Moment Capture]
+    D --> F[Secondary Reassurance]
     
-    E --> H[Supabase Database]
-    F --> I[Server-side AI]
-    I --> H
+    E --> G[Category Selection]
+    G --> H[Sentence Selection]
+    H --> I[Submit/Edit]
+    I --> J[AI Reassurance]
+    
+    F --> J
+    J --> K[Supabase Database]
+    
+    D --> L[History View]
+    L --> K
     
     subgraph "Core Data Flow"
-        H --> J[Pattern Analysis]
-        J --> I
-        I --> F
+        K --> M[Context Provider]
+        M --> J
     end
 ```
 
@@ -36,7 +43,7 @@ graph TB
 - **Backend**: Next.js API routes with server-side rendering
 - **Database**: Supabase (PostgreSQL) with real-time subscriptions
 - **Authentication**: Supabase Auth with magic link email authentication
-- **AI Processing**: Server-side API calls (OpenAI/Anthropic) with response caching
+- **AI Processing**: Server-side API calls (OpenAI/Anthropic) with minimal caching
 - **Styling**: Tailwind CSS with custom design system for calming aesthetics
 
 ### Deployment Architecture
@@ -60,22 +67,31 @@ graph TB
 - **BabyProfile**: Display and edit baby information
 - **SharedAccess**: Multi-parent access to single baby profile
 
-#### 3. Event Logging Interface
-- **HomeScreen**: Primary logging interface with one-tap buttons
-- **EventLogger**: Handles feed, nap start/end, cry logging
-- **StateTracker**: Manages active nap states and visual indicators
-- **LoggingButtons**: Large, one-handed accessible buttons with calming design
+#### 3. Moment Capture Interface
+- **HomeScreen**: Primary interface with "What just happened?" CTA
+- **CategoryGrid**: Four moment categories (feeding, sleep, crying, uncertain)
+- **SentenceBottomSheet**: Modal with 5-7 pre-written sentences per category
+- **MomentInput**: Editable text field (optional editing)
+- **SubmitButton**: One-tap submission
 
-#### 4. AI Reassurance System
-- **ReassuranceEngine**: Processes events and generates contextual responses with time-of-day awareness
-- **PatternAnalyzer**: Identifies qualitative patterns (e.g. “frequent”, “short”, “clustered”) without calculating averages, distributions, or numerical comparisons.
-- **ResponseGenerator**: Creates maternal, calming AI responses with moment-of-use context (morning/evening/night)
-- **ContextProvider**: Supplies baby age, historical context, and time-of-day bucket to AI
-- **CacheManager**: Prevents verbatim response reuse across different days (caching only for error recovery)
+#### 4. Pre-Written Sentence Library
+- **SentenceProvider**: Manages sentence library for each category
+- **SentenceCard**: Tappable sentence selection component
+- **Categories**:
+  - **Feeding**: "Feeding felt harder than usual today", "I'm not sure if my baby is eating enough", "Breastfeeding is painful", "My baby seems fussy after feeding", "I'm worried about feeding schedules"
+  - **Sleep**: "My baby didn't nap when I expected", "The nap was much shorter than usual", "Getting to sleep felt hard today", "Sleep feels inconsistent lately", "I'm not sure if this is okay"
+  - **Crying**: "The crying feels overwhelming", "I don't know why my baby is crying", "Nothing seems to help", "I feel helpless when my baby cries", "The crying lasted longer than usual"
+  - **Uncertain**: "Something feels off but I can't explain it", "I'm worried but don't know why", "Today just feels hard", "I don't know if I'm doing this right", "I need reassurance"
 
-#### 5. History and Review
-- **HistoryView**: Simple chronological event display
-- **EventList**: Clean, non-analytical presentation of past events
+#### 5. AI Reassurance System
+- **ReassuranceEngine**: Processes moments and generates contextual responses
+- **ContextProvider**: Supplies baby age, moment category, selected sentence, and time of day to AI
+- **ResponseGenerator**: Creates maternal, calming AI responses
+- **CacheManager**: Minimal caching (error recovery only, never verbatim reuse)
+
+#### 6. History and Review
+- **HistoryView**: Simple chronological moment display
+- **MomentCard**: Clean presentation of past moments with category and text
 - **EmptyStates**: Gentle guidance for new users with minimal data
 
 ### Interface Specifications
@@ -101,75 +117,78 @@ graph TB
 - **Border Radius**: 1rem default, 2rem for cards, 3rem for hero elements
 - **Shadows**: Soft, low-opacity shadows using primary color
 - **Spacing**: Generous padding (6-8 units), comfortable gaps (4-6 units)
-- **Touch Targets**: Minimum 44px height, 160px height for main logging buttons
+- **Touch Targets**: Minimum 44px height, 160px height for main action buttons
 - **Transitions**: 200-300ms duration, ease-out timing
 
 #### Page-Specific UI Components
 
-#### Page-Specific UI Components
-
-**Landing Page** (`landing-page.html`):
-- Hero section with maternal imagery and core promise: "We help you understand what's common for your baby"
-- Three-column feature grid: One-Tap Logging, Age-Appropriate Reassurance, Gentle Support
+**Landing Page**:
+- Hero section with maternal imagery and core promise: "We help you make sense of moments"
+- Three-column feature grid: Moment Capture, Immediate Reassurance, Gentle Support
 - Sage green CTA button: "Join early access" with soft shadow
 - Trust indicators: "Privacy first • Not medical advice"
-- Consistent sage green spa icon for branding
 - Warm, inviting copy that reduces anxiety from first interaction
 
-**Authentication Page** (`auth-page.html`):
+**Authentication Page**:
 - Floating sage green background elements with gentle animation
 - Centered card with backdrop blur effect
 - "Let's get you settled" - maternal, welcoming headline
-- Google OAuth button with clean styling
 - Email magic link form with sage green focus states
 - "We'll take this one step at a time" - anxiety-reducing messaging
-- Footer links for Privacy, Terms, Help
 
-**Baby Setup Page** (`baby-setup.html`):
+**Baby Setup Page**:
 - Progress indicator: "1 of 3" with visual progress bar
 - "Tell us a little about your baby" - gentle, non-demanding headline
 - Optional name field with helper text: "This helps us speak more gently with you"
 - Required birth date picker with calendar icon
 - Three feeding type options: Breast (default selected), Formula, Mixed
-- Visual selection states with check icons and sage green borders
 - Partner sharing section with heart icon: "Share the load"
 - Encouraging completion: "You're doing great. We'll handle the rest."
 
-**Home Dashboard** (`home-dashboard.html`):
-- Welcome message: "Let's look at today together"
-- Supportive subtext: "You're doing your best — we'll help you make sense of it"
-- 2x2 grid of large logging buttons (160px height):
-  - Feed (child_care icon)
-  - Nap start (bedtime icon)
-  - Nap end (wb_sunny icon)
-  - Cry (sentiment_dissatisfied icon)
-- Active nap state indicator (hidden by default, shown when nap active)
-- Primary action button: "Is today normal?" with nightlight icon
-- Recent activity timeline with color-coded icons and timestamps
+**Home Dashboard**:
+- Welcome message: "What just happened?"
+- Supportive subtext: "We're here to help you make sense of it"
+- Primary action button: "What just happened?" (large, prominent)
+- Secondary action button: "Is today okay?" (smaller, below primary)
+- Recent moments timeline with category icons and timestamps
 - Empty state guidance for new users with heart icon
 
-**Reassurance Page** (`reassurance-page.html`):
+**Category Selection Modal**:
+- Bottom sheet with four category cards
+- Each card: emoji icon + category name
+- 🍼 Feeding moment
+- 😴 Sleep / nap moment
+- 😢 Crying / fussiness
+- 🌱 Something feels off / I'm unsure
+- Gentle close button (no pressure)
+
+**Sentence Selection Bottom Sheet**:
+- Category header with icon
+- 5-7 tappable sentence cards
+- Each sentence in first-person, validating language
+- Tap to select → text appears in input field
+- "Or write your own" option (minimal, not prominent)
+- Submit button becomes active after selection
+
+**Reassurance Page**:
 - Header with back navigation and user context (name, baby age)
 - "All is well" indicator with animated heart icon
 - Main reassurance message with age-specific context
-- Calming language: "Take a deep breath. Your baby is developing exactly as expected"
+- Calming language: "Take a deep breath. This is common for babies at this age"
 - Expandable "Why is this happening?" section with detailed explanation
-- Single gentle suggestion card with supporting image
-- Action button: "View Swaddle Guide" (non-overwhelming)
-- Final affirmation: "Nothing here looks concerning. You're doing a great job."
+- Single gentle suggestion card (optional)
+- Final affirmation: "You're doing a great job."
 
-**History/Log Page** (`history-log.html`):
-- Date-based header: "Today, Oct 24" with "Your day so far"
-- Gentle subtitle: "A gentle look at your baby's milestones"
-- Chronological event cards with:
-  - Color-coded icons (sleep: lavender, feed: blush, cry: mint)
-  - Event type and timestamp
-  - Brief, non-analytical descriptions
-  - Hover states with sage green accents
-- Day separator: "Start of day" with subtle line
-- Floating add button for quick event logging
-- Empty state with encouraging message about gradual data building
+**History/Log Page**:
+- Date-based header: "Your moments"
+- Gentle subtitle: "A gentle look at your experiences"
+- Chronological moment cards with:
+  - Category icon and color
+  - Selected sentence or edited text
+  - Timestamp
+  - Brief reassurance summary
 - No charts, graphs, or analytical displays anywhere
+- Empty state with encouraging message
 
 #### API Endpoints
 
@@ -184,19 +203,16 @@ GET /api/baby/profile
 PUT /api/baby/profile
 POST /api/baby/share
 
-// Event Logging
-POST /api/events/feed
-POST /api/events/nap-start
-POST /api/events/nap-end
-POST /api/events/cry
-GET /api/events/current-state
+// Moment Logging
+POST /api/moments/create
+GET /api/moments/history
 
 // AI Reassurance
 POST /api/reassurance/generate
-GET /api/reassurance/history
+POST /api/reassurance/secondary  // "Is today okay?" without moment
 
-// History
-GET /api/events/history
+// Sentence Library
+GET /api/sentences/[category]
 ```
 
 #### Component Props Interface
@@ -210,13 +226,21 @@ interface BabyProfile {
   createdAt: Date;
 }
 
-interface EventLog {
+interface MomentLog {
   id: string;
   babyId: string;
-  type: 'feed' | 'nap_start' | 'nap_end' | 'cry';
-  timestamp: Date;
-  duration?: number; // for completed naps
   userId: string;
+  category: 'feed' | 'sleep' | 'cry' | 'uncertain';
+  presetId?: string;  // reference to selected sentence
+  textSnapshot: string;  // actual text (preset or edited)
+  timestamp: Date;
+}
+
+interface PresetSentence {
+  id: string;
+  category: 'feed' | 'sleep' | 'cry' | 'uncertain';
+  text: string;
+  order: number;
 }
 
 interface ReassuranceResponse {
@@ -225,8 +249,8 @@ interface ReassuranceResponse {
   timestamp: Date;
   context: {
     babyAge: number;
-    recentEvents: EventLog[];
-    patterns: PatternSummary;
+    momentCategory?: string;
+    momentText?: string;
     timeOfDay: 'morning' | 'afternoon' | 'evening' | 'night';
   };
 }
@@ -270,46 +294,59 @@ CREATE TABLE baby_access (
 );
 ```
 
-#### Events Table
+#### Moments Table
 ```sql
-CREATE TABLE events (
+CREATE TABLE moments (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   baby_id UUID REFERENCES babies(id) ON DELETE CASCADE,
   user_id UUID REFERENCES users(id) ON DELETE CASCADE,
-  event_type TEXT NOT NULL CHECK (event_type IN ('feed', 'nap_start', 'nap_end', 'cry')),
+  category TEXT NOT NULL CHECK (category IN ('feed', 'sleep', 'cry', 'uncertain')),
+  preset_id TEXT,  -- reference to preset sentence
+  text_snapshot TEXT NOT NULL,  -- actual text submitted
   timestamp TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
-  duration_minutes INTEGER, -- for completed naps
-  metadata JSONB DEFAULT '{}',
   created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
 ```
 
-#### Reassurance History Table (Optional for MVP)
+#### Preset Sentences Table
+```sql
+CREATE TABLE preset_sentences (
+  id TEXT PRIMARY KEY,
+  category TEXT NOT NULL CHECK (category IN ('feed', 'sleep', 'cry', 'uncertain')),
+  text TEXT NOT NULL,
+  display_order INTEGER NOT NULL,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+```
+
+#### Reassurance Metadata Table (Optional for MVP)
 ```sql
 CREATE TABLE reassurance_metadata (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   baby_id UUID REFERENCES babies(id) ON DELETE CASCADE,
   user_id UUID REFERENCES users(id) ON DELETE CASCADE,
-  input_hash TEXT NOT NULL, -- hash of context, not full content
+  moment_id UUID REFERENCES moments(id) ON DELETE CASCADE,
   created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
 ```
 
 ### Data Access Patterns
 
-#### Event Logging Flow
-1. User taps logging button → Immediate UI feedback
-2. Event stored in database with timestamp
-3. Real-time update to shared parents (if applicable)
-4. State tracking updated (for nap management)
+#### Moment Capture Flow
+1. User taps "What just happened?" → Category modal opens
+2. User selects category → Sentence bottom sheet opens
+3. User taps sentence → Text populates input field
+4. User submits (or optionally edits) → Moment stored in database
+5. AI generates reassurance immediately
+6. Real-time update to shared parents (if applicable)
 
 #### Reassurance Generation Flow
-1. User requests reassurance → Loading state with calming message
-2. System retrieves recent events and baby context
-3. Pattern analysis performed (focusing on reassuring insights)
-4. AI generates response with maternal tone and time-of-day context
-5. Response displayed (cached only for error recovery, never reused verbatim across different days)
-6. Minimal interaction metadata logged for future context
+1. User submits moment → Loading state with calming message
+2. System retrieves baby context (age, name)
+3. System includes moment category, selected sentence, time of day
+4. AI generates response with maternal tone
+5. Response displayed (minimal caching for error recovery only)
+6. Minimal interaction metadata logged
 
 ## Error Handling
 
@@ -320,8 +357,8 @@ All error handling must maintain the calming, reassuring nature of Havenly. Erro
 
 #### Network/Connectivity Errors
 - **Display**: "Taking a moment to sync... your information is safe"
-- **Action**: Best-effort optimistic UI with automatic retry on failure
-- **Fallback**: Graceful degradation with calming messaging (full offline mode deferred post-MVP)
+- **Action**: Optimistic UI with automatic retry
+- **Fallback**: Graceful degradation with calming messaging
 
 #### Authentication Errors
 - **Display**: "Let's try that email link again"
@@ -345,7 +382,7 @@ All error handling must maintain the calming, reassuring nature of Havenly. Erro
 
 ### Error Recovery Strategies
 
-1. **Graceful Degradation**: Core logging functions with optimistic UI updates
+1. **Graceful Degradation**: Core moment capture with optimistic UI updates
 2. **Best-Effort Sync**: UI updates immediately, sync in background with retry
 3. **Contextual Fallbacks**: Pre-written reassurance for common scenarios
 4. **Silent Recovery**: Fix issues without alarming users
@@ -363,38 +400,24 @@ Testing must ensure the system consistently delivers calming, anxiety-reducing e
 - API endpoint responses and error handling
 - Data validation and transformation
 - Authentication flow edge cases
+- Sentence library completeness
 
 **Property-Based Tests**: Verify universal properties across all inputs
 - AI response tone and content guidelines
-- Event logging consistency and state management
-- Pattern analysis accuracy without anxiety-inducing comparisons
+- Moment capture consistency
 - Cross-parent data synchronization
+- Empty state guidance
 
-### Property-Based Testing Configuration (MVP Focus)
+### Property-Based Testing Configuration
 - **Framework**: fast-check for TypeScript property-based testing
 - **Iterations**: Minimum 100 iterations per property test
-- **MVP Priority**: Focus on 5 core properties for initial implementation:
-  1. AI tone & language constraints (Properties 5, 7)
-  2. Baby name usage rules (Property 6)
-  3. No charts/analytics ever (Property 10)
-  4. Nap state consistency (Property 4)
-  5. Empty-state reassurance (Property 13)
 - **Tagging**: Each test tagged with **Feature: havenly-mvp, Property {number}: {property_text}**
-- **Full Suite**: Remaining 12 properties documented for post-MVP implementation
 
 Both testing approaches are complementary and necessary for comprehensive coverage. Unit tests catch concrete bugs and validate specific user scenarios, while property tests verify that the system maintains its calming, supportive behavior across all possible inputs and edge cases.
 
 ## Correctness Properties
 
 *A property is a characteristic or behavior that should hold true across all valid executions of a system—essentially, a formal statement about what the system should do. Properties serve as the bridge between human-readable specifications and machine-verifiable correctness guarantees.*
-
-### Property Reflection
-
-After analyzing all acceptance criteria, several properties can be consolidated to eliminate redundancy:
-- AI response properties (4.1-4.7) can be combined into comprehensive tone and content validation
-- Event logging properties (3.1-3.4) share common validation patterns
-- State management properties (10.1-10.4) work together to ensure consistent nap tracking
-- UI content restriction properties (5.4, 6.2) can be unified
 
 ### Core Properties
 
@@ -406,66 +429,66 @@ After analyzing all acceptance criteria, several properties can be consolidated 
 *For any* baby profile creation attempt, the system should accept profiles with only birth date provided and optionally accept name and feeding type without requiring additional fields
 **Validates: Requirements 2.1, 2.2**
 
-**Property 3: Event Logging Consistency**
-*For any* event type (feed, nap_start, nap_end, cry), when logged, the system should create a timestamped record without requiring additional data entry beyond the event type itself
-**Validates: Requirements 3.1, 3.4, 3.6**
+**Property 3: Moment Capture Consistency**
+*For any* moment category and selected sentence, when submitted, the system should create a timestamped record with the category, preset reference, and text snapshot without requiring additional data entry
+**Validates: Requirements 3.3, 3.4, 3.6**
 
-**Property 4: Nap State Management**
-*For any* sequence of nap start and nap end events, the system should correctly track active nap states, prevent duplicate starts during active naps, and calculate accurate durations upon completion
-**Validates: Requirements 3.2, 3.3, 10.1, 10.3**
+**Property 4: Sentence Library Completeness**
+*For any* moment category (feed, sleep, cry, uncertain), the system should provide between 5-7 pre-written sentences that use first-person language and validate parental emotions
+**Validates: Requirements 4.1, 4.2, 4.3, 4.4, 4.5**
 
 **Property 5: AI Response Tone and Content Standards**
 *For any* AI-generated reassurance response, the content should begin with calming statements, avoid anxiety-inducing words ("should", "average", "normal range"), contain at most one gentle suggestion, and maintain a maternal, supportive tone throughout
-**Validates: Requirements 4.1, 4.2, 4.3, 4.7**
+**Validates: Requirements 5.2, 5.3, 5.8**
 
 **Property 6: Baby Name Usage in AI Responses**
 *For any* AI response that references the baby, the baby's name should appear sparingly (at most once per response) and only in positive, affirming contexts
-**Validates: Requirements 2.5, 4.4**
+**Validates: Requirements 2.5, 5.4**
 
-**Property 7: AI Response Reassurance Priority**
-*For any* reassurance request, regardless of available data quantity, the AI should prioritize calming, supportive responses over analytical precision and never suggest inadequacy due to insufficient data
-**Validates: Requirements 4.6, 11.2, 11.3**
+**Property 7: Immediate Reassurance Generation**
+*For any* submitted moment, the system should generate and display reassurance immediately without requiring additional logs or consistent logging patterns
+**Validates: Requirements 5.1, 6.2, 6.3**
 
 **Property 8: Age-Contextual Reassurance**
 *For any* baby profile with a birth date, AI responses should vary appropriately based on the calculated age, providing age-relevant reassurance and guidance
-**Validates: Requirements 2.3, 5.2**
+**Validates: Requirements 2.3, 5.1**
 
-**Property 9: Pattern Analysis Over Individual Events**
-*For any* set of logged events, when generating reassurance, the system should analyze patterns across multiple events rather than focusing on individual occurrences
-**Validates: Requirements 5.1**
+**Property 9: Secondary Reassurance Without Moment**
+*For any* "Is today okay?" request, the system should provide reassurance using only baby age and time of day context, without requiring a moment log
+**Validates: Requirements 7.1, 7.2**
 
 **Property 10: Analytical Visualization Prohibition**
 *For any* user interface screen, the system should never display charts, graphs, percentiles, or comparative analytical visualizations
-**Validates: Requirements 5.4, 6.2**
+**Validates: Requirements 8.2, 12.3**
 
 **Property 11: Chronological History Display**
-*For any* set of logged events, when displaying history, events should be ordered chronologically with the most recent events appearing first
-**Validates: Requirements 6.1**
+*For any* set of logged moments, when displaying history, moments should be ordered chronologically with the most recent moments appearing first
+**Validates: Requirements 8.1**
 
 **Property 12: Medical Advice Disclaimers**
 *For any* AI-generated guidance or reassurance, appropriate medical disclaimers should be present, clearly stating the content is not medical advice
-**Validates: Requirements 8.3**
+**Validates: Requirements 10.3**
 
 **Property 13: Empty State Guidance**
-*For any* user interface with no logged events, the system should display gentle, encouraging guidance rather than empty screens or requests for more data
-**Validates: Requirements 11.1**
+*For any* user interface with no logged moments, the system should display gentle, encouraging guidance rather than empty screens or requests for more data
+**Validates: Requirements 13.1, 13.2, 13.3**
 
 **Property 14: Multi-Parent Data Unification**
-*For any* baby profile with multiple associated users, all logged events should appear in a unified view regardless of which parent logged them, with no differentiation or comparison between caregivers
-**Validates: Requirements 12.1, 12.2, 12.3**
+*For any* baby profile with multiple associated users, all logged moments should appear in a unified view regardless of which parent logged them, with no differentiation or comparison between caregivers
+**Validates: Requirements 14.1, 14.2, 14.3**
 
-**Property 15: Active Nap Visual Indication**
-*For any* active nap state, the home screen should provide clear visual indication of the ongoing nap without using alarming or urgent design elements
-**Validates: Requirements 10.2**
+**Property 15: No Pressure Guardrails**
+*For any* user interface element, the system should never display character counters, "add more details" prompts, "log again later" suggestions, or language suggesting inadequacy
+**Validates: Requirements 12.1, 12.2, 12.4**
 
 **Property 16: Navigation Flow Consistency**
 *For any* user completing authentication or baby setup, the system should guide them through the appropriate next step (new users to baby setup, completed setup to home interface) without dead ends or confusion
 **Validates: Requirements 1.4, 1.5**
 
-**Property 17: Manual Override Without Alarm**
-*For any* system state that allows manual override (such as nap management), the override functionality should work without displaying warning messages or alarming language
-**Validates: Requirements 10.4**
+**Property 17: Optional Text Editing**
+*For any* selected preset sentence, the system should allow immediate submission without editing while also permitting light editing before submission
+**Validates: Requirements 3.4, 3.5**
 
 **Property 18: AI Response Freshness**
-*For any* AI reassurance request on different days, the system should never reuse verbatim responses, ensuring each interaction feels personal and contextual rather than robotic
-**Validates: Requirements 4.6, 4.7**
+*For any* AI reassurance request, the system should never reuse verbatim responses from previous days, ensuring each interaction feels personal and contextual
+**Validates: Requirements 5.6, 5.7**

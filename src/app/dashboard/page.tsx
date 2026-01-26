@@ -3,36 +3,75 @@
 import { RequireAuth } from "@/components/AuthGuard";
 import { useState, useCallback } from "react";
 import Link from "next/link";
-import { ErrorDisplay } from "@/components/ErrorDisplay";
 import { Navbar } from "@/components/Navbar";
-import { useCurrentState, useEventsHistory, useLogEvent } from "@/hooks/useEvents";
-import type { EventLog } from "@/types";
+import { CategorySelectionModal } from "@/components/CategorySelectionModal";
+import { SentenceSelectionModal } from "@/components/SentenceSelectionModal";
+import { MomentSubmissionModal } from "@/components/MomentSubmissionModal";
+import { AgeContextCard } from "@/components/AgeContextCard";
+import { useBabyProfile } from "@/hooks/useBabyProfile";
+import { useRecentMoments } from "@/hooks/useMoments";
+import type { MomentCategory, PresetSentence, MomentLog } from "@/types";
 
 function DashboardContent() {
-  const [confirmedButton, setConfirmedButton] = useState<string | null>(null);
+  const [showCategoryModal, setShowCategoryModal] = useState(false);
+  const [showSentenceModal, setShowSentenceModal] = useState(false);
+  const [showSubmissionModal, setShowSubmissionModal] = useState(false);
+  const [selectedCategory, setSelectedCategory] =
+    useState<MomentCategory | null>(null);
+  const [selectedSentence, setSelectedSentence] =
+    useState<PresetSentence | null>(null);
+  const [momentText, setMomentText] = useState("");
 
-  // Use React Query hooks for data fetching
-  const { data: stateData, isLoading: stateLoading, error: stateError } = useCurrentState();
-  const { data: recentEvents = [], isLoading: eventsLoading, error: eventsError } = useEventsHistory(5);
-  const logEventMutation = useLogEvent();
+  // Fetch baby profile
+  const { data: babyProfileData } = useBabyProfile();
+  const babyId = babyProfileData?.baby?.id || null;
 
-  const napState = stateData?.napState || { isActive: false };
-  const isLoading = stateLoading || eventsLoading;
-  const error = stateError || eventsError;
+  // Fetch recent moments
+  const { data: recentMoments = [], isLoading: momentsLoading } =
+    useRecentMoments(babyId, 5);
 
-  const handleEventLog = useCallback(async (eventType: "feed" | "nap_start" | "nap_end" | "cry") => {
-    // Don't allow multiple clicks while mutation is pending
-    if (logEventMutation.isPending) return;
-    
-    logEventMutation.mutate(eventType, {
-      onSuccess: (data) => {
-        if (data?.success) {
-          setConfirmedButton(eventType);
-          setTimeout(() => setConfirmedButton(null), 1200);
-        }
-      }
-    });
-  }, [logEventMutation]);
+  const handleOpenCategoryModal = useCallback(() => {
+    setShowCategoryModal(true);
+  }, []);
+
+  const handleCloseCategoryModal = useCallback(() => {
+    setShowCategoryModal(false);
+  }, []);
+
+  const handleCategorySelect = useCallback((category: MomentCategory) => {
+    setSelectedCategory(category);
+    setShowCategoryModal(false);
+    setShowSentenceModal(true);
+  }, []);
+
+  const handleCloseSentenceModal = useCallback(() => {
+    setShowSentenceModal(false);
+  }, []);
+
+  const handleSentenceSelect = useCallback((sentence: PresetSentence) => {
+    setSelectedSentence(sentence);
+    setMomentText(sentence.text);
+    setShowSentenceModal(false);
+    setShowSubmissionModal(true);
+  }, []);
+
+  const handleCustomText = useCallback(() => {
+    setSelectedSentence(null);
+    setMomentText("");
+    setShowSentenceModal(false);
+    setShowSubmissionModal(true);
+  }, []);
+
+  const handleCloseSubmissionModal = useCallback(() => {
+    setShowSubmissionModal(false);
+  }, []);
+
+  const handleSubmissionSuccess = useCallback(() => {
+    // Reset state after successful submission
+    setSelectedCategory(null);
+    setSelectedSentence(null);
+    setMomentText("");
+  }, []);
 
   const formatTimeAgo = (timestamp: Date | string) => {
     const now = new Date();
@@ -41,154 +80,137 @@ function DashboardContent() {
     if (diffMins < 1) return "Just now";
     if (diffMins < 60) return `${diffMins} mins ago`;
     const diffHours = Math.floor(diffMins / 60);
-    if (diffHours < 24) return `${diffHours} hour${diffHours > 1 ? "s" : ""} ago`;
+    if (diffHours < 24)
+      return `${diffHours} hour${diffHours > 1 ? "s" : ""} ago`;
     return `${Math.floor(diffHours / 24)} day${Math.floor(diffHours / 24) > 1 ? "s" : ""} ago`;
   };
 
-  const getEventDescription = (event: EventLog) => {
-    switch (event.type) {
-      case "feed": return "Fed baby";
-      case "nap_start": return "Started nap";
-      case "nap_end": return event.duration ? `Nap for ${event.duration} mins` : "Nap ended";
-      case "cry": return "Brief fussiness";
-      default: return "Activity logged";
+  const getCategoryIcon = (category: MomentCategory) => {
+    switch (category) {
+      case "feed":
+        return "🍼";
+      case "sleep":
+        return "😴";
+      case "cry":
+        return "😢";
+      case "uncertain":
+        return "🌱";
+      default:
+        return "💭";
     }
   };
 
-  const getEventIcon = (eventType: string) => {
-    switch (eventType) {
-      case "feed": return "water_drop";
-      case "nap_start":
-      case "nap_end": return "bedtime";
-      case "cry": return "sentiment_dissatisfied";
-      default: return "circle";
+  const getCategoryLabel = (category: MomentCategory) => {
+    switch (category) {
+      case "feed":
+        return "Feeding";
+      case "sleep":
+        return "Sleep";
+      case "cry":
+        return "Crying";
+      case "uncertain":
+        return "Uncertain";
+      default:
+        return "Moment";
     }
   };
-
-  const logButtons = [
-    { type: "feed" as const, icon: "restaurant", label: "Feed" },
-    { type: "nap_start" as const, icon: "bedtime", label: "Nap", disabled: napState.isActive },
-    { type: "nap_end" as const, icon: "wb_sunny", label: "Wake", disabled: !napState.isActive },
-    { type: "cry" as const, icon: "mood", label: "Fussy" },
-  ];
-
-  const isPending = logEventMutation.isPending;
 
   return (
-    <div className="min-h-screen bg-[#FAF9F7] dark:bg-dark-bg transition-colors duration-200" style={{ fontFamily: "'Inter', sans-serif" }}>
+    <div
+      className="min-h-screen bg-[#FAF9F7] dark:bg-dark-bg transition-colors duration-200"
+      style={{ fontFamily: "'Inter', sans-serif" }}
+    >
       <Navbar showBack={false} />
-      {error && (
-        <ErrorDisplay 
-          error={{
-            message: error instanceof Error ? error.message : String(error),
-            type: 'error',
-            isVisible: true
-          }} 
-          position="top" 
-        />
-      )}
 
       {/* Main */}
       <main className="px-6 pb-10">
         <div className="max-w-[960px] mx-auto">
-          {/* Welcome */}
-          <div className="text-center mb-8">
-            <h1 className="text-2xl font-semibold mb-2 text-[#4A4A4A] dark:text-dark-text-primary">
-              How's today going?
+          {/* Welcome Message */}
+          <div className="text-center mb-8 mt-4">
+            <h1 className="text-3xl font-semibold mb-3 text-[#4A4A4A] dark:text-dark-text-primary">
+              What just happened?
             </h1>
-            <p className="text-[#757575] dark:text-dark-text-secondary">Track moments, get peace of mind.</p>
+            <p className="text-base text-[#757575] dark:text-dark-text-secondary">
+              We're here to help you make sense of it
+            </p>
           </div>
 
-          {/* Nap Active */}
-          {napState.isActive && (
-            <div className="flex items-center gap-3 p-4 rounded-xl mb-6 bg-[#a8c2b5]/10 dark:bg-[#a8c2b5]/20">
-              <span className="material-symbols-outlined text-[#a8c2b5]">bedtime</span>
-              <div className="flex-1">
-                <p className="font-medium text-sm text-[#4A4A4A] dark:text-dark-text-primary">Nap in progress</p>
-                <p className="text-xs text-[#757575] dark:text-dark-text-secondary">
-                  {napState.startTime ? formatTimeAgo(napState.startTime) : "Started"}
-                </p>
-              </div>
+          {/* Primary Action Button - "What just happened?" */}
+          <button
+            onClick={handleOpenCategoryModal}
+            className="w-full mb-4 rounded-2xl transition-all active:scale-[0.98] cursor-pointer hover:shadow-lg bg-[#a8c2b5] text-white"
+            style={{ height: "160px" }}
+          >
+            <div className="flex flex-col items-center justify-center gap-3">
+              <span
+                className="material-symbols-outlined"
+                style={{ fontSize: "48px" }}
+              >
+                chat_bubble
+              </span>
+              <span className="text-xl font-semibold tracking-tight">
+                What just happened?
+              </span>
             </div>
-          )}
+          </button>
 
-          {/* Log Buttons */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-8">
-            {logButtons.map((btn) => {
-              const isConfirmed = confirmedButton === btn.type;
-              const isButtonPending = isPending && logEventMutation.variables === btn.type;
-              const isDisabled = btn.disabled || isPending;
-              return (
-                <button
-                  key={btn.type}
-                  onClick={() => !isDisabled && handleEventLog(btn.type)}
-                  disabled={isDisabled}
-                  className={`flex flex-col items-center gap-3 py-5 sm:py-6 rounded-xl transition-all ${
-                    isDisabled ? "opacity-30 cursor-not-allowed" : "active:scale-95 cursor-pointer hover:shadow-md hover:-translate-y-0.5"
-                  } ${isConfirmed 
-                    ? "bg-[#a8c2b5]/15 dark:bg-[#a8c2b5]/25 border-[1.5px] border-[#a8c2b5]" 
-                    : "bg-[#a8c2b5]/8 dark:bg-dark-elevated border-[1.5px] border-[#e0e0e0] dark:border-dark-border"
-                  }`}
-                  style={{ minHeight: "120px" }}
+          {/* Secondary Action Button - "Is today okay?" */}
+          <Link href="/reassurance?secondary=true">
+            <button className="w-full mb-8 rounded-2xl transition-all active:scale-[0.98] cursor-pointer hover:shadow-md bg-white dark:bg-dark-card border-2 border-[#a8c2b5]/30 text-[#4A4A4A] dark:text-dark-text-primary py-6">
+              <div className="flex items-center justify-center gap-3">
+                <span
+                  className="material-symbols-outlined text-[#a8c2b5]"
+                  style={{ fontSize: "28px" }}
                 >
-                  <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center aspect-square ${
-                    isConfirmed ? "bg-[#a8c2b5]" : "bg-white dark:bg-dark-card"
-                  }`}>
-                    <span 
-                      className={`material-symbols-outlined ${isButtonPending ? "animate-pulse" : ""}`}
-                      style={{ color: isConfirmed ? "white" : "#a8c2b5", fontSize: "26px" }}
-                    >
-                      {isConfirmed ? "check" : isButtonPending ? "hourglass_empty" : btn.icon}
-                    </span>
-                  </div>
-                  <span className="text-sm font-medium text-[#4A4A4A] dark:text-dark-text-primary">
-                    {isConfirmed ? "Done!" : isButtonPending ? "Saving..." : btn.label}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Reassurance */}
-          <Link href="/reassurance?generate=true">
-            <div className="flex items-center gap-4 p-5 rounded-xl mb-8 transition-all hover:shadow-md bg-[#a8c2b5]">
-              <span className="material-symbols-outlined text-[#1a2e25]" style={{ fontSize: "28px" }}>auto_awesome</span>
-              <div className="flex-1">
-                <p className="font-semibold text-[#1a2e25]">Is today normal?</p>
-                <p className="text-sm text-[#1a2e25]/70">Get gentle reassurance</p>
+                  auto_awesome
+                </span>
+                <span className="text-base font-semibold">Is today okay?</span>
               </div>
-              <span className="material-symbols-outlined text-[#1a2e25]/70">chevron_right</span>
-            </div>
+            </button>
           </Link>
 
-          {/* Recent Activity - Original Timeline Style */}
+          {/* Age Context Card - Passive, zero-input reassurance */}
+          <div className="mb-8">
+            <AgeContextCard />
+          </div>
+
+          {/* Recent Moments Timeline */}
           <div className="rounded-xl p-5 bg-white dark:bg-dark-card border border-[#e8e5e1] dark:border-dark-border">
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-xs font-semibold uppercase tracking-widest text-[#757575] dark:text-dark-text-secondary">
-                Recent Activity
+                Recent Moments
               </h3>
-              <Link href="/history" className="text-xs font-medium text-[#a8c2b5]">
+              <Link
+                href="/history"
+                className="text-xs font-medium text-[#a8c2b5]"
+              >
                 View all
               </Link>
             </div>
 
-            {isLoading ? (
-              // Skeleton loader
+            {/* Loading State */}
+            {momentsLoading && (
               <div className="flex flex-col gap-4 animate-pulse">
                 {[1, 2, 3].map((i) => (
-                  <div key={i} className="flex items-center gap-4">
-                    <div className="w-8 h-8 rounded-full bg-[#e8e5e1] dark:bg-dark-border" />
+                  <div key={i} className="flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-full bg-[#e8e5e1] dark:bg-dark-border" />
                     <div className="flex-1">
-                      <div className="h-4 bg-[#e8e5e1] dark:bg-dark-border rounded w-24 mb-2" />
-                      <div className="h-3 bg-[#e8e5e1] dark:bg-dark-border rounded w-16" />
+                      <div className="h-4 bg-[#e8e5e1] dark:bg-dark-border rounded w-3/4 mb-2" />
+                      <div className="h-3 bg-[#e8e5e1] dark:bg-dark-border rounded w-1/2" />
                     </div>
                   </div>
                 ))}
               </div>
-            ) : recentEvents.length === 0 ? (
+            )}
+
+            {/* Empty State */}
+            {!momentsLoading && recentMoments.length === 0 && (
               <div className="text-center py-8">
                 <div className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4 aspect-square bg-[#a8c2b5]/10 dark:bg-[#a8c2b5]/20">
-                  <span className="material-symbols-outlined text-[#a8c2b5]" style={{ fontSize: "24px" }}>
+                  <span
+                    className="material-symbols-outlined text-[#a8c2b5]"
+                    style={{ fontSize: "24px" }}
+                  >
                     favorite
                   </span>
                 </div>
@@ -196,32 +218,44 @@ function DashboardContent() {
                   You're just getting started
                 </h3>
                 <p className="text-sm text-[#757575] dark:text-dark-text-secondary">
-                  Tap any button above to log your baby's activities.
+                  Tap "What just happened?" above to capture your first moment.
                 </p>
               </div>
-            ) : (
+            )}
+
+            {/* Moments Timeline */}
+            {!momentsLoading && recentMoments.length > 0 && (
               <div className="flex flex-col gap-0">
-                {recentEvents.slice(0, 3).map((event, index) => (
+                {recentMoments.slice(0, 3).map((moment, index) => (
                   <div
-                    key={event.id}
-                    className="grid grid-cols-[32px_1fr] gap-x-4"
+                    key={moment.id}
+                    className="grid grid-cols-[40px_1fr] gap-x-4"
                   >
                     <div className="flex flex-col items-center">
-                      <div className="w-8 h-8 p-1.5 rounded-full z-10 flex items-center justify-center aspect-square bg-[#a8c2b5]/10 dark:bg-[#a8c2b5]/20">
-                        <span className="material-symbols-outlined text-[#a8c2b5]" style={{ fontSize: "18px" }}>
-                          {getEventIcon(event.type)}
-                        </span>
+                      <div className="w-10 h-10 rounded-full z-10 flex items-center justify-center text-xl bg-[#a8c2b5]/10 dark:bg-[#a8c2b5]/20">
+                        {getCategoryIcon(moment.category)}
                       </div>
-                      {index < recentEvents.slice(0, 3).length - 1 && (
+                      {index < recentMoments.slice(0, 3).length - 1 && (
                         <div className="w-0.5 grow my-1 rounded-full bg-[#a8c2b5]/20 dark:bg-[#a8c2b5]/30" />
                       )}
                     </div>
-                    <div className={index < recentEvents.slice(0, 3).length - 1 ? "pb-5 pt-0.5" : "pt-0.5"}>
-                      <p className="font-semibold text-sm text-[#4A4A4A] dark:text-dark-text-primary">
-                        {getEventDescription(event)}
-                      </p>
-                      <p className="text-xs mt-0.5 text-[#757575] dark:text-dark-text-secondary">
-                        {formatTimeAgo(event.timestamp)}
+                    <div
+                      className={
+                        index < recentMoments.slice(0, 3).length - 1
+                          ? "pb-5 pt-1"
+                          : "pt-1"
+                      }
+                    >
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className="text-xs font-semibold uppercase tracking-wider text-[#a8c2b5]">
+                          {getCategoryLabel(moment.category)}
+                        </span>
+                        <span className="text-xs text-[#757575] dark:text-dark-text-secondary">
+                          {formatTimeAgo(moment.timestamp)}
+                        </span>
+                      </div>
+                      <p className="text-sm text-[#4A4A4A] dark:text-dark-text-primary leading-relaxed">
+                        {moment.textSnapshot}
                       </p>
                     </div>
                   </div>
@@ -231,6 +265,33 @@ function DashboardContent() {
           </div>
         </div>
       </main>
+
+      {/* Category Selection Modal */}
+      <CategorySelectionModal
+        isOpen={showCategoryModal}
+        onClose={handleCloseCategoryModal}
+        onSelectCategory={handleCategorySelect}
+      />
+
+      {/* Sentence Selection Modal */}
+      <SentenceSelectionModal
+        isOpen={showSentenceModal}
+        category={selectedCategory}
+        onClose={handleCloseSentenceModal}
+        onSelectSentence={handleSentenceSelect}
+        onCustomText={handleCustomText}
+      />
+
+      {/* Moment Submission Modal */}
+      <MomentSubmissionModal
+        isOpen={showSubmissionModal}
+        category={selectedCategory}
+        presetId={selectedSentence?.id}
+        initialText={momentText}
+        babyId={babyId}
+        onClose={handleCloseSubmissionModal}
+        onSuccess={handleSubmissionSuccess}
+      />
     </div>
   );
 }

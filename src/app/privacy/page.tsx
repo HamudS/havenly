@@ -4,7 +4,7 @@ import Link from 'next/link'
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-[#FAF9F7] py-8 px-4 font-inter">
+    <div className="min-h-screen bg-[#FAF9F7] dark:bg-dark-bg py-8 px-4 font-inter transition-colors duration-200">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="mb-8">
@@ -15,21 +15,21 @@ export default function PrivacyPage() {
             <span className="material-symbols-outlined mr-2">arrow_back</span>
             Back to Havenly
           </Link>
-          <h1 className="text-3xl font-semibold text-[#4A4A4A] mb-2">Privacy Policy</h1>
-          <p className="text-[#757575]">Last updated: {new Date().toLocaleDateString()}</p>
+          <h1 className="text-3xl font-semibold text-[#4A4A4A] dark:text-dark-text-primary mb-2">Privacy Policy</h1>
+          <p className="text-[#757575] dark:text-dark-text-secondary">Last updated: {new Date().toLocaleDateString()}</p>
         </div>
 
         {/* Content */}
-        <div className="bg-white rounded-2xl p-8 shadow-sm border border-[#e8e5e1] space-y-8">
+        <div className="bg-white dark:bg-dark-card rounded-2xl p-8 shadow-sm border border-[#e8e5e1] dark:border-dark-border space-y-8">
           
           {/* Introduction */}
           <section>
-            <h2 className="text-xl font-semibold text-[#4A4A4A] mb-4">Our Privacy Promise</h2>
-            <p className="text-[#4A4A4A] leading-relaxed mb-4">
+            <h2 className="text-xl font-semibold text-[#4A4A4A] dark:text-dark-text-primary mb-4">Our Privacy Promise</h2>
+            <p className="text-[#4A4A4A] dark:text-dark-text-primary leading-relaxed mb-4">
               At Havenly, we understand that your baby's information is deeply personal. We're committed to protecting your privacy and being completely transparent about how we handle your data. This isn't just a legal document—it's our promise to you as fellow parents.
             </p>
-            <div className="bg-[#FAF9F7] rounded-xl p-4">
-              <p className="text-[#4A4A4A] font-medium">
+            <div className="bg-[#FAF9F7] dark:bg-dark-elevated rounded-xl p-4">
+              <p className="text-[#4A4A4A] dark:text-dark-text-primary font-medium">
                 🔒 We never sell your data. Ever. Your baby's information stays private and secure.
               </p>
             </div>

@@ -8,64 +8,34 @@ export default function OfflinePage() {
   };
 
   return (
-    <div 
-      className="min-h-screen flex flex-col items-center justify-center px-6 py-12"
-      style={{ 
-        backgroundColor: "#FAF9F7",
-        fontFamily: "'Inter', sans-serif" 
-      }}
-    >
+    <div className="min-h-screen flex flex-col items-center justify-center px-6 py-12 bg-[#FAF9F7] dark:bg-dark-bg transition-colors duration-200 font-inter">
       {/* Icon */}
-      <div 
-        className="w-20 h-20 rounded-full flex items-center justify-center mb-6"
-        style={{ backgroundColor: "rgba(168, 194, 181, 0.2)" }}
-      >
-        <span 
-          className="material-symbols-outlined"
-          style={{ fontSize: "40px", color: "#5c7a6b" }}
-        >
+      <div className="w-20 h-20 rounded-full flex items-center justify-center mb-6 bg-[#a8c2b5]/20 dark:bg-[#a8c2b5]/30">
+        <span className="material-symbols-outlined text-[#5c7a6b] dark:text-[#a8c2b5]" style={{ fontSize: "40px" }}>
           cloud_off
         </span>
       </div>
 
       {/* Message */}
-      <h1 
-        className="text-2xl font-semibold mb-3 text-center"
-        style={{ color: "#4A4A4A" }}
-      >
+      <h1 className="text-2xl font-semibold mb-3 text-center text-[#4A4A4A] dark:text-dark-text-primary">
         You're offline
       </h1>
       
-      <p 
-        className="text-center mb-8 max-w-sm"
-        style={{ color: "#757575" }}
-      >
+      <p className="text-center mb-8 max-w-sm text-[#757575] dark:text-dark-text-secondary">
         Don't worry - your data is safe. We'll sync everything when you're back online.
       </p>
 
       {/* Reassurance */}
-      <div 
-        className="rounded-xl p-5 mb-8 max-w-sm w-full"
-        style={{ backgroundColor: "rgba(168, 194, 181, 0.15)" }}
-      >
+      <div className="rounded-xl p-5 mb-8 max-w-sm w-full bg-[#a8c2b5]/15 dark:bg-[#a8c2b5]/20">
         <div className="flex items-start gap-3">
-          <span 
-            className="material-symbols-outlined mt-0.5"
-            style={{ fontSize: "20px", color: "#5c7a6b" }}
-          >
+          <span className="material-symbols-outlined mt-0.5 text-[#5c7a6b] dark:text-[#a8c2b5]" style={{ fontSize: "20px" }}>
             favorite
           </span>
           <div>
-            <p 
-              className="font-medium mb-1"
-              style={{ color: "#4A4A4A" }}
-            >
+            <p className="font-medium mb-1 text-[#4A4A4A] dark:text-dark-text-primary">
               Remember
             </p>
-            <p 
-              className="text-sm"
-              style={{ color: "#757575" }}
-            >
+            <p className="text-sm text-[#757575] dark:text-dark-text-secondary">
               You're doing an amazing job. Take a breath - your baby is lucky to have you.
             </p>
           </div>
@@ -76,24 +46,13 @@ export default function OfflinePage() {
       <div className="flex flex-col gap-3 w-full max-w-sm">
         <button
           onClick={handleRetry}
-          className="w-full py-4 rounded-xl font-medium transition-all active:scale-98"
-          style={{ 
-            backgroundColor: "#a8c2b5",
-            color: "#1a2e25"
-          }}
+          className="w-full py-4 rounded-xl font-medium transition-all active:scale-[0.98] bg-[#a8c2b5] text-[#1a2e25] hover:bg-[#97b3a4]"
         >
           Try Again
         </button>
         
         <Link href="/" className="w-full">
-          <button
-            className="w-full py-4 rounded-xl font-medium transition-all active:scale-98"
-            style={{ 
-              backgroundColor: "transparent",
-              color: "#5c7a6b",
-              border: "1.5px solid #e0e0e0"
-            }}
-          >
+          <button className="w-full py-4 rounded-xl font-medium transition-all active:scale-[0.98] bg-transparent text-[#5c7a6b] dark:text-[#a8c2b5] border border-[#e0e0e0] dark:border-dark-border hover:bg-[#e8e5e1]/50 dark:hover:bg-dark-elevated">
             Go to Home
           </button>
         </Link>
@@ -101,16 +60,10 @@ export default function OfflinePage() {
 
       {/* Tips */}
       <div className="mt-12 text-center">
-        <p 
-          className="text-xs mb-2"
-          style={{ color: "#9e9e9e" }}
-        >
+        <p className="text-xs mb-2 text-[#9e9e9e] dark:text-dark-text-muted">
           Tips while offline:
         </p>
-        <ul 
-          className="text-xs space-y-1"
-          style={{ color: "#757575" }}
-        >
+        <ul className="text-xs space-y-1 text-[#757575] dark:text-dark-text-secondary">
           <li>• Check your WiFi or mobile data</li>
           <li>• Move to an area with better signal</li>
           <li>• Try again in a few moments</li>

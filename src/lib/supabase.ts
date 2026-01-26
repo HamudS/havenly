@@ -1,10 +1,11 @@
 import { createBrowserClient } from '@supabase/ssr'
+import type { Database } from '@/types/database.types'
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 
 // Singleton instance to ensure PKCE code verifier is preserved
-let supabaseInstance: ReturnType<typeof createBrowserClient> | null = null
+let supabaseInstance: ReturnType<typeof createBrowserClient<Database>> | null = null
 
 /**
  * Create or return existing Supabase browser client
@@ -13,11 +14,11 @@ let supabaseInstance: ReturnType<typeof createBrowserClient> | null = null
 export function createSupabaseClient() {
   if (typeof window === 'undefined') {
     // Server-side: create new instance each time
-    return createBrowserClient(supabaseUrl, supabaseAnonKey)
+    return createBrowserClient<Database>(supabaseUrl, supabaseAnonKey)
   }
   
   if (!supabaseInstance) {
-    supabaseInstance = createBrowserClient(supabaseUrl, supabaseAnonKey)
+    supabaseInstance = createBrowserClient<Database>(supabaseUrl, supabaseAnonKey)
   }
   
   return supabaseInstance
@@ -25,3 +26,6 @@ export function createSupabaseClient() {
 
 // Export singleton for convenience
 export const supabase = typeof window !== 'undefined' ? createSupabaseClient() : null!
+
+// Export type for use in components
+export type SupabaseClient = ReturnType<typeof createSupabaseClient>

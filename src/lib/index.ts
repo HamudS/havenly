@@ -29,5 +29,17 @@ export {
   type ValidationResult
 } from './validation'
 
+// Sentence utilities
+export {
+  validateSentenceContent,
+  formatSentence,
+  sortSentencesByOrder,
+  filterSentencesByCategory,
+  getSentencesForCategory,
+  validatePresetSentenceObject,
+  validateCategoryCount,
+  validateSentenceCollection
+} from './sentence-utils'
+
 // All types
 export * from '@/types'

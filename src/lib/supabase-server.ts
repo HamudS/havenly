@@ -1,6 +1,7 @@
 import { createServerClient, type CookieOptions } from '@supabase/ssr'
 import { createClient } from '@supabase/supabase-js'
 import { cookies } from 'next/headers'
+import type { Database } from '@/types/database.types'
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
@@ -13,7 +14,7 @@ const supabaseServiceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY!
 export async function createSupabaseServerClient() {
   const cookieStore = await cookies()
   
-  return createServerClient(supabaseUrl, supabaseAnonKey, {
+  return createServerClient<Database>(supabaseUrl, supabaseAnonKey, {
     cookies: {
       get(name: string) {
         return cookieStore.get(name)?.value
@@ -29,7 +30,7 @@ export async function createSupabaseServerClient() {
 export async function createSupabaseServerActionClient() {
   const cookieStore = await cookies()
   
-  return createServerClient(supabaseUrl, supabaseAnonKey, {
+  return createServerClient<Database>(supabaseUrl, supabaseAnonKey, {
     cookies: {
       get(name: string) {
         return cookieStore.get(name)?.value
@@ -60,10 +61,15 @@ export async function createSupabaseServerActionClient() {
  * WARNING: Never expose this client to the browser
  */
 export function createSupabaseAdminClient() {
-  return createClient(supabaseUrl, supabaseServiceRoleKey, {
+  return createClient<Database>(supabaseUrl, supabaseServiceRoleKey, {
     auth: {
       autoRefreshToken: false,
       persistSession: false
     }
   })
 }
+
+// Export types for use in server components
+export type SupabaseServerClient = Awaited<ReturnType<typeof createSupabaseServerClient>>
+export type SupabaseServerActionClient = Awaited<ReturnType<typeof createSupabaseServerActionClient>>
+export type SupabaseAdminClient = ReturnType<typeof createSupabaseAdminClient>

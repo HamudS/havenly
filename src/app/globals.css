@@ -213,6 +213,21 @@
     100% { transform: scale(1); opacity: 1; }
   }
 
+  @keyframes slide-up {
+    0% { 
+      transform: translateY(100%); 
+      opacity: 0; 
+    }
+    100% { 
+      transform: translateY(0); 
+      opacity: 1; 
+    }
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.3s ease-out;
+  }
+
   /* Accessibility improvements for mobile */
   .focus-visible-mobile {
     outline: 2px solid #a8c2b5;
