@@ -8,14 +8,14 @@ import { ZodSchema, ZodError } from 'zod'
 import {
   BabyProfileInputSchema,
   MomentLogInputSchema,
-  PresetSentenceInputSchema,
-  ReassuranceResponseInputSchema,
+  PresetSentenceSchema,
+  ReassuranceResponseSchema,
   EventLogInputSchema,
   UserInputSchema,
   type BabyProfileInput,
   type MomentLogInput,
-  type PresetSentenceInput,
-  type ReassuranceResponseInput,
+  type PresetSentence,
+  type ReassuranceResponse,
   type EventLogInput,
   type UserInput
 } from '@/types'
@@ -76,8 +76,8 @@ export function validateMomentLog(
  */
 export function validatePresetSentence(
   data: unknown
-): ValidationResult<PresetSentenceInput> {
-  return validate(PresetSentenceInputSchema, data)
+): ValidationResult<PresetSentence> {
+  return validate(PresetSentenceSchema, data)
 }
 
 /**
@@ -85,8 +85,8 @@ export function validatePresetSentence(
  */
 export function validateReassuranceResponse(
   data: unknown
-): ValidationResult<ReassuranceResponseInput> {
-  return validate(ReassuranceResponseInputSchema, data)
+): ValidationResult<ReassuranceResponse> {
+  return validate(ReassuranceResponseSchema, data)
 }
 
 /**

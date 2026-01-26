@@ -39,14 +39,13 @@ export async function POST(request: NextRequest) {
 
     // Ensure user exists in our users table (sync with auth.users)
     // Use admin client to bypass RLS for this operation
-    const { error: userUpsertError } = await supabaseAdmin
-      .from('users')
-      .upsert({
-        id: user.id,
-        email: user.email!,
-      }, {
-        onConflict: 'id'
-      })
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const { error: userUpsertError } = await (supabaseAdmin.from('users') as any).upsert({
+      id: user.id,
+      email: user.email!,
+    }, {
+      onConflict: 'id'
+    })
 
     if (userUpsertError) {
       console.error('Error upserting user:', userUpsertError)
@@ -109,8 +108,8 @@ export async function POST(request: NextRequest) {
 
     // Create baby profile using admin client to bypass RLS
     // This is safe because we've already authenticated the user
-    const { data: baby, error: babyError } = await supabaseAdmin
-      .from('babies')
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const { data: baby, error: babyError } = await (supabaseAdmin.from('babies') as any)
       .insert({
         name: validatedData.name || null,
         birth_date: validatedData.birthDate.toISOString().split('T')[0],
@@ -136,8 +135,8 @@ export async function POST(request: NextRequest) {
 
     // Create baby access for the current user using admin client
     // This avoids the infinite recursion in RLS policy
-    const { error: accessError } = await supabaseAdmin
-      .from('baby_access')
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const { error: accessError } = await (supabaseAdmin.from('baby_access') as any)
       .insert({
         baby_id: baby.id,
         user_id: user.id,
@@ -164,16 +163,16 @@ export async function POST(request: NextRequest) {
     if (sanitizedPartnerEmail && sanitizedPartnerEmail !== user.email) {
       try {
         // Check if partner already exists as a user
-        const { data: existingUser } = await supabaseAdmin
-          .from('users')
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const { data: existingUser } = await (supabaseAdmin.from('users') as any)
           .select('id')
           .eq('email', sanitizedPartnerEmail.toLowerCase())
           .single()
 
         if (existingUser) {
           // Add existing user to baby access using admin client
-          const { error: partnerAccessError } = await supabaseAdmin
-            .from('baby_access')
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          const { error: partnerAccessError } = await (supabaseAdmin.from('baby_access') as any)
             .insert({
               baby_id: baby.id,
               user_id: existingUser.id,

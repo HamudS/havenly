@@ -86,7 +86,8 @@ export default function AuthConfirmPage() {
       try {
         const { data: { user } } = await supabase.auth.getUser();
         if (user) {
-          await supabase.from("users").upsert({
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          await (supabase.from("users") as any).upsert({
             id: user.id,
             email: user.email,
             last_sign_in: new Date().toISOString(),
@@ -98,8 +99,8 @@ export default function AuthConfirmPage() {
 
       let redirectPath = "/baby-setup";
       try {
-        const { data: babyAccess } = await supabase
-          .from("baby_access")
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const { data: babyAccess } = await (supabase.from("baby_access") as any)
           .select("baby_id")
           .eq("user_id", userId)
           .limit(1);

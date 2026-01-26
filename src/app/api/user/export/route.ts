@@ -38,15 +38,15 @@ export async function GET(request: NextRequest) {
     }
 
     // Get user's basic information
-    const { data: userProfile } = await supabase
-      .from('users')
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const { data: userProfile } = await (supabase.from('users') as any)
       .select('email, created_at, last_sign_in')
       .eq('id', user.id)
       .single()
 
     // Get all babies the user has access to
-    const { data: babyAccess } = await supabase
-      .from('baby_access')
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const { data: babyAccess } = await (supabase.from('baby_access') as any)
       .select(`
         baby_id,
         role,
@@ -63,16 +63,17 @@ export async function GET(request: NextRequest) {
       .eq('user_id', user.id)
 
     // Get all events for babies the user has access to
-    const babyIds = babyAccess?.map(access => access.baby_id) || []
-    const { data: events } = await supabase
-      .from('events')
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const babyIds = (babyAccess as any[])?.map((access: any) => access.baby_id) || []
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const { data: events } = await (supabase.from('events') as any)
       .select('*')
       .in('baby_id', babyIds)
       .order('timestamp', { ascending: false })
 
     // Get reassurance metadata (without actual content for privacy)
-    const { data: reassuranceMetadata } = await supabase
-      .from('reassurance_metadata')
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const { data: reassuranceMetadata } = await (supabase.from('reassurance_metadata') as any)
       .select('baby_id, created_at')
       .in('baby_id', babyIds)
       .order('created_at', { ascending: false })
@@ -90,17 +91,19 @@ export async function GET(request: NextRequest) {
         accountCreated: userProfile?.created_at,
         lastSignIn: userProfile?.last_sign_in
       },
-      babies: babyAccess?.map(access => ({
-        babyId: (access.babies as any)?.id,
-        name: (access.babies as any)?.name,
-        birthDate: (access.babies as any)?.birth_date,
-        feedingType: (access.babies as any)?.feeding_type,
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      babies: (babyAccess as any[])?.map((access: any) => ({
+        babyId: access.babies?.id,
+        name: access.babies?.name,
+        birthDate: access.babies?.birth_date,
+        feedingType: access.babies?.feeding_type,
         yourRole: access.role,
         accessGranted: access.created_at,
-        profileCreated: (access.babies as any)?.created_at,
-        profileUpdated: (access.babies as any)?.updated_at
+        profileCreated: access.babies?.created_at,
+        profileUpdated: access.babies?.updated_at
       })) || [],
-      events: events?.map(event => ({
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      events: (events as any[])?.map((event: any) => ({
         babyId: event.baby_id,
         eventType: event.event_type,
         timestamp: event.timestamp,
@@ -110,7 +113,8 @@ export async function GET(request: NextRequest) {
       })) || [],
       reassuranceInteractions: {
         totalInteractions: reassuranceMetadata?.length || 0,
-        interactions: reassuranceMetadata?.map(interaction => ({
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        interactions: (reassuranceMetadata as any[])?.map((interaction: any) => ({
           babyId: interaction.baby_id,
           requestedAt: interaction.created_at
         })) || [],

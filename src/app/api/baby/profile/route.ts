@@ -17,18 +17,18 @@ export async function GET() {
     // Ensure user exists in our users table (sync with auth.users)
     // Use admin client to bypass RLS for this operation
     const supabaseAdmin = createSupabaseAdminClient()
-    await supabaseAdmin
-      .from('users')
-      .upsert({
-        id: user.id,
-        email: user.email!,
-      }, {
-        onConflict: 'id'
-      })
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    await (supabaseAdmin.from('users') as any).upsert({
+      id: user.id,
+      email: user.email!,
+    }, {
+      onConflict: 'id'
+    })
 
     // Check if user has any baby profiles - use admin client and don't use .single()
-    const { data: babyAccessList, error: accessError } = await supabaseAdmin
-      .from('baby_access')
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const { data: babyAccessList, error: accessError } = await (supabaseAdmin
+      .from('baby_access') as any)
       .select(`
         baby_id,
         babies (
@@ -56,7 +56,8 @@ export async function GET() {
     }
 
     // Return the first baby profile
-    const babyAccess = babyAccessList[0]
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const babyAccess = babyAccessList[0] as any
     return NextResponse.json({
       baby: babyAccess.babies,
       hasProfile: true

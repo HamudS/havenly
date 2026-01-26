@@ -32,7 +32,8 @@ function VerifyContent() {
 
       // Update user record
       try {
-        await supabase.from("users").upsert({
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        await (supabase.from("users") as any).upsert({
           id: session.user.id,
           email: session.user.email,
           last_sign_in: new Date().toISOString(),
@@ -44,8 +45,8 @@ function VerifyContent() {
       // Check for baby profiles
       let redirectPath = "/baby-setup";
       try {
-        const { data: babyAccess } = await supabase
-          .from("baby_access")
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const { data: babyAccess } = await (supabase.from("baby_access") as any)
           .select("baby_id")
           .eq("user_id", session.user.id)
           .limit(1);

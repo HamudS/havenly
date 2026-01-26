@@ -25,8 +25,8 @@ export async function PUT(request: NextRequest) {
     }
 
     // Verify user has access to this baby
-    const { data: access } = await supabaseAdmin
-      .from('baby_access')
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const { data: access } = await (supabaseAdmin.from('baby_access') as any)
       .select('id')
       .eq('baby_id', babyId)
       .eq('user_id', user.id)
@@ -42,8 +42,8 @@ export async function PUT(request: NextRequest) {
     if (name !== undefined) updateData.name = name
     if (feedingType !== undefined) updateData.feeding_type = feedingType
 
-    const { data: updatedBaby, error: updateError } = await supabaseAdmin
-      .from('babies')
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const { data: updatedBaby, error: updateError } = await (supabaseAdmin.from('babies') as any)
       .update(updateData)
       .eq('id', babyId)
       .select()

@@ -35,8 +35,8 @@ export async function POST(request: NextRequest) {
     }
 
     // Check if user has access to this baby
-    const { data: userAccess, error: accessError } = await supabase
-      .from('baby_access')
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const { data: userAccess, error: accessError } = await (supabase.from('baby_access') as any)
       .select('id')
       .eq('baby_id', babyId)
       .eq('user_id', user.id)
@@ -50,17 +50,17 @@ export async function POST(request: NextRequest) {
     }
 
     // Check if partner already has access
-    const { data: existingAccess } = await supabase
-      .from('baby_access')
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const partnerLookup = await (supabase.from('users') as any)
+      .select('id')
+      .eq('email', partnerEmail.toLowerCase())
+      .single()
+    
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const { data: existingAccess } = await (supabase.from('baby_access') as any)
       .select('id')
       .eq('baby_id', babyId)
-      .eq('user_id', (
-        await supabase
-          .from('users')
-          .select('id')
-          .eq('email', partnerEmail.toLowerCase())
-          .single()
-      ).data?.id || 'nonexistent')
+      .eq('user_id', partnerLookup.data?.id || 'nonexistent')
 
     if (existingAccess) {
       return NextResponse.json(
@@ -70,16 +70,16 @@ export async function POST(request: NextRequest) {
     }
 
     // Check if partner exists as a user
-    const { data: partnerUser } = await supabase
-      .from('users')
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const { data: partnerUser } = await (supabase.from('users') as any)
       .select('id, email')
       .eq('email', partnerEmail.toLowerCase())
       .single()
 
     if (partnerUser) {
       // Add existing user to baby access
-      const { error: shareError } = await supabase
-        .from('baby_access')
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const { error: shareError } = await (supabase.from('baby_access') as any)
         .insert({
           baby_id: babyId,
           user_id: partnerUser.id,
