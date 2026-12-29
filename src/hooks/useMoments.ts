@@ -60,7 +60,19 @@ export function useRecentMoments(babyId: string | null, limit = 5) {
       }
 
       const data = await response.json();
-      return data.moments || [];
+      // The API returns database rows (snake_case); map them to MomentLog
+      // so the dashboard can show each moment's text.
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      return (data.moments || []).map((row: any) => ({
+        id: row.id,
+        babyId: row.babyId ?? row.baby_id,
+        userId: row.userId ?? row.user_id,
+        category: row.category,
+        presetId: row.presetId ?? row.preset_id ?? undefined,
+        textSnapshot: row.textSnapshot ?? row.text_snapshot,
+        timestamp: row.timestamp,
+        createdAt: row.createdAt ?? row.created_at,
+      })) as MomentLog[];
     },
     enabled: !!babyId,
   });
