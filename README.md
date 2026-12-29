@@ -2,6 +2,8 @@
 
 AI-powered reassurance app for first-time parents. We help you understand what's common for your baby through gentle logging and age-appropriate reassurance.
 
+**[Try the live demo](https://havenly-plum.vercel.app)**. It needs no account and uses prewritten answers.
+
 ## Features
 
 - **One-Tap Logging**: Simple event tracking for feeds, naps, and crying
