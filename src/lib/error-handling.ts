@@ -328,20 +328,6 @@ function getErrorCodeFromStatus(statusCode: number, context?: string): ErrorCode
 }
 
 /**
- * Get appropriate error code for logging and debugging
- * @deprecated Use ERROR_CODES constants instead
- */
-function getErrorCode(error: Error | string | unknown, statusCode: number): string {
-  if (typeof error === 'string') {
-    return `USER_ERROR_${statusCode}`
-  } else if (error instanceof Error) {
-    const name = error.name || 'Error'
-    return `${name.toUpperCase()}_${statusCode}`
-  }
-  return `UNKNOWN_ERROR_${statusCode}`
-}
-
-/**
  * Retry logic with exponential backoff for network operations
  */
 export async function withRetry<T>(

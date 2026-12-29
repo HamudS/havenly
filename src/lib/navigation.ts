@@ -37,8 +37,6 @@ export class NavigationManager {
    * Checks if the current route is appropriate for the user's state
    */
   static isRouteAppropriate(currentPath: string, state: NavigationState): boolean {
-    const { user, hasBabyProfile, isLoading } = state
-    
     // Public routes that don't require authentication
     const publicRoutes = ['/', '/auth', '/privacy']
     if (publicRoutes.some(route => currentPath === route || currentPath.startsWith(route + '/'))) {

@@ -31,14 +31,14 @@ export default function PrivacyPage() {
               Our Privacy Promise
             </h2>
             <p className="text-[#4A4A4A] dark:text-dark-text-primary leading-relaxed mb-4">
-              At Havenly, we understand that your baby's information is deeply
-              personal. We're committed to protecting your privacy and being
-              completely transparent about how we handle your data. This isn't
-              just a legal document—it's our promise to you as fellow parents.
+              At Havenly, we understand that your baby&apos;s information is deeply
+              personal. We&apos;re committed to protecting your privacy and being
+              completely transparent about how we handle your data. This isn&apos;t
+              just a legal document—it&apos;s our promise to you as fellow parents.
             </p>
             <div className="bg-[#FAF9F7] dark:bg-dark-elevated rounded-xl p-4">
               <p className="text-[#4A4A4A] dark:text-dark-text-primary font-medium">
-                🔒 We never sell your data. Ever. Your baby's information stays
+                🔒 We never sell your data. Ever. Your baby&apos;s information stays
                 private and secure.
               </p>
             </div>
@@ -56,10 +56,10 @@ export default function PrivacyPage() {
                 </h3>
                 <ul className="list-disc list-inside text-[#4A4A4A] space-y-1 ml-4">
                   <li>
-                    Baby's birth date (required for age-appropriate reassurance)
+                    Baby&apos;s birth date (required for age-appropriate reassurance)
                   </li>
                   <li>
-                    Baby's name (optional, helps us speak more gently with you)
+                    Baby&apos;s name (optional, helps us speak more gently with you)
                   </li>
                   <li>Feeding type (optional, for relevant guidance)</li>
                 </ul>
@@ -98,13 +98,13 @@ export default function PrivacyPage() {
                 <span className="text-[#a8c2b5] text-xl">✓</span>
                 <p className="text-[#4A4A4A]">
                   Generate age-appropriate, calming reassurance based on your
-                  baby's patterns
+                  baby&apos;s patterns
                 </p>
               </div>
               <div className="flex items-start space-x-3">
                 <span className="text-[#a8c2b5] text-xl">✓</span>
                 <p className="text-[#4A4A4A]">
-                  Provide personalized guidance that considers your baby's
+                  Provide personalized guidance that considers your baby&apos;s
                   individual development
                 </p>
               </div>
@@ -126,7 +126,7 @@ export default function PrivacyPage() {
           {/* What We Don't Do */}
           <section>
             <h2 className="text-xl font-semibold text-[#4A4A4A] mb-4">
-              What We Don't Do
+              What We Don&apos;t Do
             </h2>
             <div className="bg-red-50/50 rounded-xl p-6 space-y-3">
               <div className="flex items-start space-x-3">
@@ -139,21 +139,21 @@ export default function PrivacyPage() {
               <div className="flex items-start space-x-3">
                 <span className="text-red-500 text-xl">✗</span>
                 <p className="text-[#4A4A4A]">
-                  <strong>We don't track you across the web</strong> or use
+                  <strong>We don&apos;t track you across the web</strong> or use
                   invasive analytics
                 </p>
               </div>
               <div className="flex items-start space-x-3">
                 <span className="text-red-500 text-xl">✗</span>
                 <p className="text-[#4A4A4A]">
-                  <strong>We don't share your information</strong> with third
+                  <strong>We don&apos;t share your information</strong> with third
                   parties for marketing
                 </p>
               </div>
               <div className="flex items-start space-x-3">
                 <span className="text-red-500 text-xl">✗</span>
                 <p className="text-[#4A4A4A]">
-                  <strong>We don't provide medical advice</strong> or replace
+                  <strong>We don&apos;t provide medical advice</strong> or replace
                   healthcare professionals
                 </p>
               </div>
@@ -204,7 +204,7 @@ export default function PrivacyPage() {
                 <li>Performance metrics (to keep the app fast)</li>
               </ul>
               <p className="text-[#4A4A4A] mt-3">
-                <strong>What we don't track:</strong>
+                <strong>What we don&apos;t track:</strong>
               </p>
               <ul className="list-disc list-inside text-[#4A4A4A] space-y-1 ml-4">
                 <li>Personal identifiers or baby-specific information</li>
@@ -241,7 +241,7 @@ export default function PrivacyPage() {
                     Update Information
                   </h3>
                   <p className="text-[#4A4A4A] text-sm">
-                    Modify or correct your baby's profile information anytime
+                    Modify or correct your baby&apos;s profile information anytime
                   </p>
                 </div>
 
@@ -273,7 +273,7 @@ export default function PrivacyPage() {
             </h2>
             <div className="bg-[#a8c2b5]/10 rounded-xl p-6">
               <p className="text-[#4A4A4A] mb-4">
-                We're here to help and answer any questions about your privacy.
+                We&apos;re here to help and answer any questions about your privacy.
                 As fellow parents, we understand how important this is.
               </p>
               <div className="space-y-2">
@@ -281,7 +281,7 @@ export default function PrivacyPage() {
                   <strong>Email us:</strong> privacy@havenly.app
                 </p>
                 <p className="text-[#4A4A4A]">
-                  <strong>Response time:</strong> We'll get back to you within
+                  <strong>Response time:</strong> We&apos;ll get back to you within
                   24 hours
                 </p>
               </div>
@@ -294,8 +294,8 @@ export default function PrivacyPage() {
               Policy Updates
             </h2>
             <p className="text-[#4A4A4A]">
-              If we need to update this privacy policy, we'll notify you by
-              email at least 30 days before any changes take effect. We'll never
+              If we need to update this privacy policy, we&apos;ll notify you by
+              email at least 30 days before any changes take effect. We&apos;ll never
               make changes that reduce your privacy protections without your
               explicit consent.
             </p>

@@ -67,7 +67,7 @@ export const queryKeys = {
 
 // Invalidation helpers
 export const invalidateQueries = {
-  events: (queryClient: QueryClient, babyId?: string) => {
+  events: (queryClient: QueryClient, _babyId?: string) => {
     // Invalidate all events-related queries
     queryClient.invalidateQueries({ queryKey: ["events"] });
   },

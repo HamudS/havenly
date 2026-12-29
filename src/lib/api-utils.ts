@@ -5,8 +5,8 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { log } from "./logger";
-import { checkRateLimitAsync, applySecurityHeaders, rateLimits } from "./security";
-import { createErrorResponse, ERROR_CODES, type ErrorCode } from "./error-handling";
+import { checkRateLimitAsync, applySecurityHeaders } from "./security";
+import { ERROR_CODES, type ErrorCode } from "./error-handling";
 
 // API version
 export const API_VERSION = "1.0.0";
@@ -75,13 +75,6 @@ export function apiError(
   code?: ErrorCode,
   details?: Record<string, unknown>
 ): NextResponse {
-  const { response } = createErrorResponse(message, status, undefined, code);
-  
-  // Convert to NextResponse and add details
-  const body = JSON.parse(new TextDecoder().decode(
-    new Uint8Array(/* response body would go here */)
-  ));
-  
   const nextResponse = NextResponse.json(
     {
       success: false,

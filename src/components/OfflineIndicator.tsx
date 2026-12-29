@@ -35,7 +35,7 @@ export function OfflineIndicator() {
           cloud_off
         </span>
         <span className="text-sm text-white font-medium">
-          You're offline
+          You&apos;re offline
         </span>
       </div>
     </div>

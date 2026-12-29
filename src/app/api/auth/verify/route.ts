@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
-import { createErrorResponse } from '@/lib/error-handling'
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,

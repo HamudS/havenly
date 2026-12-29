@@ -21,11 +21,11 @@ import { createErrorResponse, withRetry } from "@/lib/error-handling";
 const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY || "";
 const OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1/chat/completions";
 
-export async function GET(request: NextRequest) {
+export async function GET(_request: NextRequest) {
   return handleSecondaryReassurance();
 }
 
-export async function POST(request: NextRequest) {
+export async function POST(_request: NextRequest) {
   return handleSecondaryReassurance();
 }
 
@@ -227,7 +227,7 @@ async function generateSecondaryReassurance(
 
   // Create age-appropriate context
   let ageContext = "";
-  let ageWeeks = Math.floor(ageInDays / 7);
+  const ageWeeks = Math.floor(ageInDays / 7);
   if (ageInDays < 7) {
     ageContext = "newborn (first week)";
   } else if (ageInDays < 30) {
@@ -388,7 +388,6 @@ function getStructuredFallback(
   const babyName = babyProfile.name || "your baby";
   const calmingPhrase = getRandomCalmingPhrase();
 
-  const ageWeeks = Math.floor(ageInDays / 7);
   let ageDescription = "";
   if (ageInDays < 30) {
     ageDescription = "these early weeks";

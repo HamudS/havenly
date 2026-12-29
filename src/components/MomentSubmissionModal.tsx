@@ -205,7 +205,7 @@ export function MomentSubmissionModal({
 
         {/* Gentle hint */}
         <p className="text-center text-xs text-[#757575] dark:text-dark-text-secondary mt-4">
-          We're here to help you make sense of it
+          We&apos;re here to help you make sense of it
         </p>
       </div>
     </div>

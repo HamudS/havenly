@@ -46,7 +46,7 @@ export class ErrorBoundary extends Component<Props, State> {
               Something went wrong
             </h2>
             <p className="text-[#757575] text-sm mb-6 leading-relaxed">
-              We're sorry, but something unexpected happened. Don't worry - your data is safe.
+              We&apos;re sorry, but something unexpected happened. Don&apos;t worry - your data is safe.
             </p>
             <button
               onClick={() => window.location.reload()}

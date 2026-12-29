@@ -8,11 +8,6 @@ interface QueryProviderProps {
   children: ReactNode;
 }
 
-// Lazy load devtools to avoid hydration issues
-function ReactQueryDevtoolsProduction() {
-  return null;
-}
-
 export function QueryProvider({ children }: QueryProviderProps) {
   // Create a new QueryClient instance for each session
   // This prevents data from being shared between users

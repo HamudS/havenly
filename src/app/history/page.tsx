@@ -52,7 +52,6 @@ interface GroupedMoments {
 }
 
 function HistoryContent() {
-  const router = useRouter();
   const [events, setEvents] = useState<Event[]>([]);
   const [moments, setMoments] = useState<Moment[]>([]);
   const [reassurances, setReassurances] = useState<SavedReassurance[]>([]);
@@ -527,7 +526,7 @@ function HistoryContent() {
                   No events yet
                 </h2>
                 <p className="text-[#757575] dark:text-dark-text-secondary text-sm mb-6">
-                  Start logging to see your baby's day here.
+                  Start logging to see your baby&apos;s day here.
                 </p>
                 <Link
                   href="/dashboard"
@@ -585,7 +584,7 @@ function HistoryContent() {
                               </p>
                               {event.notes && (
                                 <p className="text-[#9a9a9a] dark:text-dark-text-muted text-xs mt-2 italic">
-                                  "{event.notes}"
+                                  &quot;{event.notes}&quot;
                                 </p>
                               )}
                             </div>

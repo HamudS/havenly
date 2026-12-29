@@ -10,7 +10,7 @@ import { MomentSubmissionModal } from "@/components/MomentSubmissionModal";
 import { AgeContextCard } from "@/components/AgeContextCard";
 import { useBabyProfile } from "@/hooks/useBabyProfile";
 import { useRecentMoments } from "@/hooks/useMoments";
-import type { MomentCategory, PresetSentence, MomentLog } from "@/types";
+import type { MomentCategory, PresetSentence } from "@/types";
 
 function DashboardContent() {
   const [showCategoryModal, setShowCategoryModal] = useState(false);
@@ -131,7 +131,7 @@ function DashboardContent() {
               What just happened?
             </h1>
             <p className="text-base text-[#757575] dark:text-dark-text-secondary">
-              We're here to help you make sense of it
+              We&apos;re here to help you make sense of it
             </p>
           </div>
 
@@ -215,10 +215,10 @@ function DashboardContent() {
                   </span>
                 </div>
                 <h3 className="font-semibold mb-1 text-[#4A4A4A] dark:text-dark-text-primary">
-                  You're just getting started
+                  You&apos;re just getting started
                 </h3>
                 <p className="text-sm text-[#757575] dark:text-dark-text-secondary">
-                  Tap "What just happened?" above to capture your first moment.
+                  Tap &quot;What just happened?&quot; above to capture your first moment.
                 </p>
               </div>
             )}

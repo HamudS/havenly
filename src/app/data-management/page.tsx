@@ -103,7 +103,7 @@ export default function DataManagementPage() {
             </h2>
             <p className="text-[#4A4A4A] dark:text-dark-text-primary mb-4">
               Download a complete copy of all your information stored in
-              Havenly. This includes your baby's profile, event history, and
+              Havenly. This includes your baby&apos;s profile, event history, and
               account details.
             </p>
 
@@ -118,7 +118,7 @@ export default function DataManagementPage() {
 
             <div className="bg-[#FAF9F7] dark:bg-dark-elevated rounded-xl p-4 mb-4">
               <h3 className="font-medium text-[#4A4A4A] dark:text-dark-text-primary mb-2">
-                What's included in your export:
+                What&apos;s included in your export:
               </h3>
               <ul className="list-disc list-inside text-[#4A4A4A] dark:text-dark-text-primary space-y-1 ml-4 text-sm">
                 <li>
@@ -217,7 +217,7 @@ export default function DataManagementPage() {
               Delete Your Account
             </h2>
             <p className="text-[#4A4A4A] dark:text-dark-text-primary mb-4">
-              If you'd like to permanently delete your account and all
+              If you&apos;d like to permanently delete your account and all
               associated data, please contact us. This action cannot be undone.
             </p>
 
@@ -250,7 +250,7 @@ export default function DataManagementPage() {
               Questions About Your Privacy?
             </h2>
             <p className="text-[#4A4A4A] dark:text-dark-text-primary mb-4">
-              We're here to help with any questions about your data, privacy, or
+              We&apos;re here to help with any questions about your data, privacy, or
               how Havenly works.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">

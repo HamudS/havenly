@@ -117,7 +117,7 @@ function AuthContent() {
             Welcome, we understand this journey can be a lot.
           </p>
           <h2 className="text-[#4A4A4A] dark:text-dark-text-primary text-[24px] font-medium leading-tight text-center mb-8">
-            Let's get you settled
+            Let&apos;s get you settled
           </h2>
 
           {/* Error Messages */}
@@ -214,7 +214,7 @@ function AuthContent() {
           </form>
 
           <p className="text-[#757575] dark:text-dark-text-secondary text-[14px] font-normal mt-8 text-center max-w-xs leading-relaxed">
-            We'll send you a magic link to sign in securely.
+            We&apos;ll send you a magic link to sign in securely.
           </p>
         </div>
       </div>

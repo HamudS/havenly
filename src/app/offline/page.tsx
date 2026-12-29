@@ -21,11 +21,11 @@ export default function OfflinePage() {
 
       {/* Message */}
       <h1 className="text-2xl font-semibold mb-3 text-center text-[#4A4A4A] dark:text-dark-text-primary">
-        You're offline
+        You&apos;re offline
       </h1>
 
       <p className="text-center mb-8 max-w-sm text-[#757575] dark:text-dark-text-secondary">
-        Don't worry - your data is safe. We'll sync everything when you're back
+        Don&apos;t worry - your data is safe. We&apos;ll sync everything when you&apos;re back
         online.
       </p>
 
@@ -43,7 +43,7 @@ export default function OfflinePage() {
               Remember
             </p>
             <p className="text-sm text-[#757575] dark:text-dark-text-secondary">
-              You're doing an amazing job. Take a breath - your baby is lucky to
+              You&apos;re doing an amazing job. Take a breath - your baby is lucky to
               have you.
             </p>
           </div>

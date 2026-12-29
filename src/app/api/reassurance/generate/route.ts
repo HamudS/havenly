@@ -344,7 +344,7 @@ async function generateReassuranceResponse(
 
   // Create age-appropriate context
   let ageContext = "";
-  let ageWeeks = Math.floor(ageInDays / 7);
+  const ageWeeks = Math.floor(ageInDays / 7);
   if (ageInDays < 7) {
     ageContext = "newborn (first week)";
   } else if (ageInDays < 30) {
@@ -363,7 +363,7 @@ async function generateReassuranceResponse(
   const cryEvents = recentEvents.filter((e) => e.type === "cry");
 
   // Build detailed activity summary
-  let activityDetails = [];
+  const activityDetails = [];
   if (feedEvents.length > 0)
     activityDetails.push(
       `${feedEvents.length} feeding${feedEvents.length > 1 ? "s" : ""}`,

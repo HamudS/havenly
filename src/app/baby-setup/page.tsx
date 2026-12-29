@@ -1,13 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { BabyProfileInput } from "@/types";
 import { validateBabyProfileInput } from "@/lib/validation";
 import { DatePicker } from "@/components/DatePicker";
 
 export default function BabySetupPage() {
-  const router = useRouter();
   const [formData, setFormData] = useState<Partial<BabyProfileInput>>({
     feedingType: "breast",
   });
@@ -297,7 +295,7 @@ export default function BabySetupPage() {
                 )}
               </button>
               <p className="mt-4 text-center text-sm text-[#757575]">
-                You're doing great. We'll handle the rest.
+                You&apos;re doing great. We&apos;ll handle the rest.
               </p>
             </div>
           </form>

@@ -34,9 +34,6 @@ interface ExpandedSections {
 function ReassuranceContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const shouldGenerate = searchParams.get("generate") === "true";
-  const isSecondary = searchParams.get("secondary") === "true";
-  const momentId = searchParams.get("momentId");
   const { data: babyProfileData } = useBabyProfile();
 
   const [loading, setLoading] = useState(true);
@@ -459,7 +456,7 @@ function ReassuranceContent() {
           <h2 className="text-[18px] md:text-[22px] font-bold text-[#4A4A4A] dark:text-dark-text-primary leading-tight max-w-md mx-auto">
             Nothing here looks concerning.
             <br />
-            You're doing a great job.
+            You&apos;re doing a great job.
           </h2>
         </section>
       </main>

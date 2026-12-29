@@ -3,7 +3,7 @@ import { DatabaseService } from '@/lib/database'
 import { getServerUser } from '@/lib/auth-server'
 import { createErrorResponse, withRetry } from '@/lib/error-handling'
 
-export async function GET(request: NextRequest) {
+export async function GET(_request: NextRequest) {
   try {
     // Get authenticated user
     const user = await getServerUser()

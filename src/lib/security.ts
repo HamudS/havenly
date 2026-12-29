@@ -91,7 +91,7 @@ function isRedisConfigured(): boolean {
 /**
  * Redis-based rate limiters (created lazily)
  */
-let redisRateLimiters: {
+const redisRateLimiters: {
   auth?: Ratelimit
   logging?: Ratelimit
   reassurance?: Ratelimit

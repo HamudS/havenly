@@ -26,7 +26,6 @@ export async function GET() {
     })
 
     // Check if user has any baby profiles - use admin client and don't use .single()
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { data: babyAccessList, error: accessError } = await (supabaseAdmin
       .from('baby_access') as any)
       .select(`

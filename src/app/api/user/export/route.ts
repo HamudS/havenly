@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createSupabaseServerClient } from '@/lib/supabase-server'
-import { applySecurityHeaders, checkRateLimit, rateLimits } from '@/lib/security'
+import { applySecurityHeaders, checkRateLimit } from '@/lib/security'
 
 /**
  * Data export endpoint for user transparency

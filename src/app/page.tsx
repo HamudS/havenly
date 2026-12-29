@@ -231,7 +231,7 @@ export default function Home() {
                       maxWidth: "400px",
                     }}
                   >
-                    Havenly helps you understand your baby's patterns and feel
+                    Havenly helps you understand your baby&apos;s patterns and feel
                     confident about what to do next.
                   </p>
                 </div>
@@ -250,7 +250,7 @@ export default function Home() {
                       boxShadow: "0 20px 40px -10px rgba(168, 194, 181, 0.3)",
                     }}
                   >
-                    <span>Let's get started</span>
+                    <span>Let&apos;s get started</span>
                     <span className="material-symbols-outlined group-hover:translate-x-1 transition-transform text-lg">
                       arrow_forward
                     </span>
@@ -417,7 +417,7 @@ export default function Home() {
                       lineHeight: 1.6,
                     }}
                   >
-                    Understand what's common for your baby's age and stage.
+                    Understand what&apos;s common for your baby&apos;s age and stage.
                   </p>
                 </div>
               </div>
@@ -667,7 +667,7 @@ export default function Home() {
                   }}
                   onClick={() => setShowHowItWorks(false)}
                 >
-                  <span>Let's get started</span>
+                  <span>Let&apos;s get started</span>
                   <span className="material-symbols-outlined text-lg">
                     arrow_forward
                   </span>
