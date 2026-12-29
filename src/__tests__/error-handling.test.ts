@@ -22,7 +22,7 @@ describe('Error Codes', () => {
   })
 
   it('should follow naming convention', () => {
-    for (const [key, code] of Object.entries(ERROR_CODES)) {
+    for (const code of Object.values(ERROR_CODES)) {
       // Code should start with category prefix
       expect(code).toMatch(/^[A-Z]+_\d{4}$/)
     }

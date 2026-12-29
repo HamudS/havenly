@@ -16,7 +16,6 @@ import {
   isValidEmail, 
   hashSensitiveData,
   checkRateLimit,
-  rateLimits 
 } from '@/lib/security'
 
 describe('Security utilities', () => {

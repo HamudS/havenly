@@ -9,17 +9,23 @@ import {
   validateMomentLog,
   validatePresetSentence,
   validateReassuranceResponse,
+} from '@/lib/validation.utils'
+import {
   transformBabyRow,
   transformMomentRow,
   transformPresetSentenceRow,
   calculateBabyAgeDays,
   calculateBabyAgeWeeks,
   getTimeOfDay,
-  type BabyProfileInput,
-  type MomentLogInput,
-  type PresetSentenceInput,
-  type ReassuranceResponseInput
+} from '@/lib/data-transforms'
+import type {
+  BabyProfileInput,
+  MomentLogInput,
+  PresetSentence as PresetSentenceInput,
+  ReassuranceResponse,
 } from '@/types'
+
+type ReassuranceResponseInput = ReassuranceResponse
 
 describe('Data Validation', () => {
   describe('validateBabyProfile', () => {
@@ -132,11 +138,18 @@ describe('Data Validation', () => {
   describe('validateReassuranceResponse', () => {
     it('should validate valid reassurance response input', () => {
       const input: ReassuranceResponseInput = {
+        id: '123e4567-e89b-12d3-a456-426614174000',
         content: 'Take a deep breath. This is common for babies at this age.',
+        timestamp: new Date('2024-02-15T09:00:00Z'),
         context: {
           babyAge: 30,
-          momentCategory: 'feed',
-          momentText: 'Feeding felt harder than usual today',
+          recentEvents: [],
+          patterns: {
+            feedingFrequency: 'moderate',
+            napDuration: 'moderate',
+            cryingPattern: 'minimal',
+            overallTrend: 'stable'
+          },
           timeOfDay: 'morning'
         }
       }

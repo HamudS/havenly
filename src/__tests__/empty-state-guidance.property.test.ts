@@ -4,16 +4,35 @@
  * Validates: Requirements 11.1
  */
 
-import * as fc from 'fast-check'
-import { render, waitFor, act } from '@testing-library/react'
+import { render as rtlRender, waitFor, act } from '@testing-library/react'
 import '@testing-library/jest-dom'
 import React from 'react'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+
+// Pages use React Query hooks, so every render needs a fresh QueryClient
+function render(ui: React.ReactElement) {
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  })
+  return rtlRender(
+    React.createElement(QueryClientProvider, { client: queryClient }, ui)
+  )
+}
 
 // Mock the auth context and components
 jest.mock('@/contexts/AuthContext', () => ({
   useAuth: () => ({
     user: { id: 'test-user', email: 'test@example.com' },
     signOut: jest.fn()
+  })
+}))
+
+jest.mock('@/contexts/ThemeContext', () => ({
+  useTheme: () => ({
+    theme: 'light',
+    resolvedTheme: 'light',
+    setTheme: jest.fn(),
+    toggleTheme: jest.fn()
   })
 }))
 
@@ -83,7 +102,7 @@ describe('Property-Based Tests: Empty State Guidance', () => {
       await waitFor(() => {
         const bodyText = document.body.textContent || ''
         expect(bodyText).toContain("You're just getting started")
-        expect(bodyText).toContain("We'll help you understand the patterns as they develop")
+        expect(bodyText).toContain('to capture your first moment')
       }, { timeout: 3000 })
 
       unmountDashboard()
@@ -97,8 +116,8 @@ describe('Property-Based Tests: Empty State Guidance', () => {
 
       await waitFor(() => {
         const bodyText = document.body.textContent || ''
-        expect(bodyText).toContain("No events yet")
-        expect(bodyText).toContain("Start logging to see your baby's day here")
+        // History opens on the Moments tab, which has its own gentle empty state
+        expect(bodyText).toContain('Start capturing moments to see them here')
       }, { timeout: 3000 })
 
       unmountHistory()

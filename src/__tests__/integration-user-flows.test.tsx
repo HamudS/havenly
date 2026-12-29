@@ -97,6 +97,28 @@ jest.mock('@/contexts/AuthContext', () => ({
   })
 }))
 
+// The real DatePicker is a custom calendar popover. A plain date input keeps
+// these flow tests focused on the setup page itself.
+jest.mock('@/components/DatePicker', () => ({
+  DatePicker: ({ onChange, value, label, helperText }: {
+    onChange: (date: string) => void
+    value?: string
+    label?: string
+    helperText?: string
+  }) => (
+    <div>
+      {label && <label>{label}</label>}
+      <input
+        type="date"
+        aria-label="Birth date"
+        value={value || ''}
+        onChange={(e) => onChange(e.target.value)}
+      />
+      {helperText && <p>{helperText}</p>}
+    </div>
+  )
+}))
+
 // Mock fetch for API calls
 global.fetch = jest.fn()
 
@@ -105,12 +127,11 @@ import Home from '@/app/page'
 import AuthPage from '@/app/auth/page'
 import BabySetupPage from '@/app/baby-setup/page'
 
-// Test wrapper with providers
-const TestWrapper = ({ children }: { children: React.ReactNode }) => (
-  <div data-testid="test-wrapper">
-    {children}
-  </div>
-)
+const BIRTH_DATE = '2025-12-29'
+
+function enterBirthDate(date: string = BIRTH_DATE) {
+  fireEvent.change(screen.getByLabelText('Birth date'), { target: { value: date } })
+}
 
 describe('Core User Flow Integration Tests', () => {
   beforeEach(() => {
@@ -124,8 +145,8 @@ describe('Core User Flow Integration Tests', () => {
       render(<Home />)
 
       // Validate calming landing page elements
-      expect(screen.getByText('Wondering if your baby is normal?')).toBeInTheDocument()
-      expect(screen.getByText('Havenly helps you understand your baby\'s patterns and feel confident about what to do next.')).toBeInTheDocument()
+      expect(screen.getByRole('heading', { level: 1, name: 'Wondering if your baby is normal?' })).toBeInTheDocument()
+      expect(screen.getByText(/Havenly helps you understand your baby's patterns and feel\s+confident about what to do next/)).toBeInTheDocument()
       
       // Check for calming design elements
       expect(screen.getByText('Privacy first design')).toBeInTheDocument()
@@ -142,12 +163,11 @@ describe('Core User Flow Integration Tests', () => {
     })
 
     it('should provide clear navigation to authentication', async () => {
-      const user = userEvent.setup()
       render(<Home />)
 
-      const joinButton = screen.getByText('Join early access')
-      expect(joinButton).toBeInTheDocument()
-      expect(joinButton.closest('a')).toHaveAttribute('href', '/auth')
+      const startLink = screen.getByRole('link', { name: /Let's get started/ })
+      expect(startLink).toHaveAttribute('href', '/auth')
+      expect(screen.getByRole('link', { name: 'Log in' })).toHaveAttribute('href', '/auth')
     })
   })
 
@@ -158,11 +178,11 @@ describe('Core User Flow Integration Tests', () => {
       // Validate calming auth messaging
       expect(screen.getByText('Let\'s get you settled')).toBeInTheDocument()
       expect(screen.getByText('Welcome, we understand this journey can be a lot.')).toBeInTheDocument()
-      expect(screen.getByText('We\'ll take this one step at a time.')).toBeInTheDocument()
+      expect(screen.getByText('We\'ll send you a magic link to sign in securely.')).toBeInTheDocument()
 
       // Check for email input and continue button
       expect(screen.getByPlaceholderText('Enter your email')).toBeInTheDocument()
-      expect(screen.getByText('Continue')).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: /Continue with Email/ })).toBeInTheDocument()
       expect(screen.getByText('Sign in with Google')).toBeInTheDocument()
     })
 
@@ -171,7 +191,7 @@ describe('Core User Flow Integration Tests', () => {
       render(<AuthPage />)
 
       const emailInput = screen.getByPlaceholderText('Enter your email')
-      const continueButton = screen.getByText('Continue')
+      const continueButton = screen.getByRole('button', { name: /Continue with Email/ })
       
       // Test with valid email
       await user.type(emailInput, 'parent@example.com')
@@ -198,41 +218,28 @@ describe('Core User Flow Integration Tests', () => {
       render(<BabySetupPage />)
 
       // Validate calming setup messaging
-      expect(screen.getByText('Tell us about your little one')).toBeInTheDocument()
-      expect(screen.getByText('This helps us tailor everything to your baby\'s age.')).toBeInTheDocument()
-      expect(screen.getByText('You can always update these details later in settings.')).toBeInTheDocument()
+      expect(screen.getByRole('heading', { level: 1, name: 'Tell us a little about your baby' })).toBeInTheDocument()
+      expect(screen.getByText(/Just the basics/)).toBeInTheDocument()
+      expect(screen.getByText('We use this to personalize your reassurance and guidance.')).toBeInTheDocument()
 
       // Check required and optional fields - verify form elements exist
-      expect(screen.getByText('Baby\'s date of birth')).toBeInTheDocument()
-      expect(screen.getByText('Baby\'s name (optional)')).toBeInTheDocument()
-      expect(screen.getByPlaceholderText('e.g., Mila')).toBeInTheDocument() // Name input
+      expect(screen.getByText('When was your baby born?')).toBeInTheDocument()
+      expect(screen.getByText('What do you call your baby?')).toBeInTheDocument()
+      expect(screen.getByPlaceholderText('Baby\'s name (Optional)')).toBeInTheDocument() // Name input
       
       // Verify feeding type defaults to breast (calming default)
       const breastOption = screen.getByText('Breast').closest('button')
-      expect(breastOption).toHaveClass('border-[#8aa2a8]') // Selected state
+      expect(breastOption).toHaveClass('border-[#a8c2b5]') // Selected state
 
-      // Fill out minimal required information
-      const allInputs = screen.getAllByDisplayValue('')
-      const birthDateInput = allInputs.find(input => 
-        input.getAttribute('type') === 'date'
-      )
-      
-      if (birthDateInput) {
-        const yesterday = new Date()
-        yesterday.setDate(yesterday.getDate() - 1)
-        const birthDateValue = yesterday.toISOString().split('T')[0]
-        await user.type(birthDateInput, birthDateValue)
-      }
-
-      // Submit setup
-      const setupContinueButton = screen.getByText('Continue')
-      await user.click(setupContinueButton)
+      // Fill out minimal required information and submit
+      enterBirthDate()
+      await user.click(screen.getByRole('button', { name: /Continue/ }))
 
       await waitFor(() => {
         expect(global.fetch).toHaveBeenCalledWith('/api/baby/setup', expect.objectContaining({
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: expect.stringContaining('2025-12-29') // Use a fixed date for testing
+          body: expect.stringContaining(BIRTH_DATE)
         }))
       })
     })
@@ -253,22 +260,10 @@ describe('Core User Flow Integration Tests', () => {
       render(<BabySetupPage />)
 
       // Fill out baby information with partner
-      const allInputs = screen.getAllByDisplayValue('')
-      const birthDateInput = allInputs.find(input => 
-        input.getAttribute('type') === 'date'
-      )
-      const partnerEmailInput = screen.getByPlaceholderText('Partner\'s email')
-      
-      if (birthDateInput) {
-        const yesterday = new Date()
-        yesterday.setDate(yesterday.getDate() - 1)
-        const birthDateValue = yesterday.toISOString().split('T')[0]
-        await user.type(birthDateInput, birthDateValue)
-      }
-      await user.type(partnerEmailInput, 'partner@example.com')
+      enterBirthDate()
+      await user.type(screen.getByPlaceholderText('Partner\'s email address'), 'partner@example.com')
 
-      const continueButton = screen.getByText('Continue')
-      await user.click(continueButton)
+      await user.click(screen.getByRole('button', { name: /Continue/ }))
 
       await waitFor(() => {
         expect(global.fetch).toHaveBeenCalledWith('/api/baby/setup', expect.objectContaining({
@@ -294,7 +289,7 @@ describe('Core User Flow Integration Tests', () => {
         { component: BabySetupPage, name: 'Setup' }
       ]
 
-      for (const { component: Component, name } of pages) {
+      for (const { component: Component } of pages) {
         const { container } = render(<Component />)
 
         // Check for rounded, soft design elements (calming)
@@ -339,8 +334,8 @@ describe('Core User Flow Integration Tests', () => {
       render(<BabySetupPage />)
 
       // Check for proper form labels and inputs
-      expect(screen.getByText('Baby\'s date of birth')).toBeInTheDocument()
-      expect(screen.getByText('Baby\'s name (optional)')).toBeInTheDocument()
+      expect(screen.getByText('When was your baby born?')).toBeInTheDocument()
+      expect(screen.getByText('What do you call your baby?')).toBeInTheDocument()
 
       // Check touch target sizes for buttons
       const buttons = screen.getAllByRole('button')
@@ -362,9 +357,10 @@ describe('Core User Flow Integration Tests', () => {
     it('should support one-handed operation with thumb-zone placement', async () => {
       render(<BabySetupPage />)
 
-      // Check for thumb-zone class on primary action
-      const continueButton = screen.getByText('Continue').closest('button')
-      expect(continueButton?.closest('.thumb-zone')).toBeInTheDocument()
+      // The primary action is a full-width submit button at the bottom of the form
+      const continueButton = screen.getByRole('button', { name: /Continue/ })
+      expect(continueButton).toHaveAttribute('type', 'submit')
+      expect(continueButton.className).toContain('w-full')
     })
   })
 
@@ -377,22 +373,9 @@ describe('Core User Flow Integration Tests', () => {
 
       render(<BabySetupPage />)
 
-      // Fill out form
-      const allInputs = screen.getAllByDisplayValue('')
-      const birthDateInput = allInputs.find(input => 
-        input.getAttribute('type') === 'date'
-      )
-      
-      if (birthDateInput) {
-        const yesterday = new Date()
-        yesterday.setDate(yesterday.getDate() - 1)
-        const birthDateValue = yesterday.toISOString().split('T')[0]
-        await user.type(birthDateInput, birthDateValue)
-      }
-
-      // Submit form
-      const continueButton = screen.getByText('Continue')
-      await user.click(continueButton)
+      // Fill out and submit the form
+      enterBirthDate()
+      await user.click(screen.getByRole('button', { name: /Continue/ }))
 
       // Should not show technical error messages (but may show user-friendly error messages)
       await waitFor(() => {
@@ -403,7 +386,7 @@ describe('Core User Flow Integration Tests', () => {
       })
 
       // Should maintain calming interface
-      expect(screen.getByText('Tell us about your little one')).toBeInTheDocument()
+      expect(screen.getByRole('heading', { level: 1, name: 'Tell us a little about your baby' })).toBeInTheDocument()
     })
   })
 })

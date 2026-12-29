@@ -6,7 +6,6 @@
 
 import * as fc from 'fast-check'
 import { validateBabyProfileInput } from '@/lib/validation'
-import { BabyProfileInput, FeedingTypeSchema } from '@/types'
 
 describe('Property-Based Tests: Baby Profile Creation', () => {
   // Generator for valid birth dates (past dates only, excluding today)
@@ -14,18 +13,6 @@ describe('Property-Based Tests: Baby Profile Creation', () => {
     min: new Date('2000-01-01'),
     max: new Date(Date.now() - 24 * 60 * 60 * 1000) // Yesterday or earlier
   }).filter(date => !isNaN(date.getTime())) // Ensure valid dates only
-
-  // Generator for valid baby names (optional)
-  const validNameArb = fc.option(
-    fc.string({ minLength: 1, maxLength: 50 }).filter(s => s.trim().length > 0),
-    { nil: undefined }
-  )
-
-  // Generator for valid feeding types (optional)
-  const validFeedingTypeArb = fc.option(
-    fc.constantFrom('breast', 'bottle', 'mixed'),
-    { nil: undefined }
-  )
 
   /**
    * Property 2: Baby Profile Creation with Minimal Data

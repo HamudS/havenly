@@ -3,7 +3,7 @@
  * Tests moment-based reassurance generation
  */
 
-import { describe, it, expect, beforeEach, jest } from '@jest/globals'
+import { describe, it, expect, beforeEach } from '@jest/globals'
 
 describe('POST /api/reassurance/generate', () => {
   beforeEach(() => {

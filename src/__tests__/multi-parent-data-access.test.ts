@@ -6,40 +6,17 @@
 
 import * as fc from 'fast-check'
 
-// Mock Supabase for testing
-jest.mock('@/lib/supabase', () => ({
-  supabase: {
-    from: jest.fn(() => ({
-      select: jest.fn(() => ({
-        eq: jest.fn(() => ({
-          single: jest.fn(),
-          order: jest.fn(() => ({
-            limit: jest.fn()
-          }))
-        })),
-        insert: jest.fn(() => ({
-          select: jest.fn(() => ({
-            single: jest.fn()
-          }))
-        })),
-        update: jest.fn(() => ({
-          eq: jest.fn(() => ({
-            select: jest.fn(() => ({
-              single: jest.fn()
-            }))
-          }))
-        })),
-        gte: jest.fn(),
-        lte: jest.fn(),
-        gt: jest.fn(),
-        limit: jest.fn()
-      }))
-    }))
-  }
+// DatabaseService gets its clients from supabase-server, so mock that module
+// and hand back one shared fake client that each test can program.
+const mockSupabase = { from: jest.fn() }
+
+jest.mock('@/lib/supabase-server', () => ({
+  createSupabaseServerClient: jest.fn(async () => mockSupabase),
+  createSupabaseAdminClient: jest.fn(() => mockSupabase)
 }))
 
 import { DatabaseService } from '@/lib/database'
-import type { BabyProfile, EventLog, User, BabyAccess } from '@/types'
+import type { BabyAccess } from '@/types'
 
 describe('Multi-Parent Data Access Property Tests', () => {
   // Generators for test data
@@ -87,7 +64,7 @@ describe('Multi-Parent Data Access Property Tests', () => {
     metadata: fc.record({})
   })
 
-  const babyAccessArb = fc.record({
+  const _babyAccessArb = fc.record({
     id: uuidArb,
     babyId: uuidArb,
     userId: uuidArb,
@@ -114,7 +91,7 @@ describe('Multi-Parent Data Access Property Tests', () => {
           fc.array(eventLogArb, { minLength: 1, maxLength: 20 }), // Multiple events
           async (baby, parents, events) => {
             // Setup: Create baby access records for all parents
-            const babyAccesses: BabyAccess[] = parents.map(parent => ({
+            const _babyAccesses: BabyAccess[] = parents.map(parent => ({
               id: `access-${parent.id}`,
               babyId: baby.id,
               userId: parent.id,
@@ -130,7 +107,7 @@ describe('Multi-Parent Data Access Property Tests', () => {
             }))
 
             // Mock database responses
-            const { supabase } = require('@/lib/supabase')
+            const supabase = mockSupabase
             
             // Mock checkBabyAccess to return true for all parents
             jest.spyOn(DatabaseService, 'checkBabyAccess').mockResolvedValue(true)
@@ -206,7 +183,7 @@ describe('Multi-Parent Data Access Property Tests', () => {
           fc.array(userArb, { minLength: 2, maxLength: 5 }), // Multiple users
           async (baby, users) => {
             // Mock database responses for baby access
-            const { supabase } = require('@/lib/supabase')
+            const supabase = mockSupabase
             
             // Mock successful baby access creation for all users
             supabase.from.mockReturnValue({
@@ -259,7 +236,7 @@ describe('Multi-Parent Data Access Property Tests', () => {
             }))
 
             // Mock database response
-            const { supabase } = require('@/lib/supabase')
+            const supabase = mockSupabase
             jest.spyOn(DatabaseService, 'checkBabyAccess').mockResolvedValue(true)
             
             supabase.from.mockReturnValue({

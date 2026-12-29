@@ -1,7 +1,6 @@
 import {
   validateBabyProfileInput,
   validateEventLogInput,
-  validateUser,
   isValidEmail,
   isValidUUID,
   calculateBabyAge,

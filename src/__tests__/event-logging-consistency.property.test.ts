@@ -6,7 +6,7 @@
 
 import * as fc from 'fast-check'
 import { validateEventLogInput } from '@/lib/validation'
-import { EventLogInput, EventTypeSchema } from '@/types'
+import { EventLogInput } from '@/types'
 
 describe('Property-Based Tests: Event Logging Consistency', () => {
   // Generator for valid UUIDs (simplified for testing)
