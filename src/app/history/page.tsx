@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
 import { Navbar } from "@/components/Navbar";
+import { ReassuranceDisclaimer } from "@/components/MedicalDisclaimer";
 
 interface Event {
   id: string;
@@ -748,6 +749,11 @@ function HistoryContent() {
                   </div>
                 ))}
               </div>
+            )}
+
+            {/* Saved reassurances carry the same medical disclaimer */}
+            {reassurances.length > 0 && (
+              <ReassuranceDisclaimer className="mt-6" />
             )}
           </>
         )}

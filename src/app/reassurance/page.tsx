@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, Suspense, useRef } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
 import { useBabyProfile } from "@/hooks/useBabyProfile";
+import { ReassuranceDisclaimer } from "@/components/MedicalDisclaimer";
 
 interface ReassuranceResponse {
   reassurance: string;
@@ -459,6 +460,9 @@ function ReassuranceContent() {
             You&apos;re doing a great job.
           </h2>
         </section>
+
+        {/* Medical disclaimer, always visible (the info icon above needs hover) */}
+        <ReassuranceDisclaimer message={response?.disclaimer?.message} />
       </main>
     </div>
   );
