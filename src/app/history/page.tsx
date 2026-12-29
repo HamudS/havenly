@@ -162,36 +162,36 @@ function HistoryContent() {
         return {
           icon: "🍼",
           label: "Feeding",
-          colorClass: "text-[#6e8579]",
-          bgClass: "bg-[#a8c2b5]/15",
+          colorClass: "text-[#b5653b] dark:text-peach",
+          bgClass: "hv-tile-feed",
         };
       case "sleep":
         return {
           icon: "😴",
           label: "Sleep",
-          colorClass: "text-[#7d7293]",
-          bgClass: "bg-[#ebe7f3]",
+          colorClass: "text-[#6b5bb0] dark:text-lavender",
+          bgClass: "hv-tile-sleep",
         };
       case "cry":
         return {
           icon: "😢",
           label: "Crying",
-          colorClass: "text-[#8c7979]",
-          bgClass: "bg-[#f5e8e8]",
+          colorClass: "text-[#a3505f] dark:text-rose-300",
+          bgClass: "hv-tile-cry",
         };
       case "uncertain":
         return {
           icon: "🌱",
           label: "Uncertain",
-          colorClass: "text-[#6b7c6e]",
-          bgClass: "bg-[#e6ddd3]/50",
+          colorClass: "text-sage-ink",
+          bgClass: "hv-tile-uncertain",
         };
       default:
         return {
           icon: "💭",
           label: "Moment",
-          colorClass: "text-[#a8c2b5]",
-          bgClass: "bg-[#a8c2b5]/10",
+          colorClass: "text-sage-ink",
+          bgClass: "hv-tile-uncertain",
         };
     }
   };
@@ -211,16 +211,16 @@ function HistoryContent() {
           icon: "local_drink",
           label: "Feed",
           sublabel: event.metadata?.feeding_type || "Feeding logged",
-          colorClass: "text-[#6e8579]",
-          bgClass: "bg-[#a8c2b5]/15",
+          colorClass: "text-[#b5653b] dark:text-peach",
+          bgClass: "hv-tile-feed",
         };
       case "nap_start":
         return {
           icon: "bedtime",
           label: "Nap Started",
           sublabel: "Sleep time began",
-          colorClass: "text-[#7d7293]",
-          bgClass: "bg-[#ebe7f3]",
+          colorClass: "text-[#6b5bb0] dark:text-lavender",
+          bgClass: "hv-tile-sleep",
         };
       case "nap_end":
         return {
@@ -229,24 +229,24 @@ function HistoryContent() {
           sublabel: event.duration
             ? `Slept ${event.duration} min`
             : "Nap ended",
-          colorClass: "text-[#7d7293]",
-          bgClass: "bg-[#ebe7f3]",
+          colorClass: "text-[#6b5bb0] dark:text-lavender",
+          bgClass: "hv-tile-sleep",
         };
       case "cry":
         return {
           icon: "sentiment_sad",
           label: "Cry",
           sublabel: event.metadata?.intensity || "Cry logged",
-          colorClass: "text-[#8c7979]",
-          bgClass: "bg-[#f5e8e8]",
+          colorClass: "text-[#a3505f] dark:text-rose-300",
+          bgClass: "hv-tile-cry",
         };
       default:
         return {
           icon: "radio_button_checked",
           label: "Event",
           sublabel: "Activity logged",
-          colorClass: "text-[#a8c2b5]",
-          bgClass: "bg-[#a8c2b5]/10",
+          colorClass: "text-sage-ink",
+          bgClass: "hv-tile-uncertain",
         };
     }
   };
@@ -294,14 +294,14 @@ function HistoryContent() {
 
   if (loading) {
     return (
-      <div className="bg-[#FAF9F7] dark:bg-dark-bg min-h-screen flex items-center justify-center font-inter transition-colors duration-200">
+      <div className="bg-transparent dark:bg-transparent min-h-screen flex items-center justify-center font-inter transition-colors duration-200">
         <div className="text-center">
-          <div className="w-14 h-14 rounded-full bg-[#a8c2b5]/20 flex items-center justify-center mx-auto mb-4">
-            <span className="material-symbols-outlined text-[#a8c2b5] text-2xl animate-pulse">
+          <div className="w-14 h-14 rounded-full bg-sage/20 flex items-center justify-center mx-auto mb-4">
+            <span className="material-symbols-outlined text-sage-ink text-2xl animate-pulse">
               history
             </span>
           </div>
-          <p className="text-[#757575] dark:text-dark-text-secondary text-base">
+          <p className="text-muted dark:text-dark-text-secondary text-base">
             Loading your log...
           </p>
         </div>
@@ -310,82 +310,57 @@ function HistoryContent() {
   }
 
   return (
-    <div className="bg-[#FAF9F7] dark:bg-dark-bg min-h-screen flex flex-col font-inter transition-colors duration-200">
+    <div className="bg-transparent dark:bg-transparent min-h-screen flex flex-col font-inter transition-colors duration-200">
       <Navbar />
 
       {/* Tab Switcher */}
-      <div className="w-full bg-white/50 dark:bg-dark-card/50 border-b border-[#e8e5e1] dark:border-dark-border">
-        <div className="max-w-[960px] mx-auto px-5 py-3">
-          <div className="flex gap-2">
-            <button
-              onClick={() => setActiveTab("moments")}
-              className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                activeTab === "moments"
-                  ? "bg-[#a8c2b5] text-white shadow-sm"
-                  : "bg-white dark:bg-dark-elevated text-[#757575] dark:text-dark-text-secondary hover:bg-[#a8c2b5]/10"
-              }`}
-            >
-              <span className="material-symbols-outlined text-lg">
-                chat_bubble
-              </span>
-              <span>Moments</span>
-              {moments.length > 0 && (
-                <span
-                  className={`text-xs px-1.5 py-0.5 rounded-full ${
-                    activeTab === "moments"
-                      ? "bg-white/20"
-                      : "bg-[#a8c2b5]/20 text-[#a8c2b5]"
+      <div className="w-full px-4 pt-4">
+        <div className="max-w-[640px] mx-auto">
+          <div role="tablist" aria-label="History sections" className="hv-card !rounded-full p-1 grid grid-cols-3 gap-1">
+            {([
+              { id: "moments", label: "Moments", short: "Moments", icon: "chat_bubble", count: moments.length },
+              { id: "events", label: "Activity", short: "Activity", icon: "timeline", count: 0 },
+              { id: "reassurances", label: "Reassurances", short: "Saved", icon: "favorite", count: reassurances.length },
+            ] as const).map((tab) => {
+              const active = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  role="tab"
+                  aria-label={tab.label}
+                  aria-selected={active}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`flex items-center justify-center gap-1.5 min-w-0 px-2 py-2.5 rounded-full text-[13px] font-semibold transition-all ${
+                    active
+                      ? "hv-btn-primary"
+                      : "text-muted dark:text-dark-text-secondary hover:bg-sage/10"
                   }`}
                 >
-                  {moments.length}
-                </span>
-              )}
-            </button>
-            <button
-              onClick={() => setActiveTab("events")}
-              className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                activeTab === "events"
-                  ? "bg-[#a8c2b5] text-white shadow-sm"
-                  : "bg-white dark:bg-dark-elevated text-[#757575] dark:text-dark-text-secondary hover:bg-[#a8c2b5]/10"
-              }`}
-            >
-              <span className="material-symbols-outlined text-lg">
-                timeline
-              </span>
-              <span>Activity</span>
-            </button>
-            <button
-              onClick={() => setActiveTab("reassurances")}
-              className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                activeTab === "reassurances"
-                  ? "bg-[#a8c2b5] text-white shadow-sm"
-                  : "bg-white dark:bg-dark-elevated text-[#757575] dark:text-dark-text-secondary hover:bg-[#a8c2b5]/10"
-              }`}
-            >
-              <span className="material-symbols-outlined text-lg">
-                favorite
-              </span>
-              <span>Reassurances</span>
-              {reassurances.length > 0 && (
-                <span
-                  className={`text-xs px-1.5 py-0.5 rounded-full ${
-                    activeTab === "reassurances"
-                      ? "bg-white/20"
-                      : "bg-[#a8c2b5]/20 text-[#a8c2b5]"
-                  }`}
-                >
-                  {reassurances.length}
-                </span>
-              )}
-            </button>
+                  <span className="hidden sm:inline-flex" aria-hidden="true">
+                    <span className="material-symbols-outlined text-lg">{tab.icon}</span>
+                  </span>
+                  <span className="truncate sm:hidden">{tab.short}</span>
+                  <span className="truncate hidden sm:inline">{tab.label}</span>
+                  {tab.count > 0 && (
+                    <span
+                      className={`text-[11px] leading-none px-1.5 py-1 rounded-full ${
+                        active ? "bg-white/25" : "bg-sage/15 text-sage-ink"
+                      }`}
+                    >
+                      {tab.count}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
 
       {/* Filter Tabs (only for events) */}
       {activeTab === "events" && (
-        <div className="w-full bg-white/30 dark:bg-dark-card/30 border-b border-[#e8e5e1]/50 dark:border-dark-border/50">
-          <div className="max-w-[960px] mx-auto px-5 py-2">
+        <div className="w-full">
+          <div className="max-w-[640px] mx-auto px-5 pt-3">
             <div className="flex gap-2 overflow-x-auto pb-1 hide-scrollbar">
               {[
                 { id: "all", label: "All" },
@@ -398,8 +373,8 @@ function HistoryContent() {
                   onClick={() => setFilter(tab.id)}
                   className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all ${
                     filter === tab.id
-                      ? "bg-[#4A4A4A] dark:bg-dark-text-primary text-white dark:text-dark-bg"
-                      : "bg-white dark:bg-dark-elevated text-[#757575] dark:text-dark-text-secondary hover:bg-[#e8e5e1] dark:hover:bg-dark-border"
+                      ? "bg-ink dark:bg-dark-text-primary text-white dark:text-dark-bg"
+                      : "bg-white dark:bg-dark-elevated text-muted dark:text-dark-text-secondary hover:bg-line dark:hover:bg-dark-border"
                   }`}
                 >
                   {tab.label}
@@ -411,7 +386,7 @@ function HistoryContent() {
       )}
 
       {/* Main Content */}
-      <main className="flex-1 w-full max-w-[960px] mx-auto px-5 py-6">
+      <main className="flex-1 w-full max-w-[640px] mx-auto px-5 py-6">
         {error && (
           <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl p-4 mb-6">
             <p className="text-red-700 dark:text-red-400 text-sm">{error}</p>
@@ -423,21 +398,21 @@ function HistoryContent() {
           <>
             {moments.length === 0 ? (
               <div className="text-center py-16">
-                <div className="w-16 h-16 rounded-full bg-[#a8c2b5]/10 dark:bg-[#a8c2b5]/20 flex items-center justify-center mx-auto mb-4">
-                  <span className="material-symbols-outlined text-[#a8c2b5] text-3xl">
+                <div className="w-16 h-16 rounded-full bg-sage/10 dark:bg-sage/20 flex items-center justify-center mx-auto mb-4">
+                  <span className="material-symbols-outlined text-sage-ink text-3xl">
                     favorite
                   </span>
                 </div>
-                <h2 className="text-[#4A4A4A] dark:text-dark-text-primary text-lg font-semibold mb-2">
+                <h2 className="text-ink dark:text-dark-text-primary text-lg font-semibold mb-2">
                   Your moments
                 </h2>
-                <p className="text-[#757575] dark:text-dark-text-secondary text-sm mb-6">
+                <p className="text-muted dark:text-dark-text-secondary text-sm mb-6">
                   A gentle look at your experiences. Start capturing moments to
                   see them here.
                 </p>
                 <Link
                   href="/dashboard"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#a8c2b5] text-white font-medium hover:bg-[#97b3a4] transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full hv-btn-primary font-semibold"
                 >
                   <span className="material-symbols-outlined text-lg">
                     chat_bubble
@@ -449,10 +424,10 @@ function HistoryContent() {
               <div className="space-y-8">
                 {/* Header per design spec */}
                 <div className="text-center mb-6">
-                  <h2 className="text-[#4A4A4A] dark:text-dark-text-primary text-xl font-semibold mb-1">
-                    Your moments
+                  <h2 className="text-ink dark:text-dark-text-primary text-[1.9rem] font-semibold mb-1">
+                    Your <span className="hv-gradient-text italic">moments</span>
                   </h2>
-                  <p className="text-[#757575] dark:text-dark-text-secondary text-sm">
+                  <p className="text-muted dark:text-dark-text-secondary text-sm">
                     A gentle look at your experiences
                   </p>
                 </div>
@@ -460,12 +435,12 @@ function HistoryContent() {
                 {momentDateKeys.map((date) => (
                   <div key={date}>
                     <div className="flex items-center gap-3 mb-4">
-                      <div className="size-8 rounded-full bg-[#a8c2b5]/10 dark:bg-[#a8c2b5]/20 flex items-center justify-center text-[#a8c2b5]">
+                      <div className="size-8 rounded-xl hv-tile-uncertain flex items-center justify-center text-sage-ink">
                         <span className="material-symbols-outlined text-lg">
                           calendar_today
                         </span>
                       </div>
-                      <h2 className="text-[#4A4A4A] dark:text-dark-text-primary text-base font-semibold">
+                      <h2 className="text-ink dark:text-dark-text-primary text-lg font-semibold">
                         {isToday(date) ? "Today" : date}
                       </h2>
                     </div>
@@ -477,13 +452,13 @@ function HistoryContent() {
                         return (
                           <div
                             key={moment.id}
-                            className="relative flex items-start gap-4 bg-white dark:bg-dark-card rounded-xl p-4 shadow-[0_2px_10px_-2px_rgba(74,74,74,0.08)] dark:shadow-dark-card hover:shadow-md transition-shadow"
+                            className="relative flex items-start gap-4 hv-card !rounded-3xl p-4 transition-transform hover:-translate-y-0.5"
                           >
                             {index < groupedMoments[date].length - 1 && (
-                              <div className="absolute left-[38px] top-[60px] w-0.5 h-[calc(100%-20px)] bg-[#e8e5e1] dark:bg-dark-border"></div>
+                              <div className="absolute left-[38px] top-[62px] w-0.5 h-[calc(100%-24px)] rounded-full bg-sage/15"></div>
                             )}
                             <div
-                              className={`size-11 rounded-full ${details.bgClass} dark:opacity-80 flex items-center justify-center flex-shrink-0`}
+                              className={`size-11 rounded-2xl ${details.bgClass} flex items-center justify-center flex-shrink-0`}
                             >
                               <span className="text-xl">{details.icon}</span>
                             </div>
@@ -494,11 +469,11 @@ function HistoryContent() {
                                 >
                                   {details.label}
                                 </span>
-                                <span className="text-[#9a9a9a] dark:text-dark-text-muted text-sm font-medium">
+                                <span className="text-subtle dark:text-dark-text-muted text-sm font-medium">
                                   {formatTime(moment.timestamp)}
                                 </span>
                               </div>
-                              <p className="text-[#4A4A4A] dark:text-dark-text-primary text-sm leading-relaxed">
+                              <p className="text-ink dark:text-dark-text-primary text-sm leading-relaxed">
                                 {moment.text_snapshot}
                               </p>
                             </div>
@@ -518,20 +493,20 @@ function HistoryContent() {
           <>
             {filteredEvents.length === 0 ? (
               <div className="text-center py-16">
-                <div className="w-16 h-16 rounded-full bg-[#a8c2b5]/10 dark:bg-[#a8c2b5]/20 flex items-center justify-center mx-auto mb-4">
-                  <span className="material-symbols-outlined text-[#a8c2b5] text-3xl">
+                <div className="w-16 h-16 rounded-full bg-sage/10 dark:bg-sage/20 flex items-center justify-center mx-auto mb-4">
+                  <span className="material-symbols-outlined text-sage-ink text-3xl">
                     event_note
                   </span>
                 </div>
-                <h2 className="text-[#4A4A4A] dark:text-dark-text-primary text-lg font-semibold mb-2">
+                <h2 className="text-ink dark:text-dark-text-primary text-lg font-semibold mb-2">
                   No events yet
                 </h2>
-                <p className="text-[#757575] dark:text-dark-text-secondary text-sm mb-6">
+                <p className="text-muted dark:text-dark-text-secondary text-sm mb-6">
                   Start logging to see your baby&apos;s day here.
                 </p>
                 <Link
                   href="/dashboard"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#a8c2b5] text-white font-medium hover:bg-[#97b3a4] transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full hv-btn-primary font-semibold"
                 >
                   <span className="material-symbols-outlined text-lg">add</span>
                   <span>Log an Event</span>
@@ -542,12 +517,12 @@ function HistoryContent() {
                 {eventDateKeys.map((date) => (
                   <div key={date}>
                     <div className="flex items-center gap-3 mb-4">
-                      <div className="size-8 rounded-full bg-[#a8c2b5]/10 dark:bg-[#a8c2b5]/20 flex items-center justify-center text-[#a8c2b5]">
+                      <div className="size-8 rounded-xl hv-tile-uncertain flex items-center justify-center text-sage-ink">
                         <span className="material-symbols-outlined text-lg">
                           calendar_today
                         </span>
                       </div>
-                      <h2 className="text-[#4A4A4A] dark:text-dark-text-primary text-base font-semibold">
+                      <h2 className="text-ink dark:text-dark-text-primary text-lg font-semibold">
                         {isToday(date) ? "Today" : date}
                       </h2>
                     </div>
@@ -557,13 +532,13 @@ function HistoryContent() {
                         return (
                           <div
                             key={event.id}
-                            className="relative flex items-start gap-4 bg-white dark:bg-dark-card rounded-xl p-4 shadow-[0_2px_10px_-2px_rgba(74,74,74,0.08)] dark:shadow-dark-card hover:shadow-md transition-shadow"
+                            className="relative flex items-start gap-4 hv-card !rounded-3xl p-4 transition-transform hover:-translate-y-0.5"
                           >
                             {index < groupedEvents[date].length - 1 && (
-                              <div className="absolute left-[38px] top-[60px] w-0.5 h-[calc(100%-20px)] bg-[#e8e5e1] dark:bg-dark-border"></div>
+                              <div className="absolute left-[38px] top-[62px] w-0.5 h-[calc(100%-24px)] rounded-full bg-sage/15"></div>
                             )}
                             <div
-                              className={`size-11 rounded-full ${details.bgClass} dark:opacity-80 flex items-center justify-center flex-shrink-0`}
+                              className={`size-11 rounded-2xl ${details.bgClass} flex items-center justify-center flex-shrink-0`}
                             >
                               <span
                                 className={`material-symbols-outlined text-xl ${details.colorClass}`}
@@ -573,18 +548,18 @@ function HistoryContent() {
                             </div>
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center justify-between mb-1">
-                                <h3 className="text-[#4A4A4A] dark:text-dark-text-primary text-base font-semibold">
+                                <h3 className="text-ink dark:text-dark-text-primary text-base font-semibold">
                                   {details.label}
                                 </h3>
-                                <span className="text-[#9a9a9a] dark:text-dark-text-muted text-sm font-medium">
+                                <span className="text-subtle dark:text-dark-text-muted text-sm font-medium">
                                   {formatTime(event.timestamp)}
                                 </span>
                               </div>
-                              <p className="text-[#757575] dark:text-dark-text-secondary text-sm">
+                              <p className="text-muted dark:text-dark-text-secondary text-sm">
                                 {details.sublabel}
                               </p>
                               {event.notes && (
-                                <p className="text-[#9a9a9a] dark:text-dark-text-muted text-xs mt-2 italic">
+                                <p className="text-subtle dark:text-dark-text-muted text-xs mt-2 italic">
                                   &quot;{event.notes}&quot;
                                 </p>
                               )}
@@ -605,20 +580,20 @@ function HistoryContent() {
           <>
             {reassurances.length === 0 ? (
               <div className="text-center py-16">
-                <div className="w-16 h-16 rounded-full bg-[#a8c2b5]/10 dark:bg-[#a8c2b5]/20 flex items-center justify-center mx-auto mb-4">
-                  <span className="material-symbols-outlined text-[#a8c2b5] text-3xl">
+                <div className="w-16 h-16 rounded-full bg-sage/10 dark:bg-sage/20 flex items-center justify-center mx-auto mb-4">
+                  <span className="material-symbols-outlined text-sage-ink text-3xl">
                     favorite
                   </span>
                 </div>
-                <h2 className="text-[#4A4A4A] dark:text-dark-text-primary text-lg font-semibold mb-2">
+                <h2 className="text-ink dark:text-dark-text-primary text-lg font-semibold mb-2">
                   No reassurances yet
                 </h2>
-                <p className="text-[#757575] dark:text-dark-text-secondary text-sm mb-6">
+                <p className="text-muted dark:text-dark-text-secondary text-sm mb-6">
                   Get your first reassurance to see it saved here.
                 </p>
                 <Link
                   href="/reassurance"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#a8c2b5] text-white font-medium hover:bg-[#97b3a4] transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full hv-btn-primary font-semibold"
                 >
                   <span className="material-symbols-outlined text-lg">
                     auto_awesome
@@ -631,12 +606,12 @@ function HistoryContent() {
                 {reassuranceDateKeys.map((date) => (
                   <div key={date}>
                     <div className="flex items-center gap-3 mb-4">
-                      <div className="size-8 rounded-full bg-[#a8c2b5]/10 dark:bg-[#a8c2b5]/20 flex items-center justify-center text-[#a8c2b5]">
+                      <div className="size-8 rounded-xl hv-tile-uncertain flex items-center justify-center text-sage-ink">
                         <span className="material-symbols-outlined text-lg">
                           calendar_today
                         </span>
                       </div>
-                      <h2 className="text-[#4A4A4A] dark:text-dark-text-primary text-base font-semibold">
+                      <h2 className="text-ink dark:text-dark-text-primary text-lg font-semibold">
                         {isToday(date) ? "Today" : date}
                       </h2>
                     </div>
@@ -647,7 +622,7 @@ function HistoryContent() {
                         return (
                           <div
                             key={item.id}
-                            className="bg-white dark:bg-dark-card rounded-xl shadow-[0_2px_10px_-2px_rgba(74,74,74,0.08)] dark:shadow-dark-card overflow-hidden"
+                            className="hv-card overflow-hidden"
                           >
                             <button
                               onClick={() =>
@@ -655,55 +630,55 @@ function HistoryContent() {
                                   isExpanded ? null : item.id,
                                 )
                               }
-                              className="w-full flex items-start gap-4 p-4 text-left hover:bg-[#FAF9F7] dark:hover:bg-dark-elevated transition-colors"
+                              className="w-full flex items-start gap-4 p-4 text-left hover:bg-white/40 dark:hover:bg-white/5 transition-colors"
                             >
-                              <div className="size-11 rounded-full bg-[#a8c2b5]/15 dark:bg-[#a8c2b5]/25 flex items-center justify-center flex-shrink-0">
-                                <span className="material-symbols-outlined text-xl text-[#a8c2b5]">
+                              <div className="size-11 rounded-2xl hv-tile-uncertain flex items-center justify-center flex-shrink-0">
+                                <span className="material-symbols-outlined text-xl text-sage-ink">
                                   favorite
                                 </span>
                               </div>
                               <div className="flex-1 min-w-0">
                                 <div className="flex items-center justify-between mb-1">
-                                  <h3 className="text-[#4A4A4A] dark:text-dark-text-primary text-base font-semibold">
+                                  <h3 className="text-ink dark:text-dark-text-primary text-base font-semibold">
                                     Reassurance
                                   </h3>
-                                  <span className="text-[#9a9a9a] dark:text-dark-text-muted text-sm font-medium">
+                                  <span className="text-subtle dark:text-dark-text-muted text-sm font-medium">
                                     {formatTime(item.createdAt)}
                                   </span>
                                 </div>
-                                <p className="text-[#757575] dark:text-dark-text-secondary text-sm line-clamp-2">
+                                <p className="text-muted dark:text-dark-text-secondary text-sm line-clamp-2">
                                   {headline}
                                 </p>
                               </div>
                               <span
-                                className={`material-symbols-outlined text-[#757575] dark:text-dark-text-secondary transition-transform ${isExpanded ? "rotate-180" : ""}`}
+                                className={`material-symbols-outlined text-muted dark:text-dark-text-secondary transition-transform ${isExpanded ? "rotate-180" : ""}`}
                               >
                                 expand_more
                               </span>
                             </button>
 
                             {isExpanded && (
-                              <div className="px-4 pb-4 border-t border-[#e8e5e1] dark:border-dark-border">
+                              <div className="px-4 pb-4 border-t border-line dark:border-dark-border">
                                 <div className="pt-4 space-y-4">
                                   {/* Full reassurance */}
                                   <div>
-                                    <p className="text-[#4A4A4A] dark:text-dark-text-primary text-[15px] leading-relaxed">
+                                    <p className="text-ink dark:text-dark-text-primary text-[15px] leading-relaxed">
                                       {item.reassurance}
                                     </p>
                                   </div>
 
                                   {/* Explanation */}
                                   {item.explanation && (
-                                    <div className="bg-[#FAF9F7] dark:bg-dark-elevated rounded-lg p-3">
+                                    <div className="bg-cream/80 dark:bg-dark-elevated rounded-[1.1rem] p-3.5">
                                       <div className="flex items-center gap-2 mb-2">
-                                        <span className="material-symbols-outlined text-[#a8c2b5] text-lg">
+                                        <span className="material-symbols-outlined text-sage-ink text-lg">
                                           help_outline
                                         </span>
-                                        <span className="text-xs font-semibold text-[#757575] dark:text-dark-text-secondary uppercase">
+                                        <span className="text-xs font-semibold text-muted dark:text-dark-text-secondary uppercase">
                                           Why this happens
                                         </span>
                                       </div>
-                                      <p className="text-[#4A4A4A] dark:text-dark-text-primary text-sm leading-relaxed">
+                                      <p className="text-ink dark:text-dark-text-primary text-sm leading-relaxed">
                                         {item.explanation}
                                       </p>
                                     </div>
@@ -711,20 +686,20 @@ function HistoryContent() {
 
                                   {/* Suggestion */}
                                   {item.suggestionTitle && (
-                                    <div className="bg-[#FAF9F7] dark:bg-dark-elevated rounded-lg p-3">
+                                    <div className="bg-cream/80 dark:bg-dark-elevated rounded-[1.1rem] p-3.5">
                                       <div className="flex items-center gap-2 mb-2">
-                                        <span className="material-symbols-outlined text-[#a8c2b5] text-lg">
+                                        <span className="material-symbols-outlined text-sage-ink text-lg">
                                           lightbulb
                                         </span>
-                                        <span className="text-xs font-semibold text-[#757575] dark:text-dark-text-secondary uppercase">
+                                        <span className="text-xs font-semibold text-muted dark:text-dark-text-secondary uppercase">
                                           Suggestion
                                         </span>
                                       </div>
-                                      <p className="text-[#4A4A4A] dark:text-dark-text-primary text-sm font-medium mb-1">
+                                      <p className="text-ink dark:text-dark-text-primary text-sm font-medium mb-1">
                                         {item.suggestionTitle}
                                       </p>
                                       {item.suggestionDescription && (
-                                        <p className="text-[#757575] dark:text-dark-text-secondary text-sm">
+                                        <p className="text-muted dark:text-dark-text-secondary text-sm">
                                           {item.suggestionDescription}
                                         </p>
                                       )}
@@ -732,7 +707,7 @@ function HistoryContent() {
                                   )}
 
                                   {/* Context stats */}
-                                  <div className="flex items-center gap-4 pt-2 text-xs text-[#9a9a9a] dark:text-dark-text-muted">
+                                  <div className="flex items-center gap-4 pt-2 text-xs text-subtle dark:text-dark-text-muted">
                                     <span>Baby: {item.babyAgeWeeks} weeks</span>
                                     <span>•</span>
                                     <span>{item.feedsLast24h} feeds</span>
@@ -762,9 +737,10 @@ function HistoryContent() {
       {/* Floating Add Button */}
       <Link
         href="/dashboard"
-        className="fixed bottom-6 right-6 size-14 rounded-full bg-[#a8c2b5] flex items-center justify-center shadow-[0_4px_20px_-2px_rgba(168,194,181,0.5)] hover:bg-[#97b3a4] hover:shadow-[0_6px_25px_-2px_rgba(168,194,181,0.6)] transition-all active:scale-95"
+        className="fixed bottom-6 right-6 size-14 rounded-2xl hv-hero-action flex items-center justify-center transition-all active:scale-95"
+        aria-label="Add a moment"
       >
-        <span className="material-symbols-outlined text-white text-2xl">
+        <span className="material-symbols-outlined text-white text-2xl relative z-10">
           add
         </span>
       </Link>
@@ -786,14 +762,14 @@ function AuthWrapper({ children }: { children: React.ReactNode }) {
 
   if (loading) {
     return (
-      <div className="bg-[#FAF9F7] dark:bg-dark-bg min-h-screen flex items-center justify-center font-inter transition-colors duration-200">
+      <div className="bg-transparent dark:bg-transparent min-h-screen flex items-center justify-center font-inter transition-colors duration-200">
         <div className="text-center">
-          <div className="w-14 h-14 rounded-full bg-[#a8c2b5]/20 flex items-center justify-center mx-auto mb-4">
-            <span className="material-symbols-outlined text-[#a8c2b5] text-2xl animate-pulse">
+          <div className="w-14 h-14 rounded-full bg-sage/20 flex items-center justify-center mx-auto mb-4">
+            <span className="material-symbols-outlined text-sage-ink text-2xl animate-pulse">
               history
             </span>
           </div>
-          <p className="text-[#757575] dark:text-dark-text-secondary text-base">
+          <p className="text-muted dark:text-dark-text-secondary text-base">
             Loading...
           </p>
         </div>

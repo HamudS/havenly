@@ -100,24 +100,25 @@ export function SentenceSelectionModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/30 backdrop-blur-sm transition-opacity"
+      className="fixed inset-0 z-50 bg-[#1a1824]/40 backdrop-blur-md transition-opacity"
       onClick={handleBackdropClick}
     >
-      <div className="absolute bottom-0 left-0 right-0 bg-white dark:bg-dark-card rounded-t-3xl p-6 pb-8 shadow-2xl animate-slide-up max-h-[85vh] overflow-y-auto">
+      <div className="absolute bottom-0 left-0 right-0 bg-cream dark:bg-dark-card rounded-t-[2.25rem] p-6 pt-3 pb-8 shadow-[0_-20px_60px_-20px_rgba(38,36,46,0.45)] border-t border-white/70 dark:border-dark-border sm:max-w-[640px] sm:mx-auto animate-slide-up max-h-[85vh] overflow-y-auto">
+        <div className="mx-auto mb-5 h-1.5 w-12 rounded-full bg-line dark:bg-dark-border" aria-hidden="true" />
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-3">
-            <span className="text-3xl">{config.emoji}</span>
-            <h2 className="text-xl font-semibold text-[#4A4A4A] dark:text-dark-text-primary">
+            <span className="text-2xl size-12 rounded-2xl bg-white dark:bg-dark-elevated shadow-sm flex items-center justify-center">{config.emoji}</span>
+            <h2 className="font-display text-2xl font-semibold text-ink dark:text-dark-text-primary">
               {config.label}
             </h2>
           </div>
           <button
             onClick={onClose}
-            className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-[#e8e5e1] dark:hover:bg-dark-border transition-colors"
+            className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-line dark:hover:bg-dark-border transition-colors"
             aria-label="Close"
           >
-            <span className="material-symbols-outlined text-[#757575] dark:text-dark-text-secondary">
+            <span className="material-symbols-outlined text-muted dark:text-dark-text-secondary">
               close
             </span>
           </button>
@@ -129,7 +130,7 @@ export function SentenceSelectionModal({
             {[1, 2, 3, 4, 5].map((i) => (
               <div
                 key={i}
-                className="h-20 bg-[#e8e5e1] dark:bg-dark-border rounded-2xl"
+                className="h-20 bg-line dark:bg-dark-border rounded-2xl"
               />
             ))}
           </div>
@@ -138,12 +139,12 @@ export function SentenceSelectionModal({
         {/* Error State */}
         {error && !isLoading && (
           <div className="text-center py-8">
-            <p className="text-[#757575] dark:text-dark-text-secondary mb-4">
+            <p className="text-muted dark:text-dark-text-secondary mb-4">
               {error}
             </p>
             <button
               onClick={() => window.location.reload()}
-              className="px-6 py-3 rounded-xl bg-[#a8c2b5] text-white font-medium hover:bg-[#97b3a4] transition-colors"
+              className="px-6 py-3 rounded-full hv-btn-primary font-semibold"
             >
               Try again
             </button>
@@ -158,10 +159,10 @@ export function SentenceSelectionModal({
                 <button
                   key={sentence.id}
                   onClick={() => handleSentenceClick(sentence)}
-                  className="p-5 rounded-2xl bg-[#a8c2b5]/8 dark:bg-dark-elevated border-2 border-transparent hover:border-[#a8c2b5]/30 hover:bg-[#a8c2b5]/12 active:scale-[0.98] transition-all cursor-pointer text-left"
+                  className="p-5 rounded-2xl bg-white/85 dark:bg-dark-elevated border-2 border-transparent shadow-sm hover:border-sage/40 hover:-translate-y-0.5 active:scale-[0.98] transition-all cursor-pointer text-left"
                   style={{ minHeight: "72px" }}
                 >
-                  <p className="text-base text-[#4A4A4A] dark:text-dark-text-primary leading-relaxed">
+                  <p className="text-base text-ink dark:text-dark-text-primary leading-relaxed">
                     {sentence.text}
                   </p>
                 </button>
@@ -171,7 +172,7 @@ export function SentenceSelectionModal({
             {/* Custom Text Option - Minimal */}
             <button
               onClick={onCustomText}
-              className="w-full p-4 rounded-xl text-sm text-[#757575] dark:text-dark-text-secondary hover:text-[#4A4A4A] dark:hover:text-dark-text-primary hover:bg-[#e8e5e1] dark:hover:bg-dark-border transition-colors"
+              className="w-full p-4 rounded-xl text-sm text-muted dark:text-dark-text-secondary hover:text-ink dark:hover:text-dark-text-primary hover:bg-line dark:hover:bg-dark-border transition-colors"
             >
               Or write your own
             </button>
@@ -181,20 +182,20 @@ export function SentenceSelectionModal({
         {/* Empty State */}
         {!isLoading && !error && sentences.length === 0 && (
           <div className="text-center py-8">
-            <div className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4 bg-[#a8c2b5]/10 dark:bg-[#a8c2b5]/20">
+            <div className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4 bg-sage/10 dark:bg-sage/20">
               <span
-                className="material-symbols-outlined text-[#a8c2b5]"
+                className="material-symbols-outlined text-sage-ink"
                 style={{ fontSize: "24px" }}
               >
                 edit_note
               </span>
             </div>
-            <p className="text-[#757575] dark:text-dark-text-secondary mb-4">
+            <p className="text-muted dark:text-dark-text-secondary mb-4">
               No preset sentences available
             </p>
             <button
               onClick={onCustomText}
-              className="px-6 py-3 rounded-xl bg-[#a8c2b5] text-white font-medium hover:bg-[#97b3a4] transition-colors"
+              className="px-6 py-3 rounded-full hv-btn-primary font-semibold"
             >
               Write your own
             </button>
@@ -202,7 +203,7 @@ export function SentenceSelectionModal({
         )}
 
         {/* Gentle hint */}
-        <p className="text-center text-xs text-[#757575] dark:text-dark-text-secondary mt-4">
+        <p className="text-center text-xs text-muted dark:text-dark-text-secondary mt-4">
           Choose what feels right
         </p>
       </div>

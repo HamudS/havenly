@@ -120,12 +120,12 @@ export default function AuthConfirmPage() {
   }, [router]);
 
   return (
-    <div className="bg-[#FAF9F7] min-h-screen flex items-center justify-center">
+    <div className="bg-transparent min-h-screen flex items-center justify-center">
       <div className="text-center p-8 max-w-md">
         {status === "loading" && (
           <>
-            <div className="w-16 h-16 rounded-full bg-[#a8c2b5]/20 flex items-center justify-center mx-auto mb-6">
-              <div className="w-8 h-8 border-4 border-[#a8c2b5] border-t-transparent rounded-full animate-spin"></div>
+            <div className="w-16 h-16 rounded-full bg-sage/20 flex items-center justify-center mx-auto mb-6">
+              <div className="w-8 h-8 border-4 border-sage border-t-transparent rounded-full animate-spin"></div>
             </div>
             <h2 className="text-xl font-medium text-gray-800 mb-2">
               Signing you in...
@@ -167,7 +167,7 @@ export default function AuthConfirmPage() {
             </p>
             <button
               onClick={() => router.push('/auth')}
-              className="px-6 py-3 bg-[#a8c2b5] text-white rounded-full hover:bg-[#8fa89b] transition-colors font-medium"
+              className="px-6 py-3 hv-btn-primary rounded-full font-semibold"
             >
               Continue
             </button>

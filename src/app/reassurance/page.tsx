@@ -197,14 +197,14 @@ function ReassuranceContent() {
 
   if (loading) {
     return (
-      <div className="bg-[#FAF9F7] dark:bg-dark-bg min-h-screen flex items-center justify-center font-inter transition-colors duration-200">
+      <div className="bg-transparent dark:bg-transparent min-h-screen flex items-center justify-center font-inter transition-colors duration-200">
         <div className="text-center">
-          <div className="w-16 h-16 rounded-full bg-[#a8c2b5]/20 flex items-center justify-center mx-auto mb-4">
-            <span className="material-symbols-outlined text-[#a8c2b5] text-3xl animate-pulse">
+          <div className="w-16 h-16 rounded-[1.25rem] hv-hero-action flex items-center justify-center mx-auto mb-4">
+            <span className="material-symbols-outlined text-3xl animate-pulse relative z-10">
               favorite
             </span>
           </div>
-          <p className="text-[#757575] dark:text-dark-text-secondary text-base">
+          <p className="text-muted dark:text-dark-text-secondary text-base">
             Finding your calm...
           </p>
         </div>
@@ -214,22 +214,22 @@ function ReassuranceContent() {
 
   if (error) {
     return (
-      <div className="bg-[#FAF9F7] dark:bg-dark-bg min-h-screen flex flex-col items-center justify-center font-inter px-6 transition-colors duration-200">
+      <div className="bg-transparent dark:bg-transparent min-h-screen flex flex-col items-center justify-center font-inter px-6 transition-colors duration-200">
         <div className="w-full max-w-[480px] text-center">
           <div className="w-16 h-16 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center mx-auto mb-4">
             <span className="material-symbols-outlined text-red-500 dark:text-red-400 text-3xl">
               error
             </span>
           </div>
-          <h2 className="text-[#4A4A4A] dark:text-dark-text-primary text-xl font-semibold mb-2">
+          <h2 className="text-ink dark:text-dark-text-primary text-xl font-semibold mb-2">
             Something went wrong
           </h2>
-          <p className="text-[#757575] dark:text-dark-text-secondary text-base mb-6">
+          <p className="text-muted dark:text-dark-text-secondary text-base mb-6">
             {error}
           </p>
           <button
             onClick={() => fetchReassurance(true)}
-            className="px-6 py-3 rounded-xl bg-[#a8c2b5] text-white font-medium hover:bg-[#97b3a4] transition-colors"
+            className="hv-btn-primary px-7 py-3 rounded-full font-semibold"
           >
             Try Again
           </button>
@@ -241,17 +241,17 @@ function ReassuranceContent() {
   const { opening, rest } = parseReassurance(response?.reassurance || "");
 
   return (
-    <div className="bg-[#FAF9F7] dark:bg-dark-bg min-h-screen flex flex-col font-inter transition-colors duration-200">
+    <div className="bg-transparent dark:bg-transparent min-h-screen flex flex-col font-inter transition-colors duration-200">
       {/* Custom Header with Back Navigation and User Context */}
-      <header className="sticky top-0 z-10 bg-white/80 dark:bg-dark-card/80 backdrop-blur-md border-b border-[#e8e5e1] dark:border-dark-border">
-        <div className="w-full max-w-[960px] mx-auto px-6 py-4 flex items-center justify-between">
+      <header className="sticky top-0 z-30 hv-glass-bar">
+        <div className="w-full max-w-[640px] mx-auto px-5 py-3 flex items-center justify-between">
           {/* Back Navigation */}
           <button
             onClick={() => router.push("/dashboard")}
-            className="flex items-center gap-2 text-[#757575] dark:text-dark-text-secondary hover:text-[#4A4A4A] dark:hover:text-dark-text-primary transition-colors"
+            className="hv-card !rounded-full flex items-center gap-1.5 pl-3 pr-4 h-10 text-muted dark:text-dark-text-secondary hover:text-ink dark:hover:text-dark-text-primary transition-colors"
             aria-label="Back to dashboard"
           >
-            <span className="material-symbols-outlined text-2xl">
+            <span className="material-symbols-outlined text-xl">
               arrow_back
             </span>
             <span className="text-sm font-medium">Back</span>
@@ -261,16 +261,16 @@ function ReassuranceContent() {
           <div className="flex items-center gap-3">
             {babyName && (
               <div className="text-right">
-                <p className="text-sm font-semibold text-[#4A4A4A] dark:text-dark-text-primary">
+                <p className="text-sm font-semibold text-ink dark:text-dark-text-primary">
                   {babyName}
                 </p>
-                <p className="text-xs text-[#757575] dark:text-dark-text-secondary">
+                <p className="text-xs text-muted dark:text-dark-text-secondary">
                   {babyAgeWeeks} week{babyAgeWeeks !== 1 ? "s" : ""} old
                 </p>
               </div>
             )}
-            <div className="w-10 h-10 rounded-full bg-[#a8c2b5]/20 flex items-center justify-center">
-              <span className="material-symbols-outlined text-[#a8c2b5] text-xl">
+            <div className="w-10 h-10 rounded-2xl hv-tile-feed flex items-center justify-center">
+              <span className="material-symbols-outlined text-peach text-xl">
                 child_care
               </span>
             </div>
@@ -279,59 +279,61 @@ function ReassuranceContent() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 w-full max-w-[960px] mx-auto px-6 py-6 flex flex-col gap-6">
+      <main className="flex-1 w-full max-w-[640px] mx-auto px-5 py-6 flex flex-col gap-4">
         {/* Main Reassurance Hero Section */}
-        <section className="bg-white dark:bg-dark-card rounded-xl shadow-[0_4px_20px_-2px_rgba(168,194,181,0.12)] dark:shadow-dark-card p-6 md:p-8 relative">
+        <section className="hv-hero-action rounded-[2rem] p-6 md:p-8 relative hv-fade-up">
           {/* Disclaimer Tooltip */}
           {response?.disclaimer && (
-            <div className="absolute top-4 right-4 group">
-              <button className="size-8 rounded-full bg-[#f8fcfc] dark:bg-dark-elevated border border-[#e0e7f1] dark:border-dark-border flex items-center justify-center text-[#a8c2b5] hover:bg-[#a8c2b5]/10 transition-colors">
+            <div className="absolute top-4 right-4 group z-20">
+              <button aria-label="About this guidance" className="size-9 rounded-full bg-white/20 backdrop-blur flex items-center justify-center text-white hover:bg-white/30 transition-colors">
                 <span className="material-symbols-outlined text-lg">info</span>
               </button>
-              <div className="absolute right-0 top-10 w-64 p-3 bg-white dark:bg-dark-elevated rounded-lg shadow-lg border border-[#e8e5e1] dark:border-dark-border opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-20">
-                <p className="text-[#757575] dark:text-dark-text-secondary text-xs leading-relaxed">
+              <div className="absolute right-0 top-10 w-64 p-3 bg-white dark:bg-dark-elevated rounded-lg shadow-lg border border-line dark:border-dark-border opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-20">
+                <p className="text-muted dark:text-dark-text-secondary text-xs leading-relaxed">
                   {response.disclaimer.message}
                 </p>
               </div>
             </div>
           )}
 
-          <div className="flex items-center gap-2 mb-4">
-            <span className="material-symbols-outlined text-[#a8c2b5] text-xl animate-pulse">
+          <div className="relative z-10 inline-flex items-center gap-2 mb-5 rounded-full bg-white/20 backdrop-blur px-3 py-1.5">
+            <span className="material-symbols-outlined filled text-white text-base animate-pulse">
               favorite
             </span>
-            <span className="text-[#a8c2b5] text-sm font-semibold tracking-wide uppercase">
+            <span className="text-white text-xs font-semibold tracking-[0.14em] uppercase">
               All is well
             </span>
           </div>
 
-          <h1 className="text-[22px] md:text-[26px] font-bold leading-tight text-[#4A4A4A] dark:text-dark-text-primary mb-4 pr-10">
+          <h1 className="relative z-10 text-[1.75rem] md:text-[2rem] font-semibold leading-[1.15] text-white mb-3 pr-6">
             {opening || "You're doing a wonderful job."}
           </h1>
 
           {rest && (
-            <p className="text-[#757575] dark:text-dark-text-secondary text-[16px] md:text-[17px] leading-relaxed font-normal">
+            <p className="relative z-10 text-white/90 text-[16px] md:text-[17px] leading-relaxed font-normal">
               {rest}
             </p>
           )}
         </section>
 
         {/* Expandable Explanation Section */}
-        <section className="bg-white dark:bg-dark-card rounded-xl shadow-[0_4px_20px_-2px_rgba(168,194,181,0.08)] dark:shadow-dark-card overflow-hidden">
+        <section className="hv-card overflow-hidden hv-fade-up hv-delay-1">
           <button
             onClick={() => toggleSection("explanation")}
-            className="w-full flex items-center justify-between px-6 py-5 hover:bg-[#FAF9F7] dark:hover:bg-dark-elevated transition-colors"
+            className="w-full flex items-center justify-between px-5 py-4 hover:bg-white/40 dark:hover:bg-white/5 transition-colors"
           >
             <div className="flex items-center gap-4">
-              <span className="material-symbols-outlined text-[#a8c2b5] text-2xl">
-                help_outline
+              <span className="size-10 rounded-2xl hv-tile-sleep flex items-center justify-center">
+                <span className="material-symbols-outlined text-lavender text-xl">
+                  help_outline
+                </span>
               </span>
-              <span className="text-lg font-semibold text-[#4A4A4A] dark:text-dark-text-primary">
+              <span className="font-display text-lg font-semibold text-ink dark:text-dark-text-primary text-left">
                 Why is this happening?
               </span>
             </div>
             <span
-              className={`material-symbols-outlined text-[#757575] dark:text-dark-text-secondary text-2xl transition-transform ${
+              className={`material-symbols-outlined text-muted dark:text-dark-text-secondary text-2xl transition-transform ${
                 expandedSections.explanation ? "rotate-180" : ""
               }`}
             >
@@ -340,9 +342,9 @@ function ReassuranceContent() {
           </button>
 
           {expandedSections.explanation && (
-            <div className="px-6 pb-6">
-              <div className="h-px w-full bg-[#e8e5e1] dark:bg-dark-border mb-5"></div>
-              <p className="text-[15px] md:text-[16px] leading-7 text-[#4A4A4A] dark:text-dark-text-primary">
+            <div className="px-5 pb-6">
+              <div className="h-px w-full bg-line dark:bg-dark-border mb-5"></div>
+              <p className="text-[15px] md:text-[16px] leading-7 text-ink dark:text-dark-text-primary">
                 {response?.explanation ||
                   "Every baby develops at their own pace. What you're experiencing is a natural part of your baby's growth journey. These moments, while sometimes challenging, are signs that your little one is learning and adapting to the world around them."}
               </p>
@@ -355,21 +357,23 @@ function ReassuranceContent() {
           (response.context.recentPatterns.feedsLast24h > 0 ||
             response.context.recentPatterns.napsLast24h > 0 ||
             response.context.recentPatterns.criesLast24h > 0) && (
-            <section className="bg-white dark:bg-dark-card rounded-xl shadow-[0_4px_20px_-2px_rgba(168,194,181,0.08)] dark:shadow-dark-card overflow-hidden">
+            <section className="hv-card overflow-hidden hv-fade-up hv-delay-2">
               <button
                 onClick={() => toggleSection("context")}
-                className="w-full px-6 py-5 flex items-center justify-between hover:bg-[#FAF9F7] dark:hover:bg-dark-elevated transition-colors"
+                className="w-full px-5 py-4 flex items-center justify-between hover:bg-white/40 dark:hover:bg-white/5 transition-colors"
               >
                 <div className="flex items-center gap-4">
-                  <span className="material-symbols-outlined text-[#a8c2b5] text-2xl">
-                    insights
+                  <span className="size-10 rounded-2xl hv-tile-uncertain flex items-center justify-center">
+                    <span className="material-symbols-outlined text-sage-ink text-xl">
+                      insights
+                    </span>
                   </span>
-                  <span className="text-lg font-semibold text-[#4A4A4A] dark:text-dark-text-primary">
+                  <span className="font-display text-lg font-semibold text-ink dark:text-dark-text-primary">
                     Your Day So Far
                   </span>
                 </div>
                 <span
-                  className={`material-symbols-outlined text-[#757575] dark:text-dark-text-secondary text-2xl transition-transform ${
+                  className={`material-symbols-outlined text-muted dark:text-dark-text-secondary text-2xl transition-transform ${
                     expandedSections.context ? "rotate-180" : ""
                   }`}
                 >
@@ -379,44 +383,44 @@ function ReassuranceContent() {
 
               {expandedSections.context && (
                 <div className="px-4 sm:px-6 pb-6">
-                  <div className="h-px w-full bg-[#e8e5e1] dark:bg-dark-border mb-5"></div>
+                  <div className="h-px w-full bg-line dark:bg-dark-border mb-5"></div>
                   <div className="grid grid-cols-3 gap-2 sm:gap-4">
-                    <div className="text-center p-2 sm:p-4 rounded-lg bg-[#FAF9F7] dark:bg-dark-elevated">
-                      <div className="size-8 sm:size-10 rounded-full bg-[#a8c2b5]/20 flex items-center justify-center mx-auto mb-2 text-[#a8c2b5]">
+                    <div className="text-center p-3 sm:p-4 rounded-2xl bg-white/70 dark:bg-dark-elevated/70 border border-line/70 dark:border-dark-border">
+                      <div className="size-9 sm:size-10 rounded-xl hv-tile-feed flex items-center justify-center mx-auto mb-2 text-peach">
                         <span className="material-symbols-outlined text-lg sm:text-xl">
                           local_drink
                         </span>
                       </div>
-                      <p className="text-[#4A4A4A] dark:text-dark-text-primary text-lg sm:text-xl font-bold">
+                      <p className="font-display text-ink dark:text-dark-text-primary text-2xl font-semibold">
                         {response.context.recentPatterns.feedsLast24h}
                       </p>
-                      <p className="text-[#757575] dark:text-dark-text-secondary text-[10px] sm:text-xs">
+                      <p className="text-muted dark:text-dark-text-secondary text-xs">
                         Feeds
                       </p>
                     </div>
-                    <div className="text-center p-2 sm:p-4 rounded-lg bg-[#FAF9F7] dark:bg-dark-elevated">
-                      <div className="size-8 sm:size-10 rounded-full bg-[#a8c2b5]/20 flex items-center justify-center mx-auto mb-2 text-[#a8c2b5]">
+                    <div className="text-center p-3 sm:p-4 rounded-2xl bg-white/70 dark:bg-dark-elevated/70 border border-line/70 dark:border-dark-border">
+                      <div className="size-9 sm:size-10 rounded-xl hv-tile-sleep flex items-center justify-center mx-auto mb-2 text-lavender">
                         <span className="material-symbols-outlined text-lg sm:text-xl">
                           bedtime
                         </span>
                       </div>
-                      <p className="text-[#4A4A4A] dark:text-dark-text-primary text-lg sm:text-xl font-bold">
+                      <p className="font-display text-ink dark:text-dark-text-primary text-2xl font-semibold">
                         {response.context.recentPatterns.napsLast24h}
                       </p>
-                      <p className="text-[#757575] dark:text-dark-text-secondary text-[10px] sm:text-xs">
+                      <p className="text-muted dark:text-dark-text-secondary text-xs">
                         Naps
                       </p>
                     </div>
-                    <div className="text-center p-2 sm:p-4 rounded-lg bg-[#FAF9F7] dark:bg-dark-elevated">
-                      <div className="size-8 sm:size-10 rounded-full bg-[#a8c2b5]/20 flex items-center justify-center mx-auto mb-2 text-[#a8c2b5]">
+                    <div className="text-center p-3 sm:p-4 rounded-2xl bg-white/70 dark:bg-dark-elevated/70 border border-line/70 dark:border-dark-border">
+                      <div className="size-9 sm:size-10 rounded-xl hv-tile-cry flex items-center justify-center mx-auto mb-2 text-rose-400">
                         <span className="material-symbols-outlined text-lg sm:text-xl">
                           sentiment_neutral
                         </span>
                       </div>
-                      <p className="text-[#4A4A4A] dark:text-dark-text-primary text-lg sm:text-xl font-bold">
+                      <p className="font-display text-ink dark:text-dark-text-primary text-2xl font-semibold">
                         {response.context.recentPatterns.criesLast24h}
                       </p>
-                      <p className="text-[#757575] dark:text-dark-text-secondary text-[10px] sm:text-xs">
+                      <p className="text-muted dark:text-dark-text-secondary text-xs">
                         Fussy
                       </p>
                     </div>
@@ -427,21 +431,22 @@ function ReassuranceContent() {
           )}
 
         {/* Gentle Suggestion Section */}
-        <section className="bg-white dark:bg-dark-card rounded-xl shadow-[0_4px_20px_-2px_rgba(168,194,181,0.08)] dark:shadow-dark-card p-6">
-          <div className="flex items-center gap-2 mb-3">
-            <span className="material-symbols-outlined text-[#a8c2b5] text-lg">
+        <section className="hv-card p-6 relative overflow-hidden hv-fade-up hv-delay-3">
+          <div aria-hidden className="absolute -right-10 -top-10 size-36 rounded-full bg-peach/25 dark:bg-peach/10 blur-2xl" />
+          <div className="relative flex items-center gap-2 mb-3">
+            <span className="material-symbols-outlined text-peach text-lg">
               lightbulb
             </span>
-            <span className="text-sm font-bold text-[#757575] dark:text-dark-text-secondary uppercase tracking-wider">
+            <span className="text-xs font-semibold text-muted dark:text-dark-text-secondary uppercase tracking-[0.16em]">
               One thing to try
             </span>
           </div>
 
-          <h3 className="text-lg md:text-xl font-bold text-[#4A4A4A] dark:text-dark-text-primary mb-2">
+          <h3 className="relative font-display text-xl md:text-2xl font-semibold text-ink dark:text-dark-text-primary mb-2">
             {response?.suggestion?.title || "Take a moment for yourself"}
           </h3>
 
-          <p className="text-[15px] leading-relaxed text-[#757575] dark:text-dark-text-secondary">
+          <p className="relative text-[15px] leading-relaxed text-muted dark:text-dark-text-secondary">
             {response?.suggestion?.description ||
               "When you feel overwhelmed, it's okay to put your baby in a safe place and step away for a few minutes. A short break can help you reset and return with renewed patience."}
           </p>
@@ -449,12 +454,12 @@ function ReassuranceContent() {
 
         {/* Final Affirmation */}
         <section className="text-center py-8 px-4">
-          <div className="inline-flex items-center justify-center p-4 bg-[#a8c2b5]/15 dark:bg-[#a8c2b5]/25 rounded-full mb-5">
-            <span className="material-symbols-outlined text-[#a8c2b5] text-3xl">
+          <div className="inline-flex items-center justify-center p-4 hv-tile-uncertain rounded-[1.25rem] mb-5">
+            <span className="material-symbols-outlined text-sage-ink text-3xl">
               volunteer_activism
             </span>
           </div>
-          <h2 className="text-[18px] md:text-[22px] font-bold text-[#4A4A4A] dark:text-dark-text-primary leading-tight max-w-md mx-auto">
+          <h2 className="text-[1.45rem] md:text-[1.7rem] font-semibold text-ink dark:text-dark-text-primary leading-tight max-w-md mx-auto">
             Nothing here looks concerning.
             <br />
             You&apos;re doing a great job.
@@ -480,14 +485,14 @@ function AuthWrapper({ children }: { children: React.ReactNode }) {
 
   if (loading) {
     return (
-      <div className="bg-[#FAF9F7] dark:bg-dark-bg min-h-screen flex items-center justify-center font-inter transition-colors duration-200">
+      <div className="bg-transparent dark:bg-transparent min-h-screen flex items-center justify-center font-inter transition-colors duration-200">
         <div className="text-center">
-          <div className="w-16 h-16 rounded-full bg-[#a8c2b5]/20 flex items-center justify-center mx-auto mb-4">
-            <span className="material-symbols-outlined text-[#a8c2b5] text-3xl animate-pulse">
+          <div className="w-16 h-16 rounded-[1.25rem] hv-hero-action flex items-center justify-center mx-auto mb-4">
+            <span className="material-symbols-outlined text-3xl animate-pulse relative z-10">
               spa
             </span>
           </div>
-          <p className="text-[#757575] dark:text-dark-text-secondary text-base">
+          <p className="text-muted dark:text-dark-text-secondary text-base">
             Loading...
           </p>
         </div>
@@ -505,14 +510,14 @@ export default function ReassurancePage() {
     <AuthWrapper>
       <Suspense
         fallback={
-          <div className="bg-[#FAF9F7] dark:bg-dark-bg min-h-screen flex items-center justify-center font-inter transition-colors duration-200">
+          <div className="bg-transparent dark:bg-transparent min-h-screen flex items-center justify-center font-inter transition-colors duration-200">
             <div className="text-center">
-              <div className="w-16 h-16 rounded-full bg-[#a8c2b5]/20 flex items-center justify-center mx-auto mb-4">
-                <span className="material-symbols-outlined text-[#a8c2b5] text-3xl animate-pulse">
+              <div className="w-16 h-16 rounded-[1.25rem] hv-hero-action flex items-center justify-center mx-auto mb-4">
+                <span className="material-symbols-outlined text-3xl animate-pulse relative z-10">
                   spa
                 </span>
               </div>
-              <p className="text-[#757575] dark:text-dark-text-secondary text-base">
+              <p className="text-muted dark:text-dark-text-secondary text-base">
                 Loading...
               </p>
             </div>

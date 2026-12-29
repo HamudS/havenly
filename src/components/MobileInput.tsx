@@ -32,22 +32,23 @@ export function MobileInput({
     'no-zoom', // Prevent zoom on iOS
     'w-full',
     'h-14',
-    'rounded-xl',
+    'rounded-2xl',
     'border',
-    'bg-white',
+    'bg-white/85',
+    'dark:bg-dark-elevated',
     'text-base',
-    'text-[#4A4A4A]',
-    'placeholder:text-[#9a9a9a]',
+    'text-ink',
+    'placeholder:text-subtle',
     'transition-all',
     'duration-200',
     'focus:outline-none',
     'focus:ring-2',
-    'focus:ring-[#a8c2b5]/30',
+    'focus:ring-sage/30',
     'disabled:opacity-50',
     'disabled:cursor-not-allowed',
     {
       'border-red-300 focus:border-red-300 focus:ring-red-200': error,
-      'border-[#e8e5e1] focus:border-[#a8c2b5]': !error,
+      'border-line focus:border-sage': !error,
       'pl-12': icon,
       'pl-4': !icon,
       'pr-4': true
@@ -63,7 +64,7 @@ export function MobileInput({
     'transition-colors',
     {
       'text-red-600': error,
-      'text-[#4A4A4A]': !error
+      'text-ink': !error
     }
   )
 
@@ -77,7 +78,7 @@ export function MobileInput({
       
       <div className="relative">
         {icon && (
-          <div className="absolute left-4 top-1/2 -translate-y-1/2 text-[#a8c2b5] pointer-events-none">
+          <div className="absolute left-4 top-1/2 -translate-y-1/2 text-sage-ink pointer-events-none">
             <span className="material-symbols-outlined text-xl">
               {icon}
             </span>
@@ -100,10 +101,10 @@ export function MobileInput({
               'transition-all',
               'duration-200',
               'pointer-events-none',
-              'text-[#9a9a9a]',
+              'text-subtle',
               {
                 'top-1/2 -translate-y-1/2 text-base': !focused && !hasValue,
-                'top-2 text-xs text-[#a8c2b5]': focused || hasValue,
+                'top-2 text-xs text-sage-ink': focused || hasValue,
                 'left-12': icon && (!focused && !hasValue),
                 'left-4': !icon || focused || hasValue
               }
@@ -122,7 +123,7 @@ export function MobileInput({
       )}
       
       {helperText && !error && (
-        <p className="mt-2 text-sm text-[#757575]">
+        <p className="mt-2 text-sm text-muted">
           {helperText}
         </p>
       )}

@@ -12,14 +12,15 @@ interface CategorySelectionModalProps {
 interface CategoryOption {
   id: MomentCategory;
   emoji: string;
+  tile: string;
   label: string;
 }
 
 const categories: CategoryOption[] = [
-  { id: "feed", emoji: "🍼", label: "Feeding moment" },
-  { id: "sleep", emoji: "😴", label: "Sleep / nap moment" },
-  { id: "cry", emoji: "😢", label: "Crying / fussiness" },
-  { id: "uncertain", emoji: "🌱", label: "Something feels off / I'm unsure" },
+  { id: "feed", emoji: "🍼", label: "Feeding moment", tile: "hv-tile-feed" },
+  { id: "sleep", emoji: "😴", label: "Sleep / nap moment", tile: "hv-tile-sleep" },
+  { id: "cry", emoji: "😢", label: "Crying / fussiness", tile: "hv-tile-cry" },
+  { id: "uncertain", emoji: "🌱", label: "Something feels off / I'm unsure", tile: "hv-tile-uncertain" },
 ];
 
 export function CategorySelectionModal({
@@ -66,21 +67,22 @@ export function CategorySelectionModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/30 backdrop-blur-sm transition-opacity"
+      className="fixed inset-0 z-50 bg-[#1a1824]/40 backdrop-blur-md transition-opacity"
       onClick={handleBackdropClick}
     >
-      <div className="absolute bottom-0 left-0 right-0 bg-white dark:bg-dark-card rounded-t-3xl p-6 pb-8 shadow-2xl animate-slide-up">
+      <div className="absolute bottom-0 left-0 right-0 bg-cream dark:bg-dark-card rounded-t-[2.25rem] p-6 pt-3 pb-8 shadow-[0_-20px_60px_-20px_rgba(38,36,46,0.45)] border-t border-white/70 dark:border-dark-border sm:max-w-[640px] sm:mx-auto animate-slide-up">
+        <div className="mx-auto mb-5 h-1.5 w-12 rounded-full bg-line dark:bg-dark-border" aria-hidden="true" />
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-xl font-semibold text-[#4A4A4A] dark:text-dark-text-primary">
+          <h2 className="font-display text-2xl font-semibold text-ink dark:text-dark-text-primary">
             What just happened?
           </h2>
           <button
             onClick={onClose}
-            className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-[#e8e5e1] dark:hover:bg-dark-border transition-colors"
+            className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-line dark:hover:bg-dark-border transition-colors"
             aria-label="Close"
           >
-            <span className="material-symbols-outlined text-[#757575] dark:text-dark-text-secondary">
+            <span className="material-symbols-outlined text-muted dark:text-dark-text-secondary">
               close
             </span>
           </button>
@@ -92,16 +94,16 @@ export function CategorySelectionModal({
             <button
               key={category.id}
               onClick={() => handleCategoryClick(category.id)}
-              className="flex items-center gap-4 p-5 rounded-2xl bg-[#a8c2b5]/8 dark:bg-dark-elevated border-2 border-transparent hover:border-[#a8c2b5]/30 hover:bg-[#a8c2b5]/12 active:scale-[0.98] transition-all cursor-pointer"
+              className="flex items-center gap-4 p-5 rounded-2xl bg-white/85 dark:bg-dark-elevated border-2 border-transparent shadow-sm hover:border-sage/40 hover:-translate-y-0.5 active:scale-[0.98] transition-all cursor-pointer"
               style={{ minHeight: "80px" }}
             >
-              <div className="w-14 h-14 rounded-full flex items-center justify-center text-3xl bg-white dark:bg-dark-card">
+              <div className={`w-14 h-14 rounded-2xl flex items-center justify-center text-3xl ${category.tile}`}>
                 {category.emoji}
               </div>
-              <span className="text-base font-medium text-[#4A4A4A] dark:text-dark-text-primary text-left flex-1">
+              <span className="text-base font-medium text-ink dark:text-dark-text-primary text-left flex-1">
                 {category.label}
               </span>
-              <span className="material-symbols-outlined text-[#a8c2b5]">
+              <span className="material-symbols-outlined text-sage-ink">
                 chevron_right
               </span>
             </button>
@@ -109,7 +111,7 @@ export function CategorySelectionModal({
         </div>
 
         {/* Gentle close hint */}
-        <p className="text-center text-xs text-[#757575] dark:text-dark-text-secondary mt-6">
+        <p className="text-center text-xs text-muted dark:text-dark-text-secondary mt-6">
           Take your time
         </p>
       </div>

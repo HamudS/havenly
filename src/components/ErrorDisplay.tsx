@@ -202,12 +202,12 @@ export function LoadingDisplay({
     <div className={`fixed inset-0 bg-black/20 backdrop-blur-sm z-50 flex items-center justify-center ${className}`}>
       <div className="bg-white rounded-xl p-6 shadow-lg max-w-sm mx-4">
         <div className="flex items-center gap-4">
-          <div className="w-8 h-8 rounded-full bg-[#a8c2b5]/20 flex items-center justify-center">
-            <span className="material-symbols-outlined text-[#a8c2b5] animate-pulse">spa</span>
+          <div className="w-8 h-8 rounded-full bg-sage/20 flex items-center justify-center">
+            <span className="material-symbols-outlined text-sage-ink animate-pulse">spa</span>
           </div>
           <div>
-            <p className="text-[#4A4A4A] font-medium">{message}</p>
-            <p className="text-[#757575] text-sm mt-1">Your information is safe</p>
+            <p className="text-ink font-medium">{message}</p>
+            <p className="text-muted text-sm mt-1">Your information is safe</p>
           </div>
         </div>
       </div>

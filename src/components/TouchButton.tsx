@@ -37,7 +37,7 @@ export function TouchButton({
     'duration-200',
     'focus:outline-none',
     'focus-visible:ring-2',
-    'focus-visible:ring-[#a8c2b5]/50',
+    'focus-visible:ring-sage/50',
     'focus-visible:ring-offset-2',
     'disabled:opacity-50',
     'disabled:cursor-not-allowed',
@@ -46,48 +46,47 @@ export function TouchButton({
 
   const variantClasses = {
     primary: [
-      'bg-[#a8c2b5]',
-      'hover:bg-[#97b3a4]',
-      'text-white',
-      'shadow-[0_4px_20px_-2px_rgba(168,194,181,0.3)]',
-      'active:shadow-[0_2px_10px_-2px_rgba(168,194,181,0.4)]'
+      'hv-btn-primary'
     ],
     secondary: [
-      'bg-white',
-      'hover:bg-gray-50',
-      'text-[#4A4A4A]',
+      'bg-white/80',
+      'dark:bg-dark-card',
+      'hover:bg-white',
+      'dark:hover:bg-dark-elevated',
+      'text-ink',
       'border',
-      'border-[#e8e5e1]',
-      'shadow-sm'
+      'border-line',
+      'shadow-sm',
+      'backdrop-blur'
     ],
     ghost: [
       'bg-transparent',
-      'hover:bg-[#a8c2b5]/10',
-      'text-[#4A4A4A]'
+      'hover:bg-sage/10',
+      'text-ink',
     ],
     logging: [
-      'bg-[#a8c2b5]/10',
-      'hover:bg-[#a8c2b5]/15',
-      'text-[#4A4A4A]',
+      'hv-card',
+      'hover:-translate-y-0.5',
+      'text-ink',
       'flex-col',
       'h-[160px]',
-      'rounded-xl'
+      'rounded-3xl'
     ]
   }
 
   const sizeClasses = {
-    sm: ['h-10', 'px-4', 'text-sm', 'rounded-lg'],
-    md: ['h-12', 'px-6', 'text-base', 'rounded-xl'],
-    lg: ['h-14', 'px-8', 'text-lg', 'rounded-xl'],
-    xl: ['h-16', 'px-10', 'text-xl', 'rounded-2xl']
+    sm: ['h-10', 'px-4', 'text-sm', 'rounded-full'],
+    md: ['h-12', 'px-6', 'text-base', 'rounded-full'],
+    lg: ['h-14', 'px-8', 'text-lg', 'rounded-full'],
+    xl: ['h-16', 'px-10', 'text-xl', 'rounded-full']
   }
 
   // Special handling for logging buttons
   if (variant === 'logging') {
-    sizeClasses.sm = ['w-full', 'h-[140px]', 'p-4', 'rounded-xl']
-    sizeClasses.md = ['w-full', 'h-[160px]', 'p-4', 'rounded-xl']
-    sizeClasses.lg = ['w-full', 'h-[180px]', 'p-6', 'rounded-xl']
-    sizeClasses.xl = ['w-full', 'h-[200px]', 'p-8', 'rounded-xl']
+    sizeClasses.sm = ['w-full', 'h-[140px]', 'p-4', 'rounded-3xl']
+    sizeClasses.md = ['w-full', 'h-[160px]', 'p-4', 'rounded-3xl']
+    sizeClasses.lg = ['w-full', 'h-[180px]', 'p-6', 'rounded-3xl']
+    sizeClasses.xl = ['w-full', 'h-[200px]', 'p-8', 'rounded-3xl']
   }
 
   const classes = cn(
@@ -110,17 +109,17 @@ export function TouchButton({
         </>
       ) : confirmed && variant === 'logging' ? (
         <>
-          <div className="w-14 h-14 rounded-full bg-[#a8c2b5] flex items-center justify-center text-white shadow-sm animate-[scale-in_0.2s_ease-out]">
+          <div className="w-14 h-14 rounded-full bg-sage flex items-center justify-center text-white shadow-sm animate-[scale-in_0.2s_ease-out]">
             <span className="material-symbols-outlined text-[32px]">
               check
             </span>
           </div>
-          <span className="text-sm sm:text-lg font-semibold text-[#a8c2b5]">Logged!</span>
+          <span className="text-sm sm:text-lg font-semibold text-sage-ink">Logged!</span>
         </>
       ) : (
         <>
           {icon && variant === 'logging' && (
-            <div className="w-14 h-14 rounded-full bg-white flex items-center justify-center text-[#a8c2b5] shadow-sm group-hover:scale-110 transition-transform duration-300">
+            <div className="w-14 h-14 rounded-2xl bg-white dark:bg-dark-elevated flex items-center justify-center text-sage-ink shadow-sm group-hover:scale-110 transition-transform duration-300">
               <span className="material-symbols-outlined text-[32px]">
                 {icon}
               </span>

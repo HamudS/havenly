@@ -3,35 +3,43 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Colors - Unified Havenly Design System */
-  --color-primary: #a8c2b5;
-  --color-primary-hover: #97b3a4;
-  --color-secondary-sand: #e6ddd3;
-  --color-secondary-lavender: #c3b5e5;
-  --color-background-light: #FAF9F7;
-  --color-background-dark: #121212;
-  --color-text-main: #4A4A4A;
-  --color-text-muted: #757575;
-  --color-text-subtle: #9a9a9a;
-  --color-border: #e8e5e1;
-  
-  /* Dark mode colors */
-  --color-dark-bg: #121212;
-  --color-dark-card: #1e1e1e;
-  --color-dark-elevated: #2a2a2a;
-  --color-dark-border: #3a3a3a;
-  --color-dark-text-primary: #f5f5f5;
-  --color-dark-text-secondary: #a0a0a0;
-  --color-dark-text-muted: #707070;
+  /* Havenly design system: "haven at dawn".
+     Semantic colours live in CSS variables (see :root and .dark below),
+     so one class works in light and dark mode. */
+  --color-primary: #4c7a66;
+  --color-primary-hover: #3f6857;
+  --color-secondary-sand: #f3e7da;
+  --color-secondary-lavender: #b9aae6;
+  --color-background-light: #fbf6f0;
+  --color-background-dark: #11111a;
+  --color-text-main: #26242e;
+  --color-text-muted: #67626f;
+  --color-text-subtle: #8e8995;
+  --color-border: #ece4da;
 
-  /* Fonts - Inter as primary */
-  --font-display: "Inter", sans-serif;
+  /* Dark mode colours: a deep, calm night */
+  --color-dark-bg: #11111a;
+  --color-dark-card: #1b1a27;
+  --color-dark-elevated: #262537;
+  --color-dark-border: #34324a;
+  --color-dark-text-primary: #f4efe9;
+  --color-dark-text-secondary: #b6b0bf;
+  --color-dark-text-muted: #8a8494;
+
+  /* Accents */
+  --color-peach: #f0a67c;
+  --color-peach-soft: #fde8da;
+  --color-lavender: #9b8bd1;
+  --color-lavender-soft: #ece7f8;
+
+  /* Fonts: Fraunces for headings, Inter for reading */
+  --font-display: var(--font-fraunces), "Fraunces", Georgia, serif;
   --font-body: "Inter", sans-serif;
   --font-inter: "Inter", sans-serif;
   --font-manrope: "Manrope", sans-serif;
   --font-jakarta: "Plus Jakarta Sans", sans-serif;
 
-  /* Border Radius */
+  /* Border radius */
   --radius-default: 1rem;
   --radius-lg: 1.5rem;
   --radius-xl: 2rem;
@@ -39,9 +47,52 @@
   --radius-full: 9999px;
 
   /* Shadows */
-  --shadow-soft: 0 20px 40px -10px rgba(168, 194, 181, 0.2);
-  --shadow-card: 0 10px 30px -5px rgba(0, 0, 0, 0.03);
-  --shadow-dark-card: 0 10px 30px -5px rgba(0, 0, 0, 0.3);
+  --shadow-soft: 0 24px 48px -16px rgba(76, 122, 102, 0.28);
+  --shadow-card: 0 1px 2px rgba(38, 36, 46, 0.04), 0 12px 32px -12px rgba(38, 36, 46, 0.12);
+  --shadow-dark-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 16px 40px -16px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 18px 40px -12px rgba(76, 122, 102, 0.55);
+}
+
+@theme inline {
+  --color-sage: var(--hv-sage);
+  --color-sage-deep: var(--hv-sage-deep);
+  --color-sage-ink: var(--hv-sage-ink);
+  --color-sage-soft: var(--hv-sage-soft);
+  --color-ink: var(--hv-ink);
+  --color-muted: var(--hv-muted);
+  --color-subtle: var(--hv-subtle);
+  --color-line: var(--hv-line);
+  --color-cream: var(--hv-cream);
+  --color-sand: var(--hv-sand);
+  --color-surface: var(--hv-surface);
+}
+
+:root {
+  --hv-sage: #4c7a66;        /* fills: buttons, chips (white text on it) */
+  --hv-sage-deep: #3f6857;   /* hover and pressed fills */
+  --hv-sage-ink: #3d6b57;    /* sage text and icons */
+  --hv-sage-soft: #e3eee8;
+  --hv-ink: #26242e;
+  --hv-muted: #615c69;
+  --hv-subtle: #8a8592;
+  --hv-line: #ece4da;
+  --hv-cream: #fbf6f0;
+  --hv-sand: #f3e7da;
+  --hv-surface: rgba(255, 255, 255, 0.78);
+}
+
+.dark {
+  --hv-sage: #3f7560;
+  --hv-sage-deep: #356451;
+  --hv-sage-ink: #9fd0b9;
+  --hv-sage-soft: #1f3129;
+  --hv-ink: #f4efe9;
+  --hv-muted: #b6b0bf;
+  --hv-subtle: #8a8494;
+  --hv-line: #34324a;
+  --hv-cream: #262537;
+  --hv-sand: #2e2b3a;
+  --hv-surface: rgba(27, 26, 39, 0.78);
 }
 
 @layer base {
@@ -57,13 +108,22 @@
 
   /* Dark mode base styles */
   :root {
-    --background: #FAF9F7;
-    --foreground: #4A4A4A;
+    --background: #fbf6f0;
+    --foreground: #26242e;
   }
 
   .dark {
-    --background: #121212;
-    --foreground: #f5f5f5;
+    --background: #11111a;
+    --foreground: #f4efe9;
+  }
+
+  h1,
+  h2,
+  h3.font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-variation-settings: "SOFT" 60;
+    letter-spacing: -0.015em;
   }
 
   body {
@@ -230,7 +290,7 @@
 
   /* Accessibility improvements for mobile */
   .focus-visible-mobile {
-    outline: 2px solid #a8c2b5;
+    outline: 2px solid var(--hv-sage);
     outline-offset: 2px;
   }
 
@@ -251,5 +311,169 @@
     -moz-user-select: none;
     -ms-user-select: none;
     user-select: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Havenly look: soft dawn light behind every screen, glass cards,
+   a deep sage call to action and gentle motion.
+   ------------------------------------------------------------------ */
+@layer components {
+  .hv-canvas {
+    background-color: var(--background);
+    position: relative;
+    isolation: isolate;
+  }
+
+  .hv-canvas::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(60% 45% at 0% 0%, #fde1cf 0%, transparent 70%),
+      radial-gradient(55% 40% at 100% 8%, #e7e0fa 0%, transparent 70%),
+      radial-gradient(70% 45% at 50% 105%, #d9ecdf 0%, transparent 70%),
+      var(--background);
+  }
+
+  .dark .hv-canvas::before,
+  .dark.hv-canvas::before {
+    background:
+      radial-gradient(60% 45% at 0% 0%, rgba(240, 166, 124, 0.12) 0%, transparent 70%),
+      radial-gradient(55% 40% at 100% 8%, rgba(155, 139, 209, 0.16) 0%, transparent 70%),
+      radial-gradient(70% 45% at 50% 105%, rgba(79, 135, 112, 0.18) 0%, transparent 70%),
+      var(--background);
+  }
+
+  .hv-card {
+    background: var(--hv-surface);
+    border: 1px solid color-mix(in srgb, var(--hv-line) 80%, transparent);
+    border-radius: 1.75rem;
+    box-shadow: var(--shadow-card);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+  }
+
+  .dark .hv-card {
+    box-shadow: var(--shadow-dark-card);
+  }
+
+  .hv-glass-bar {
+    background: color-mix(in srgb, var(--background) 72%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    backdrop-filter: blur(16px) saturate(150%);
+    border-bottom: 1px solid color-mix(in srgb, var(--hv-line) 70%, transparent);
+  }
+
+  /* The main call to action: a deep sage gradient with a soft glow */
+  .hv-hero-action {
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    background:
+      radial-gradient(90% 80% at 100% 0%, rgba(255, 212, 186, 0.42) 0%, transparent 60%),
+      radial-gradient(80% 70% at 0% 100%, rgba(185, 170, 230, 0.38) 0%, transparent 60%),
+      linear-gradient(150deg, #6a9d86 0%, #4c7a66 55%, #3a6352 100%);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .dark .hv-hero-action {
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(240, 166, 124, 0.35) 0%, transparent 55%),
+      radial-gradient(90% 80% at 0% 100%, rgba(155, 139, 209, 0.35) 0%, transparent 60%),
+      linear-gradient(140deg, #3f7560 0%, #2b4e40 100%);
+    box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.7);
+  }
+
+  .hv-hero-action::after {
+    content: "";
+    position: absolute;
+    width: 14rem;
+    height: 14rem;
+    right: -4rem;
+    bottom: -6rem;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.22), transparent 65%);
+    pointer-events: none;
+  }
+
+  .hv-btn-primary {
+    color: #fff;
+    background: linear-gradient(135deg, #5a8b75 0%, #3f6857 100%);
+    box-shadow: 0 10px 24px -10px rgba(63, 104, 87, 0.7);
+    transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  }
+
+  .dark .hv-btn-primary {
+    background: linear-gradient(135deg, #4a8a70 0%, #2f5a48 100%);
+    box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.8);
+  }
+
+  .hv-btn-primary:hover:not(:disabled) {
+    filter: brightness(1.05);
+    box-shadow: 0 14px 30px -10px rgba(63, 104, 87, 0.75);
+  }
+
+  .hv-btn-primary:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .hv-btn-primary:disabled {
+    filter: grayscale(0.35);
+    opacity: 0.55;
+    box-shadow: none;
+  }
+
+  .hv-gradient-text {
+    background: linear-gradient(100deg, #3f6857 0%, #6f9c86 45%, #d98a5f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .dark .hv-gradient-text {
+    background: linear-gradient(100deg, #9fd0b9 0%, #c4b6f0 50%, #f5b994 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  .hv-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--hv-sage-ink);
+    background: color-mix(in srgb, var(--hv-sage-soft) 85%, transparent);
+    border: 1px solid color-mix(in srgb, var(--hv-sage) 18%, transparent);
+  }
+
+  .hv-tile-feed { background: #fde8da; }
+  .hv-tile-sleep { background: #ece7f8; }
+  .hv-tile-cry { background: #fbe3e6; }
+  .hv-tile-uncertain { background: #e3eee8; }
+  .dark .hv-tile-feed { background: rgba(240, 166, 124, 0.16); }
+  .dark .hv-tile-sleep { background: rgba(155, 139, 209, 0.2); }
+  .dark .hv-tile-cry { background: rgba(232, 130, 150, 0.16); }
+  .dark .hv-tile-uncertain { background: rgba(79, 135, 112, 0.22); }
+}
+
+@layer utilities {
+  @keyframes hv-fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hv-fade-up { animation: hv-fade-up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+    .hv-delay-1 { animation-delay: 0.08s; }
+    .hv-delay-2 { animation-delay: 0.16s; }
+    .hv-delay-3 { animation-delay: 0.24s; }
+    .hv-delay-4 { animation-delay: 0.32s; }
   }
 }

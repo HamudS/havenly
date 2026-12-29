@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Manrope, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, Manrope, Plus_Jakarta_Sans, Fraunces } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { ThemeProvider } from "@/contexts/ThemeContext";
@@ -18,6 +18,12 @@ const manrope = Manrope({
   display: "swap",
   preload: true,
 });
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-fraunces",
+  display: "swap",
+  axes: ["SOFT", "opsz"],
+});
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-plus-jakarta",
@@ -32,7 +38,7 @@ export const viewport: Viewport = {
   maximumScale: 5,
   userScalable: true,
   viewportFit: "cover",
-  themeColor: "#a8c2b5",
+  themeColor: "#fbf6f0",
 };
 
 export const metadata: Metadata = {
@@ -81,7 +87,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={fraunces.variable} suppressHydrationWarning>
       <head>
         {/* Favicon - multiple formats for browser compatibility */}
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -126,7 +132,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${inter.variable} ${manrope.variable} ${plusJakarta.variable} font-sans antialiased bg-[#FAF9F7] dark:bg-dark-bg transition-colors duration-200`}
+        className={`${inter.variable} ${manrope.variable} ${plusJakarta.variable} font-sans antialiased hv-canvas transition-colors duration-200`}
         style={{ fontFamily: "'Inter', sans-serif" }}
       >
         <QueryProvider>

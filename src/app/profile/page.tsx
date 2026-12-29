@@ -107,39 +107,45 @@ function ProfileContent() {
   };
 
   return (
-    <div className="bg-[#FAF9F7] dark:bg-dark-bg min-h-screen flex flex-col items-center font-inter safe-area-top safe-area-bottom transition-colors duration-200">
+    <div className="bg-transparent dark:bg-transparent min-h-screen flex flex-col items-center font-inter safe-area-top safe-area-bottom transition-colors duration-200">
       <Navbar />
 
-      <main className="w-full max-w-[960px] px-6 py-6 flex flex-col gap-6">
+      <main className="w-full max-w-[640px] px-5 py-6 flex flex-col gap-4">
+        <div className="mt-2 mb-2 hv-fade-up">
+          <h1 className="text-[2rem] font-semibold text-ink dark:text-dark-text-primary">
+            Your <span className="hv-gradient-text italic">profile</span>
+          </h1>
+          <p className="text-muted dark:text-dark-text-secondary text-sm mt-1">Your account, your baby and your data</p>
+        </div>
         {/* User Info */}
-        <section className="bg-white dark:bg-dark-card rounded-xl p-5 shadow-sm border border-[#e8e5e1] dark:border-dark-border">
-          <h2 className="text-xs font-semibold uppercase tracking-widest text-[#757575] dark:text-dark-text-secondary mb-4">Account</h2>
+        <section className="hv-card p-5">
+          <h2 className="font-inter text-xs font-semibold uppercase tracking-widest text-muted dark:text-dark-text-secondary mb-4">Account</h2>
           <div className="flex items-center gap-4">
-            <div className="w-14 h-14 rounded-full bg-[#a8c2b5]/20 flex items-center justify-center">
-              <span className="material-symbols-outlined text-[#a8c2b5] text-2xl">person</span>
+            <div className="w-14 h-14 rounded-2xl hv-tile-sleep flex items-center justify-center">
+              <span className="material-symbols-outlined text-lavender text-2xl">person</span>
             </div>
             <div className="flex-1">
-              <p className="text-[#4A4A4A] dark:text-dark-text-primary font-semibold">{user?.email}</p>
-              <p className="text-[#757575] dark:text-dark-text-secondary text-sm">Signed in with email</p>
+              <p className="text-ink dark:text-dark-text-primary font-semibold break-all">{user?.email}</p>
+              <p className="text-muted dark:text-dark-text-secondary text-sm">Signed in with email</p>
             </div>
           </div>
         </section>
 
         {/* Baby Profile */}
         {isLoading ? (
-          <section className="bg-white dark:bg-dark-card rounded-xl p-5 shadow-sm border border-[#e8e5e1] dark:border-dark-border">
+          <section className="hv-card p-5">
             <div className="animate-pulse flex flex-col gap-3">
-              <div className="h-4 bg-[#e8e5e1] dark:bg-dark-border rounded w-1/3"></div>
-              <div className="h-10 bg-[#e8e5e1] dark:bg-dark-border rounded"></div>
+              <div className="h-4 bg-line dark:bg-dark-border rounded w-1/3"></div>
+              <div className="h-10 bg-line dark:bg-dark-border rounded"></div>
             </div>
           </section>
         ) : baby ? (
-          <section className="bg-white dark:bg-dark-card rounded-xl p-5 shadow-sm border border-[#e8e5e1] dark:border-dark-border">
+          <section className="hv-card p-5">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-xs font-semibold uppercase tracking-widest text-[#757575] dark:text-dark-text-secondary">Baby Profile</h2>
+              <h2 className="font-inter text-xs font-semibold uppercase tracking-widest text-muted dark:text-dark-text-secondary">Baby Profile</h2>
               {!isEditing && (
                 <TouchButton variant="ghost" size="sm" onClick={() => setIsEditing(true)}>
-                  <span className="material-symbols-outlined text-[#a8c2b5] text-lg">edit</span>
+                  <span className="material-symbols-outlined text-sage-ink text-lg">edit</span>
                 </TouchButton>
               )}
             </div>
@@ -154,17 +160,17 @@ function ProfileContent() {
                   onChange={(e) => setEditData({ ...editData, name: e.target.value })}
                 />
                 <div className="flex flex-col gap-2">
-                  <label className="text-[#4A4A4A] dark:text-dark-text-primary text-sm font-medium">Feeding method</label>
+                  <label className="text-ink dark:text-dark-text-primary text-sm font-medium">Feeding method</label>
                   <div className="grid grid-cols-3 gap-2">
                     {(["breast", "bottle", "mixed"] as const).map((type) => (
                       <button
                         key={type}
                         type="button"
                         onClick={() => setEditData({ ...editData, feedingType: type })}
-                        className={`p-3 rounded-lg border-2 text-sm font-medium capitalize transition-all ${
+                        className={`p-3 rounded-2xl border-2 text-sm font-medium capitalize transition-all ${
                           editData.feedingType === type
-                            ? "border-[#a8c2b5] bg-[#a8c2b5]/10 text-[#4A4A4A] dark:text-dark-text-primary"
-                            : "border-[#e8e5e1] dark:border-dark-border text-[#757575] dark:text-dark-text-secondary"
+                            ? "border-sage bg-sage/10 text-ink dark:text-dark-text-primary"
+                            : "border-line dark:border-dark-border text-muted dark:text-dark-text-secondary"
                         }`}
                       >
                         {type}
@@ -184,22 +190,22 @@ function ProfileContent() {
             ) : (
               <div className="flex flex-col gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-full bg-[#a8c2b5]/20 flex items-center justify-center">
-                    <span className="material-symbols-outlined text-[#a8c2b5]">child_care</span>
+                  <div className="w-14 h-14 rounded-2xl hv-tile-feed flex items-center justify-center">
+                    <span className="material-symbols-outlined text-peach text-2xl">child_care</span>
                   </div>
                   <div>
-                    <p className="text-[#4A4A4A] dark:text-dark-text-primary font-semibold">{baby.name || "Baby"}</p>
-                    <p className="text-[#757575] dark:text-dark-text-secondary text-sm">{calculateAge(baby.birth_date)}</p>
+                    <p className="font-display text-xl text-ink dark:text-dark-text-primary font-semibold">{baby.name || "Baby"}</p>
+                    <p className="text-muted dark:text-dark-text-secondary text-sm">{calculateAge(baby.birth_date)}</p>
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-3 mt-2">
-                  <div className="bg-[#FAF9F7] dark:bg-dark-elevated rounded-lg p-3">
-                    <p className="text-[#757575] dark:text-dark-text-secondary text-xs mb-1">Birth date</p>
-                    <p className="text-[#4A4A4A] dark:text-dark-text-primary text-sm font-medium">{formatDate(baby.birth_date)}</p>
+                  <div className="bg-cream/80 dark:bg-dark-elevated rounded-[1.1rem] p-3.5">
+                    <p className="text-muted dark:text-dark-text-secondary text-xs mb-1">Birth date</p>
+                    <p className="text-ink dark:text-dark-text-primary text-sm font-medium">{formatDate(baby.birth_date)}</p>
                   </div>
-                  <div className="bg-[#FAF9F7] dark:bg-dark-elevated rounded-lg p-3">
-                    <p className="text-[#757575] dark:text-dark-text-secondary text-xs mb-1">Feeding</p>
-                    <p className="text-[#4A4A4A] dark:text-dark-text-primary text-sm font-medium capitalize">{baby.feeding_type || "Not set"}</p>
+                  <div className="bg-cream/80 dark:bg-dark-elevated rounded-[1.1rem] p-3.5">
+                    <p className="text-muted dark:text-dark-text-secondary text-xs mb-1">Feeding</p>
+                    <p className="text-ink dark:text-dark-text-primary text-sm font-medium capitalize">{baby.feeding_type || "Not set"}</p>
                   </div>
                 </div>
               </div>
@@ -208,22 +214,22 @@ function ProfileContent() {
         ) : null}
 
         {/* Quick Links */}
-        <section className="bg-white dark:bg-dark-card rounded-xl shadow-sm border border-[#e8e5e1] dark:border-dark-border overflow-hidden">
-          <h2 className="text-xs font-semibold uppercase tracking-widest text-[#757575] dark:text-dark-text-secondary px-5 pt-5 pb-3">Quick Links</h2>
-          <Link href="/history" className="flex items-center gap-3 px-5 py-4 border-t border-[#e8e5e1] dark:border-dark-border hover:bg-[#FAF9F7] dark:hover:bg-dark-elevated transition-colors">
-            <span className="material-symbols-outlined text-[#a8c2b5]">history</span>
-            <span className="text-[#4A4A4A] dark:text-dark-text-primary font-medium flex-1">Activity History</span>
-            <span className="material-symbols-outlined text-[#757575] dark:text-dark-text-secondary">chevron_right</span>
+        <section className="hv-card overflow-hidden">
+          <h2 className="font-inter text-xs font-semibold uppercase tracking-widest text-muted dark:text-dark-text-secondary px-5 pt-5 pb-3">Quick Links</h2>
+          <Link href="/history" className="flex items-center gap-3 px-5 py-4 border-t border-line dark:border-dark-border hover:bg-white/40 dark:hover:bg-white/5 transition-colors">
+            <span className="size-9 rounded-xl hv-tile-uncertain flex items-center justify-center"><span className="material-symbols-outlined text-sage-ink text-xl">history</span></span>
+            <span className="text-ink dark:text-dark-text-primary font-medium flex-1">Activity History</span>
+            <span className="material-symbols-outlined text-muted dark:text-dark-text-secondary">chevron_right</span>
           </Link>
-          <Link href="/data-management" className="flex items-center gap-3 px-5 py-4 border-t border-[#e8e5e1] dark:border-dark-border hover:bg-[#FAF9F7] dark:hover:bg-dark-elevated transition-colors">
-            <span className="material-symbols-outlined text-[#a8c2b5]">privacy_tip</span>
-            <span className="text-[#4A4A4A] dark:text-dark-text-primary font-medium flex-1">Privacy & Data</span>
-            <span className="material-symbols-outlined text-[#757575] dark:text-dark-text-secondary">chevron_right</span>
+          <Link href="/data-management" className="flex items-center gap-3 px-5 py-4 border-t border-line dark:border-dark-border hover:bg-white/40 dark:hover:bg-white/5 transition-colors">
+            <span className="size-9 rounded-xl hv-tile-uncertain flex items-center justify-center"><span className="material-symbols-outlined text-sage-ink text-xl">privacy_tip</span></span>
+            <span className="text-ink dark:text-dark-text-primary font-medium flex-1">Privacy & Data</span>
+            <span className="material-symbols-outlined text-muted dark:text-dark-text-secondary">chevron_right</span>
           </Link>
-          <Link href="/privacy" className="flex items-center gap-3 px-5 py-4 border-t border-[#e8e5e1] dark:border-dark-border hover:bg-[#FAF9F7] dark:hover:bg-dark-elevated transition-colors">
-            <span className="material-symbols-outlined text-[#a8c2b5]">description</span>
-            <span className="text-[#4A4A4A] dark:text-dark-text-primary font-medium flex-1">Privacy Policy</span>
-            <span className="material-symbols-outlined text-[#757575] dark:text-dark-text-secondary">chevron_right</span>
+          <Link href="/privacy" className="flex items-center gap-3 px-5 py-4 border-t border-line dark:border-dark-border hover:bg-white/40 dark:hover:bg-white/5 transition-colors">
+            <span className="size-9 rounded-xl hv-tile-uncertain flex items-center justify-center"><span className="material-symbols-outlined text-sage-ink text-xl">description</span></span>
+            <span className="text-ink dark:text-dark-text-primary font-medium flex-1">Privacy Policy</span>
+            <span className="material-symbols-outlined text-muted dark:text-dark-text-secondary">chevron_right</span>
           </Link>
         </section>
 
@@ -234,7 +240,7 @@ function ProfileContent() {
         </TouchButton>
 
         {/* App Version */}
-        <p className="text-center text-[#757575] dark:text-dark-text-muted text-xs mt-4">Havenly v0.1.0</p>
+        <p className="text-center text-muted dark:text-dark-text-muted text-xs mt-4">Havenly v0.1.0</p>
       </main>
     </div>
   );

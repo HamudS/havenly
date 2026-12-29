@@ -148,22 +148,22 @@ export function DatePicker({
           disabled={disabled}
           onClick={() => handleDateSelect(day)}
           className={`
-            h-10 w-10 rounded-lg flex items-center justify-center text-sm font-medium
+            h-10 w-10 rounded-full flex items-center justify-center text-sm font-medium
             transition-all duration-150
             ${disabled 
-              ? 'text-[#d0d0d0] cursor-not-allowed' 
-              : 'hover:bg-[#a8c2b5]/20 cursor-pointer'
+              ? 'text-subtle/50 cursor-not-allowed' 
+              : 'hover:bg-sage/20 cursor-pointer'
             }
             ${selected 
-              ? 'bg-[#a8c2b5] text-white hover:bg-[#97b3a4]' 
+              ? 'bg-sage text-white hover:bg-sage-deep' 
               : ''
             }
             ${today && !selected 
-              ? 'border-2 border-[#a8c2b5] text-[#a8c2b5]' 
+              ? 'border-2 border-sage text-sage-ink' 
               : ''
             }
             ${!selected && !today && !disabled 
-              ? 'text-[#4A4A4A]' 
+              ? 'text-ink' 
               : ''
             }
           `}
@@ -183,7 +183,7 @@ export function DatePicker({
   return (
     <div className="flex flex-col gap-3" ref={containerRef}>
       {label && (
-        <label className="text-lg font-semibold text-[#4A4A4A] pl-1">
+        <label className="font-display text-xl font-semibold text-ink pl-1">
           {label}
         </label>
       )}
@@ -194,21 +194,21 @@ export function DatePicker({
           type="button"
           onClick={() => setIsOpen(!isOpen)}
           className={`
-            w-full rounded-xl border-0 bg-white py-4 pl-12 pr-4 text-lg text-left
-            shadow-[0_4px_20px_-2px_rgba(168,194,181,0.08)]
-            focus:ring-2 focus:ring-[#a8c2b5]/50 focus:outline-none
+            w-full rounded-2xl border border-line bg-white/85 dark:bg-dark-card py-4 pl-12 pr-4 text-lg text-left
+            shadow-[0_8px_30px_-12px_rgba(76,122,102,0.25)]
+            focus:ring-2 focus:ring-sage/50 focus:outline-none
             transition-all duration-200
             ${error ? 'ring-2 ring-red-300' : ''}
-            ${isOpen ? 'ring-2 ring-[#a8c2b5]/50' : ''}
+            ${isOpen ? 'ring-2 ring-sage/50' : ''}
           `}
         >
-          <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-[#757575]">
+          <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-muted">
             <span className="material-symbols-outlined">calendar_today</span>
           </div>
-          <span className={value ? 'text-[#4A4A4A]' : 'text-[#757575]'}>
+          <span className={value ? 'text-ink' : 'text-subtle'}>
             {value ? formatDisplayDate(value) : placeholder}
           </span>
-          <div className="absolute inset-y-0 right-0 flex items-center pr-4 text-[#757575]">
+          <div className="absolute inset-y-0 right-0 flex items-center pr-4 text-muted">
             <span className={`material-symbols-outlined transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}>
               expand_more
             </span>
@@ -217,26 +217,26 @@ export function DatePicker({
 
         {/* Calendar Dropdown */}
         {isOpen && (
-          <div className="absolute z-50 mt-2 w-full bg-white rounded-xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.15)] border border-[#e8e5e1] overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
+          <div className="absolute z-50 mt-2 w-full bg-white dark:bg-dark-card rounded-3xl shadow-[0_24px_60px_-20px_rgba(38,36,46,0.35)] border border-line overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
             {/* Header */}
-            <div className="p-4 border-b border-[#e8e5e1] bg-[#FAF9F7]">
+            <div className="p-4 border-b border-line bg-cream">
               <div className="flex items-center justify-between">
                 <button
                   type="button"
                   onClick={handlePrevMonth}
-                  className="p-2 rounded-lg hover:bg-[#a8c2b5]/10 text-[#757575] hover:text-[#a8c2b5] transition-colors"
+                  className="p-2 rounded-lg hover:bg-sage/10 text-muted hover:text-sage-ink transition-colors"
                 >
                   <span className="material-symbols-outlined">chevron_left</span>
                 </button>
                 
                 <div className="flex items-center gap-2">
-                  <span className="text-lg font-semibold text-[#4A4A4A]">
+                  <span className="text-lg font-semibold text-ink">
                     {MONTHS[viewDate.getMonth()]}
                   </span>
                   <select
                     value={viewDate.getFullYear()}
                     onChange={(e) => handleYearChange(Number(e.target.value))}
-                    className="bg-transparent text-lg font-semibold text-[#4A4A4A] cursor-pointer focus:outline-none hover:text-[#a8c2b5] transition-colors"
+                    className="bg-transparent text-lg font-semibold text-ink cursor-pointer focus:outline-none hover:text-sage-ink transition-colors"
                   >
                     {yearOptions.map(year => (
                       <option key={year} value={year}>{year}</option>
@@ -247,7 +247,7 @@ export function DatePicker({
                 <button
                   type="button"
                   onClick={handleNextMonth}
-                  className="p-2 rounded-lg hover:bg-[#a8c2b5]/10 text-[#757575] hover:text-[#a8c2b5] transition-colors"
+                  className="p-2 rounded-lg hover:bg-sage/10 text-muted hover:text-sage-ink transition-colors"
                 >
                   <span className="material-symbols-outlined">chevron_right</span>
                 </button>
@@ -257,7 +257,7 @@ export function DatePicker({
             {/* Days Header */}
             <div className="grid grid-cols-7 gap-1 px-4 pt-3 pb-2">
               {DAYS.map(day => (
-                <div key={day} className="h-10 flex items-center justify-center text-xs font-medium text-[#757575] uppercase">
+                <div key={day} className="h-10 flex items-center justify-center text-xs font-medium text-muted uppercase">
                   {day}
                 </div>
               ))}
@@ -269,7 +269,7 @@ export function DatePicker({
             </div>
 
             {/* Quick Actions */}
-            <div className="p-3 border-t border-[#e8e5e1] bg-[#FAF9F7] flex justify-between">
+            <div className="p-3 border-t border-line bg-cream flex justify-between">
               <button
                 type="button"
                 onClick={() => {
@@ -286,7 +286,7 @@ export function DatePicker({
                     setIsOpen(false)
                   }
                 }}
-                className="text-sm font-medium text-[#a8c2b5] hover:text-[#97b3a4] transition-colors"
+                className="text-sm font-medium text-sage-ink hover:text-sage-deep transition-colors"
               >
                 Today
               </button>
@@ -296,7 +296,7 @@ export function DatePicker({
                   onChange('')
                   setIsOpen(false)
                 }}
-                className="text-sm font-medium text-[#757575] hover:text-[#4A4A4A] transition-colors"
+                className="text-sm font-medium text-muted hover:text-ink transition-colors"
               >
                 Clear
               </button>
@@ -312,7 +312,7 @@ export function DatePicker({
           {errorText}
         </p>
       ) : helperText ? (
-        <p className="text-sm text-[#757575] pl-1">
+        <p className="text-sm text-muted pl-1">
           {helperText}
         </p>
       ) : null}

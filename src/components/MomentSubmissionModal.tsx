@@ -119,25 +119,26 @@ export function MomentSubmissionModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/30 backdrop-blur-sm transition-opacity"
+      className="fixed inset-0 z-50 bg-[#1a1824]/40 backdrop-blur-md transition-opacity"
       onClick={handleBackdropClick}
     >
-      <div className="absolute bottom-0 left-0 right-0 bg-white dark:bg-dark-card rounded-t-3xl p-6 pb-8 shadow-2xl animate-slide-up">
+      <div className="absolute bottom-0 left-0 right-0 bg-cream dark:bg-dark-card rounded-t-[2.25rem] p-6 pt-3 pb-8 shadow-[0_-20px_60px_-20px_rgba(38,36,46,0.45)] border-t border-white/70 dark:border-dark-border sm:max-w-[640px] sm:mx-auto animate-slide-up">
+        <div className="mx-auto mb-5 h-1.5 w-12 rounded-full bg-line dark:bg-dark-border" aria-hidden="true" />
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-3">
-            <span className="text-3xl">{config.emoji}</span>
-            <h2 className="text-xl font-semibold text-[#4A4A4A] dark:text-dark-text-primary">
+            <span className="text-2xl size-12 rounded-2xl bg-white dark:bg-dark-elevated shadow-sm flex items-center justify-center">{config.emoji}</span>
+            <h2 className="font-display text-2xl font-semibold text-ink dark:text-dark-text-primary">
               {config.label}
             </h2>
           </div>
           {!createMomentMutation.isPending && (
             <button
               onClick={onClose}
-              className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-[#e8e5e1] dark:hover:bg-dark-border transition-colors"
+              className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-line dark:hover:bg-dark-border transition-colors"
               aria-label="Close"
             >
-              <span className="material-symbols-outlined text-[#757575] dark:text-dark-text-secondary">
+              <span className="material-symbols-outlined text-muted dark:text-dark-text-secondary">
                 close
               </span>
             </button>
@@ -150,7 +151,7 @@ export function MomentSubmissionModal({
             <textarea
               value={text}
               onChange={(e) => setText(e.target.value)}
-              className="w-full p-4 rounded-2xl bg-[#a8c2b5]/8 dark:bg-dark-elevated border-2 border-[#a8c2b5]/30 text-[#4A4A4A] dark:text-dark-text-primary resize-none focus:outline-none focus:border-[#a8c2b5] transition-colors"
+              className="w-full p-4 rounded-2xl bg-white/90 dark:bg-dark-elevated border-2 border-sage/40 text-ink dark:text-dark-text-primary resize-none focus:outline-none focus:border-sage transition-colors"
               rows={4}
               maxLength={500}
               placeholder="How are you feeling?"
@@ -159,12 +160,12 @@ export function MomentSubmissionModal({
           ) : (
             <div
               onClick={() => setIsEditing(true)}
-              className="p-5 rounded-2xl bg-[#a8c2b5]/8 dark:bg-dark-elevated border-2 border-transparent hover:border-[#a8c2b5]/30 cursor-text transition-colors"
+              className="p-5 rounded-2xl bg-white/85 dark:bg-dark-elevated border-2 border-transparent shadow-sm hover:border-sage/40 cursor-text transition-colors"
             >
-              <p className="text-base text-[#4A4A4A] dark:text-dark-text-primary leading-relaxed">
+              <p className="text-base text-ink dark:text-dark-text-primary leading-relaxed">
                 {text}
               </p>
-              <p className="text-xs text-[#757575] dark:text-dark-text-secondary mt-3">
+              <p className="text-xs text-muted dark:text-dark-text-secondary mt-3">
                 Tap to edit (optional)
               </p>
             </div>
@@ -185,10 +186,10 @@ export function MomentSubmissionModal({
         <button
           onClick={handleSubmit}
           disabled={!canSubmit}
-          className={`w-full py-5 rounded-2xl font-semibold text-lg transition-all ${
+          className={`w-full py-5 rounded-full font-semibold text-lg transition-all ${
             canSubmit
-              ? "bg-[#a8c2b5] text-white hover:bg-[#97b3a4] active:scale-[0.98] cursor-pointer"
-              : "bg-[#e8e5e1] dark:bg-dark-border text-[#757575] dark:text-dark-text-secondary cursor-not-allowed"
+              ? "hv-btn-primary active:scale-[0.98] cursor-pointer"
+              : "bg-line dark:bg-dark-border text-muted dark:text-dark-text-secondary cursor-not-allowed"
           }`}
         >
           {createMomentMutation.isPending ? (
@@ -204,7 +205,7 @@ export function MomentSubmissionModal({
         </button>
 
         {/* Gentle hint */}
-        <p className="text-center text-xs text-[#757575] dark:text-dark-text-secondary mt-4">
+        <p className="text-center text-xs text-muted dark:text-dark-text-secondary mt-4">
           We&apos;re here to help you make sense of it
         </p>
       </div>

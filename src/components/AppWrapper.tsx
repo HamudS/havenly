@@ -70,14 +70,14 @@ function AppContent({ children }: AppWrapperProps) {
   
   if (navigationState.isLoading && isProtectedRoute) {
     return (
-      <div className="min-h-screen bg-[#FAF9F7] flex items-center justify-center">
+      <div className="min-h-screen bg-transparent flex items-center justify-center">
         <div className="text-center">
-          <div className="w-12 h-12 rounded-full bg-[#a8c2b5]/20 flex items-center justify-center mx-auto mb-4">
-            <span className="material-symbols-outlined text-[#a8c2b5] animate-pulse">
+          <div className="w-12 h-12 rounded-full bg-sage/20 flex items-center justify-center mx-auto mb-4">
+            <span className="material-symbols-outlined text-sage-ink animate-pulse">
               spa
             </span>
           </div>
-          <p className="text-[#757575] text-sm">Getting you settled...</p>
+          <p className="text-muted text-sm">Getting you settled...</p>
         </div>
       </div>
     )

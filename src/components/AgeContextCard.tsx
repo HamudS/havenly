@@ -69,22 +69,29 @@ export function AgeContextCard() {
 
   return (
     <div
-      className="rounded-[2rem] p-6 bg-[#a8c2b5]/8 dark:bg-[#a8c2b5]/10 border border-[#a8c2b5]/15 dark:border-[#a8c2b5]/20"
+      className="hv-card relative overflow-hidden p-6"
       role="complementary"
       aria-label="Age-appropriate reassurance"
     >
+      <div
+        aria-hidden
+        className="absolute -top-16 -right-16 size-44 rounded-full bg-lavender/25 dark:bg-lavender/15 blur-2xl"
+      />
       {/* Title - always short and calming */}
-      <h3 className="text-sm font-semibold uppercase tracking-widest text-[#a8c2b5] dark:text-[#a8c2b5] mb-3">
-        {ageContext.title}
-      </h3>
+      <div className="relative flex items-center gap-2 mb-3">
+        <span className="material-symbols-outlined text-lg text-lavender">wb_twilight</span>
+        <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-muted dark:text-dark-text-secondary">
+          {ageContext.title}
+        </h3>
+      </div>
 
       {/* Body - reassuring paragraph */}
-      <p className="text-base leading-relaxed text-[#4A4A4A] dark:text-dark-text-primary">
+      <p className="relative font-display text-[1.2rem] leading-snug text-ink dark:text-dark-text-primary">
         {ageContext.body}
       </p>
 
       {/* Subtle footer microcopy */}
-      <p className="text-xs text-[#757575]/60 dark:text-dark-text-secondary/60 mt-4 italic">
+      <p className="relative text-xs text-muted dark:text-dark-text-secondary mt-4">
         This gently updates as your baby grows.
       </p>
     </div>

@@ -50,7 +50,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     // Update meta theme-color for mobile browsers
     const metaThemeColor = document.querySelector('meta[name="theme-color"]');
     if (metaThemeColor) {
-      metaThemeColor.setAttribute("content", resolved === "dark" ? "#1a2e25" : "#a8c2b5");
+      metaThemeColor.setAttribute("content", resolved === "dark" ? "#11111a" : "#fbf6f0");
     }
   }, [theme, mounted]);
 

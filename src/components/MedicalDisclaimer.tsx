@@ -114,7 +114,7 @@ export function EmergencyGuidance({ type, className = '' }: EmergencyGuidancePro
           {type === 'baby-emergency' || type === 'postpartum-crisis' ? 'emergency' : 'medical_information'}
         </span>
         <div className="flex-1">
-          <p className="text-sm font-medium text-[#4A4A4A] leading-relaxed">
+          <p className="text-sm font-medium text-ink leading-relaxed">
             {getGuidanceText()}
           </p>
         </div>
@@ -128,7 +128,7 @@ export function EmergencyGuidance({ type, className = '' }: EmergencyGuidancePro
  */
 export function InlineAIDisclaimer({ className = '' }: { className?: string }) {
   return (
-    <p className={`text-xs text-[#757575] italic mt-3 opacity-80 ${className}`}>
+    <p className={`text-xs text-muted italic mt-3 opacity-80 ${className}`}>
       This guidance is for emotional support only and is not medical advice. Trust your instincts and contact your pediatrician if you have concerns.
     </p>
   )
@@ -149,17 +149,17 @@ export function ReassuranceDisclaimer({
     <aside
       aria-label="Not medical advice"
       data-testid="reassurance-disclaimer"
-      className={`rounded-xl border border-[#e0e7f1] dark:border-dark-border bg-[#f8fcfc] dark:bg-dark-elevated p-4 ${className}`}
+      className={`rounded-3xl border border-line bg-white/70 dark:bg-dark-card/80 backdrop-blur p-4 ${className}`}
     >
       <div className="flex items-start gap-3">
-        <span className="material-symbols-outlined text-[#a8c2b5] text-lg mt-0.5 flex-shrink-0">
+        <span className="material-symbols-outlined text-sage-ink text-lg mt-0.5 flex-shrink-0 size-8 rounded-xl hv-tile-uncertain flex items-center justify-center">
           medical_information
         </span>
         <div className="flex flex-col gap-2 text-sm leading-relaxed">
-          <p className="text-[#757575] dark:text-dark-text-secondary">
+          <p className="text-muted dark:text-dark-text-secondary">
             {message || MEDICAL_DISCLAIMERS.AI_REASSURANCE_GENTLE}
           </p>
-          <p className="text-[#757575] dark:text-dark-text-secondary">
+          <p className="text-muted dark:text-dark-text-secondary">
             {MEDICAL_DISCLAIMERS.EMERGENCY}
           </p>
         </div>

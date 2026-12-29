@@ -11,22 +11,22 @@ const howItWorksSteps = [
     icon: "touch_app",
     title: "Log with one tap",
     description: "Quickly track feeds, naps, and fussy moments without interrupting your day.",
-    color: "#e6ddd3",
-    iconColor: "#8c8279",
+    tile: "hv-tile-feed",
+    iconClass: "text-peach",
   },
   {
     icon: "psychology",
     title: "Get personalized insights",
     description: "Our AI analyzes your baby's patterns and compares them to what's typical for their age.",
-    color: "#c3b5e5",
-    iconColor: "#7d7293",
+    tile: "hv-tile-sleep",
+    iconClass: "text-lavender",
   },
   {
     icon: "favorite",
     title: "Feel reassured",
     description: "Receive gentle, judgment-free guidance that helps you feel confident as a parent.",
-    color: "#a8c2b5",
-    iconColor: "#5c7a6b",
+    tile: "hv-tile-uncertain",
+    iconClass: "text-sage-ink",
   },
 ];
 
@@ -102,153 +102,53 @@ export default function Home() {
         }
       `}</style>
 
-      <div
-        className="relative flex min-h-screen w-full flex-col"
-        style={{
-          backgroundColor: "#FAF9F7",
-          fontFamily: "'Inter', sans-serif",
-          overflowX: "hidden",
-        }}
-      >
-        {/* Decorative Background Elements */}
-        <div 
-          className="fixed pointer-events-none"
-          style={{
-            top: "-10%",
-            left: "-10%",
-            width: "40%",
-            height: "40%",
-            backgroundColor: "rgba(168, 194, 181, 0.2)",
-            borderRadius: "9999px",
-            filter: "blur(120px)",
-            mixBlendMode: "multiply",
-          }}
-        />
-        <div 
-          className="fixed pointer-events-none"
-          style={{
-            bottom: "-10%",
-            right: "-10%",
-            width: "50%",
-            height: "50%",
-            backgroundColor: "rgba(230, 220, 211, 0.3)",
-            borderRadius: "9999px",
-            filter: "blur(120px)",
-            mixBlendMode: "multiply",
-          }}
-        />
-
+      <div className="relative flex min-h-screen w-full flex-col font-inter overflow-x-hidden">
         {/* Navigation */}
-        <div className="w-full flex justify-center pt-6 px-4 md:px-10 z-10">
-          <div
-            className="w-full flex items-center justify-between"
-            style={{ maxWidth: "960px" }}
-          >
-            <div className="flex items-center gap-3 select-none">
-              <div 
-                className="flex items-center justify-center rounded-full"
-                style={{
-                  width: "40px",
-                  height: "40px",
-                  backgroundColor: "rgba(168, 194, 181, 0.2)",
-                }}
-              >
-                <span 
-                  className="material-symbols-outlined"
-                  style={{ fontSize: "24px", color: "#5c7a6b" }}
-                >
+        <div className="w-full flex justify-center pt-5 px-5 md:px-10 z-10">
+          <div className="w-full max-w-[1040px] flex items-center justify-between">
+            <div className="flex items-center gap-2.5 select-none">
+              <div className="size-10 rounded-2xl hv-hero-action flex items-center justify-center">
+                <span className="material-symbols-outlined relative z-10" style={{ fontSize: "22px" }}>
                   spa
                 </span>
               </div>
-              <h2
-                style={{
-                  color: "#4A4A4A",
-                  fontSize: "20px",
-                  fontWeight: 600,
-                  letterSpacing: "-0.02em",
-                }}
-              >
+              <span className="font-display text-[1.35rem] font-semibold tracking-tight text-ink dark:text-dark-text-primary">
                 Havenly
-              </h2>
+              </span>
             </div>
             <Link
               href="/auth"
-              className="group relative overflow-hidden rounded-full transition-all duration-300 hover:shadow-lg"
-              style={{
-                backgroundColor: "white",
-                padding: "8px 16px",
-              }}
+              className="hv-card !rounded-full px-5 py-2.5 text-sm font-semibold text-ink dark:text-dark-text-primary hover:scale-[1.03] transition-transform"
             >
-              <span 
-                className="relative z-10"
-                style={{
-                  fontSize: "14px",
-                  fontWeight: 500,
-                  color: "#4A4A4A",
-                }}
-              >
-                Log in
-              </span>
-              <div 
-                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                style={{ backgroundColor: "rgba(168, 194, 181, 0.1)" }}
-              />
+              Log in
             </Link>
           </div>
         </div>
 
         <div className="flex grow flex-col items-center">
           {/* Hero Section - Two Column Layout */}
-          <div
-            className="w-full px-5 md:px-10 py-8 md:py-16"
-            style={{ maxWidth: "960px" }}
-          >
-            <div 
-              className="grid grid-cols-1 md:grid-cols-2 items-center gap-8 md:gap-12"
-            >
+          <div className="w-full max-w-[1040px] px-5 md:px-10 pt-8 pb-12 md:py-20">
+            <div className="grid grid-cols-1 md:grid-cols-[1.1fr_1fr] items-center gap-10 md:gap-14">
               {/* Text Content - LEFT */}
-              <div
-                className="flex flex-col gap-6 md:gap-8 order-2 md:order-1 text-center md:text-left items-center md:items-start"
-              >
+              <div className="flex flex-col gap-6 md:gap-8 order-2 md:order-1 text-center md:text-left items-center md:items-start">
+                <span className="hv-eyebrow hv-fade-up">
+                  <span className="material-symbols-outlined text-[16px]">auto_awesome</span>
+                  Calm answers for new parents
+                </span>
                 <div className="flex flex-col gap-4">
-                  <h1
-                    className="text-3xl sm:text-4xl md:text-5xl"
-                    style={{
-                      color: "#4A4A4A",
-                      fontWeight: 900,
-                      lineHeight: 1.15,
-                      letterSpacing: "-0.02em",
-                    }}
-                  >
+                  <h1 className="hv-fade-up hv-delay-1 text-[2.6rem] sm:text-5xl md:text-[3.6rem] font-semibold leading-[1.04] text-ink dark:text-dark-text-primary">
                     Wondering if your baby is{" "}
-                    <span style={{ color: "#8ba396" }}>normal?</span>
+                    <span className="hv-gradient-text italic">normal?</span>
                   </h1>
-                  <p
-                    style={{
-                      color: "#757575",
-                      fontSize: "18px",
-                      lineHeight: 1.6,
-                      maxWidth: "400px",
-                    }}
-                  >
+                  <p className="hv-fade-up hv-delay-2 text-lg leading-relaxed text-muted dark:text-dark-text-secondary max-w-[440px]">
                     Havenly helps you understand your baby&apos;s patterns and feel
                     confident about what to do next.
                   </p>
                 </div>
-                <div className="flex flex-col sm:flex-row gap-3">
+                <div className="hv-fade-up hv-delay-3 flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
                   <Link
                     href="/auth"
-                    className="group transition-all duration-300 hover:-translate-y-0.5 inline-flex items-center justify-center gap-2"
-                    style={{
-                      backgroundColor: "#a8c2b5",
-                      color: "#1a2e25",
-                      fontSize: "16px",
-                      fontWeight: 600,
-                      height: "56px",
-                      padding: "0 32px",
-                      borderRadius: "9999px",
-                      boxShadow: "0 20px 40px -10px rgba(168, 194, 181, 0.3)",
-                    }}
+                    className="hv-btn-primary group inline-flex items-center justify-center gap-2 h-14 px-8 rounded-full text-base font-semibold"
                   >
                     <span>Let&apos;s get started</span>
                     <span className="material-symbols-outlined group-hover:translate-x-1 transition-transform text-lg">
@@ -257,52 +157,42 @@ export default function Home() {
                   </Link>
                   <button
                     onClick={() => setShowHowItWorks(true)}
-                    className="flex items-center justify-center gap-2 transition-all duration-300 hover:bg-gray-50 cursor-pointer"
-                    style={{
-                      height: "56px",
-                      padding: "0 24px",
-                      borderRadius: "9999px",
-                      backgroundColor: "white",
-                      color: "#4A4A4A",
-                      fontSize: "16px",
-                      fontWeight: 500,
-                    }}
+                    className="hv-card !rounded-full flex items-center justify-center gap-2 h-14 px-7 text-base font-semibold text-ink dark:text-dark-text-primary cursor-pointer hover:scale-[1.02] transition-transform"
                   >
+                    <span className="material-symbols-outlined text-sage-ink text-xl">play_circle</span>
                     <span>How it works</span>
                   </button>
                 </div>
-                <div
-                  className="flex items-center gap-2"
-                  style={{ color: "#757575", fontSize: "14px" }}
-                >
-                  <span
-                    className="material-symbols-outlined"
-                    style={{ fontSize: "18px" }}
-                  >
-                    verified_user
+                <div className="hv-fade-up hv-delay-4 flex flex-wrap justify-center md:justify-start items-center gap-x-5 gap-y-2 text-sm text-muted dark:text-dark-text-secondary">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="material-symbols-outlined text-sage-ink" style={{ fontSize: "18px" }}>
+                      verified_user
+                    </span>
+                    Privacy first design
                   </span>
-                  <span>Privacy first design</span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="material-symbols-outlined text-lavender" style={{ fontSize: "18px" }}>
+                      bedtime
+                    </span>
+                    Made for 3 a.m.
+                  </span>
                 </div>
               </div>
 
               {/* Hero Image - RIGHT */}
-              <div className="relative order-1 md:order-2 w-full max-w-[320px] md:max-w-[400px] mx-auto md:ml-auto md:mr-0">
-                {/* Blob Background for Image */}
-                <div 
-                  className="absolute inset-0 transform rotate-3 scale-105"
+              <div className="relative order-1 md:order-2 w-full max-w-[330px] md:max-w-[420px] mx-auto md:ml-auto md:mr-0 hv-fade-up">
+                {/* Glow behind the image */}
+                <div
+                  aria-hidden
+                  className="absolute -inset-6 rounded-[3.5rem] blur-2xl opacity-80"
                   style={{
-                    backgroundColor: "#e8e4dc",
-                    borderRadius: "48px",
+                    background:
+                      "conic-gradient(from 140deg, rgba(240,166,124,0.45), rgba(155,139,209,0.4), rgba(106,157,134,0.45), rgba(240,166,124,0.45))",
                   }}
                 />
                 <div
-                  className="relative overflow-hidden"
-                  style={{
-                    aspectRatio: "4/5",
-                    width: "100%",
-                    borderRadius: "48px",
-                    boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.15)",
-                  }}
+                  className="relative overflow-hidden rounded-[2.75rem] ring-1 ring-white/60 dark:ring-white/10 shadow-2xl"
+                  style={{ aspectRatio: "4/5", width: "100%" }}
                   role="region"
                   aria-label="Image carousel showing parent and baby illustrations"
                   aria-live="polite"
@@ -323,197 +213,101 @@ export default function Home() {
                     />
                   ))}
                 </div>
+
+                {/* Floating example of a moment and a reply */}
+                <div
+                  aria-hidden
+                  className="absolute -left-3 sm:-left-8 top-8 hv-card !rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5 animate-float"
+                >
+                  <span className="size-8 rounded-xl hv-tile-feed flex items-center justify-center text-base">🍼</span>
+                  <span className="text-left">
+                    <span className="block text-[11px] font-semibold uppercase tracking-wider text-sage-ink">Feeding</span>
+                    <span className="block text-xs text-ink dark:text-dark-text-primary">Fed for a long time</span>
+                  </span>
+                </div>
+                <div
+                  aria-hidden
+                  className="absolute -right-3 sm:-right-8 bottom-8 max-w-[230px] hv-card !rounded-2xl p-3.5 animate-float"
+                  style={{ animationDelay: "1.5s" }}
+                >
+                  <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-sage-ink mb-1">
+                    <span className="material-symbols-outlined" style={{ fontSize: "14px" }}>favorite</span>
+                    All is well
+                  </span>
+                  <span className="block font-display text-[0.95rem] leading-snug text-ink dark:text-dark-text-primary text-left">
+                    Long feeds are very common at seven weeks.
+                  </span>
+                </div>
               </div>
             </div>
           </div>
 
           {/* Features Section - Three Column Grid */}
-          <div
-            className="w-full px-5 md:px-10 pb-20"
-            style={{ maxWidth: "960px" }}
-          >
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {/* Feature 1 */}
-              <div
-                className="flex flex-col gap-4 transition-transform duration-300 hover:-translate-y-1"
-                style={{
-                  backgroundColor: "white",
-                  padding: "32px",
-                  borderRadius: "16px",
-                  boxShadow: "0 10px 30px -5px rgba(0, 0, 0, 0.03)",
-                }}
-              >
+          <div className="w-full max-w-[1040px] px-5 md:px-10 pb-20">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+              {[
+                {
+                  icon: "touch_app",
+                  tile: "hv-tile-feed",
+                  iconClass: "text-peach",
+                  title: "Simple Logging",
+                  body: "One-tap logging of sleep and feeds so you can track without stress.",
+                },
+                {
+                  icon: "psychology",
+                  tile: "hv-tile-sleep",
+                  iconClass: "text-lavender",
+                  title: "Age-Appropriate Insights",
+                  body: "Understand what's common for your baby's age and stage.",
+                },
+                {
+                  icon: "favorite",
+                  tile: "hv-tile-uncertain",
+                  iconClass: "text-sage-ink",
+                  title: "Judgment-Free Zone",
+                  body: "Gentle guidance without judgment, just support when you need it.",
+                },
+              ].map((feature) => (
                 <div
-                  className="flex items-center justify-center"
-                  style={{
-                    width: "48px",
-                    height: "48px",
-                    borderRadius: "50%",
-                    backgroundColor: "rgba(230, 221, 211, 0.3)",
-                    color: "#8c8279",
-                  }}
+                  key={feature.title}
+                  className="hv-card p-7 flex flex-col gap-4 transition-transform duration-300 hover:-translate-y-1"
                 >
-                  <span className="material-symbols-outlined">touch_app</span>
+                  <div className={`size-12 rounded-2xl flex items-center justify-center ${feature.tile}`}>
+                    <span className={`material-symbols-outlined ${feature.iconClass}`}>{feature.icon}</span>
+                  </div>
+                  <div className="flex flex-col gap-1.5">
+                    <h3 className="font-display text-xl font-semibold text-ink dark:text-dark-text-primary">
+                      {feature.title}
+                    </h3>
+                    <p className="text-base leading-relaxed text-muted dark:text-dark-text-secondary">
+                      {feature.body}
+                    </p>
+                  </div>
                 </div>
-                <div className="flex flex-col gap-2">
-                  <h3
-                    style={{
-                      color: "#4A4A4A",
-                      fontSize: "18px",
-                      fontWeight: 600,
-                    }}
-                  >
-                    Simple Logging
-                  </h3>
-                  <p
-                    style={{
-                      color: "#757575",
-                      fontSize: "16px",
-                      lineHeight: 1.6,
-                    }}
-                  >
-                    One-tap logging of sleep and feeds so you can track without
-                    stress.
-                  </p>
-                </div>
-              </div>
-
-              {/* Feature 2 */}
-              <div
-                className="flex flex-col gap-4 transition-transform duration-300 hover:-translate-y-1"
-                style={{
-                  backgroundColor: "white",
-                  padding: "32px",
-                  borderRadius: "16px",
-                  boxShadow: "0 10px 30px -5px rgba(0, 0, 0, 0.03)",
-                }}
-              >
-                <div
-                  className="flex items-center justify-center"
-                  style={{
-                    width: "48px",
-                    height: "48px",
-                    borderRadius: "50%",
-                    backgroundColor: "rgba(195, 181, 229, 0.3)",
-                    color: "#7d7293",
-                  }}
-                >
-                  <span className="material-symbols-outlined">psychology</span>
-                </div>
-                <div className="flex flex-col gap-2">
-                  <h3
-                    style={{
-                      color: "#4A4A4A",
-                      fontSize: "18px",
-                      fontWeight: 600,
-                    }}
-                  >
-                    Age-Appropriate Insights
-                  </h3>
-                  <p
-                    style={{
-                      color: "#757575",
-                      fontSize: "16px",
-                      lineHeight: 1.6,
-                    }}
-                  >
-                    Understand what&apos;s common for your baby&apos;s age and stage.
-                  </p>
-                </div>
-              </div>
-
-              {/* Feature 3 */}
-              <div
-                className="flex flex-col gap-4 transition-transform duration-300 hover:-translate-y-1"
-                style={{
-                  backgroundColor: "white",
-                  padding: "32px",
-                  borderRadius: "16px",
-                  boxShadow: "0 10px 30px -5px rgba(0, 0, 0, 0.03)",
-                }}
-              >
-                <div
-                  className="flex items-center justify-center"
-                  style={{
-                    width: "48px",
-                    height: "48px",
-                    borderRadius: "50%",
-                    backgroundColor: "rgba(168, 194, 181, 0.2)",
-                    color: "#6e8579",
-                  }}
-                >
-                  <span className="material-symbols-outlined">favorite</span>
-                </div>
-                <div className="flex flex-col gap-2">
-                  <h3
-                    style={{
-                      color: "#4A4A4A",
-                      fontSize: "18px",
-                      fontWeight: 600,
-                    }}
-                  >
-                    Judgment-Free Zone
-                  </h3>
-                  <p
-                    style={{
-                      color: "#757575",
-                      fontSize: "16px",
-                      lineHeight: 1.6,
-                    }}
-                  >
-                    Gentle guidance without judgment, just support when you need
-                    it.
-                  </p>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
 
           {/* Trust Footer */}
-          <div
-            className="w-full pb-12 text-center px-5 md:px-10"
-            style={{ maxWidth: "960px" }}
-          >
-            <div
-              className="inline-flex flex-col items-center gap-4"
-              style={{
-                padding: "32px",
-                borderRadius: "16px",
-                backgroundColor: "rgba(255, 255, 255, 0.5)",
-                backdropFilter: "blur(8px)",
-              }}
-            >
-              <div className="flex gap-1" style={{ color: "#a8c2b5" }}>
+          <div className="w-full max-w-[1040px] pb-12 text-center px-5 md:px-10">
+            <div className="hv-card inline-flex flex-col items-center gap-4 p-8">
+              <div className="flex gap-1 text-peach">
                 {[...Array(5)].map((_, i) => (
-                  <span
-                    key={i}
-                    className="material-symbols-outlined"
-                    style={{ fontSize: "16px" }}
-                  >
+                  <span key={i} className="material-symbols-outlined filled" style={{ fontSize: "16px" }}>
                     star
                   </span>
                 ))}
               </div>
-              <p
-                style={{
-                  color: "#757575",
-                  fontSize: "14px",
-                  maxWidth: "512px",
-                  lineHeight: 1.6,
-                }}
-              >
+              <p className="text-sm leading-relaxed text-muted dark:text-dark-text-secondary max-w-[512px]">
                 © {new Date().getFullYear()} Havenly. Your data is private. We are a supportive tool,
                 not medical advice.
               </p>
               <FooterDisclaimer className="max-w-lg" />
-              <div
-                className="flex gap-6"
-                style={{ fontSize: "14px", color: "rgba(74, 74, 74, 0.6)" }}
-              >
-                <Link className="hover:text-[#a8c2b5] transition-colors" href="/privacy">
+              <div className="flex gap-6 text-sm text-muted dark:text-dark-text-secondary">
+                <Link className="hover:text-sage-ink transition-colors" href="/privacy">
                   Privacy Policy
                 </Link>
-                <Link className="hover:text-[#a8c2b5] transition-colors" href="/privacy#terms">
+                <Link className="hover:text-sage-ink transition-colors" href="/privacy#terms">
                   Terms of Service
                 </Link>
               </div>
@@ -525,124 +319,68 @@ export default function Home() {
       {/* How It Works Modal */}
       {showHowItWorks && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
-          style={{ backgroundColor: "rgba(0, 0, 0, 0.4)" }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm"
           onClick={() => setShowHowItWorks(false)}
           role="dialog"
           aria-modal="true"
           aria-labelledby="how-it-works-title"
         >
           <div
-            className="relative w-full max-w-lg"
-            style={{
-              backgroundColor: "#FAF9F7",
-              borderRadius: "32px",
-              boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)",
-              animation: "modalSlideIn 0.3s ease-out",
-            }}
+            className="relative w-full max-w-lg rounded-[2rem] bg-cream dark:bg-dark-card shadow-2xl"
+            style={{ animation: "modalSlideIn 0.3s ease-out" }}
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close button */}
             <button
               onClick={() => setShowHowItWorks(false)}
-              className="absolute top-4 right-4 p-2 rounded-full transition-colors hover:bg-black/5"
-              style={{ color: "#757575" }}
+              className="absolute top-4 right-4 p-2 rounded-full transition-colors hover:bg-black/5 dark:hover:bg-white/10 text-muted dark:text-dark-text-secondary"
               aria-label="Close dialog"
             >
               <span className="material-symbols-outlined">close</span>
             </button>
 
             {/* Modal content */}
-            <div className="p-8 pt-12">
+            <div className="p-7 sm:p-8 pt-12">
               {/* Header */}
-              <div className="text-center mb-8">
-                <div
-                  className="inline-flex items-center justify-center rounded-full mb-4"
-                  style={{
-                    width: "64px",
-                    height: "64px",
-                    backgroundColor: "rgba(168, 194, 181, 0.2)",
-                  }}
-                >
-                  <span
-                    className="material-symbols-outlined"
-                    style={{ fontSize: "32px", color: "#5c7a6b" }}
-                  >
+              <div className="text-center mb-7">
+                <div className="inline-flex items-center justify-center rounded-2xl mb-4 size-16 hv-hero-action">
+                  <span className="material-symbols-outlined relative z-10" style={{ fontSize: "32px" }}>
                     spa
                   </span>
                 </div>
                 <h2
                   id="how-it-works-title"
-                  style={{
-                    fontSize: "28px",
-                    fontWeight: 700,
-                    color: "#4A4A4A",
-                    marginBottom: "8px",
-                  }}
+                  className="text-[1.75rem] font-semibold text-ink dark:text-dark-text-primary mb-2"
                 >
                   How Havenly works
                 </h2>
-                <p style={{ color: "#757575", fontSize: "16px" }}>
+                <p className="text-base text-muted dark:text-dark-text-secondary">
                   Three simple steps to peace of mind
                 </p>
               </div>
 
               {/* Steps */}
-              <div className="space-y-4">
+              <div className="space-y-3">
                 {howItWorksSteps.map((step, index) => (
                   <div
                     key={index}
-                    className="flex gap-4 p-4 rounded-2xl transition-all hover:scale-[1.02]"
-                    style={{
-                      backgroundColor: "white",
-                      boxShadow: "0 4px 20px -4px rgba(0, 0, 0, 0.05)",
-                    }}
+                    className="flex gap-4 p-4 rounded-2xl bg-white dark:bg-dark-elevated shadow-sm"
                   >
-                    <div
-                      className="flex-shrink-0 flex items-center justify-center rounded-xl"
-                      style={{
-                        width: "56px",
-                        height: "56px",
-                        backgroundColor: `${step.color}30`,
-                      }}
-                    >
-                      <span
-                        className="material-symbols-outlined"
-                        style={{ fontSize: "28px", color: step.iconColor }}
-                      >
+                    <div className={`flex-shrink-0 flex items-center justify-center rounded-2xl size-14 ${step.tile}`}>
+                      <span className={`material-symbols-outlined ${step.iconClass}`} style={{ fontSize: "28px" }}>
                         {step.icon}
                       </span>
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1">
-                        <span
-                          className="flex items-center justify-center rounded-full text-xs font-bold"
-                          style={{
-                            width: "20px",
-                            height: "20px",
-                            backgroundColor: "#a8c2b5",
-                            color: "white",
-                          }}
-                        >
+                        <span className="flex items-center justify-center rounded-full text-xs font-bold size-5 bg-sage text-white">
                           {index + 1}
                         </span>
-                        <h3
-                          style={{
-                            fontSize: "16px",
-                            fontWeight: 600,
-                            color: "#4A4A4A",
-                          }}
-                        >
+                        <h3 className="text-base font-semibold text-ink dark:text-dark-text-primary">
                           {step.title}
                         </h3>
                       </div>
-                      <p
-                        style={{
-                          fontSize: "14px",
-                          color: "#757575",
-                          lineHeight: 1.5,
-                        }}
-                      >
+                      <p className="text-sm leading-normal text-muted dark:text-dark-text-secondary">
                         {step.description}
                       </p>
                     </div>
@@ -654,17 +392,7 @@ export default function Home() {
               <div className="mt-8 text-center">
                 <Link
                   href="/auth"
-                  className="inline-flex items-center justify-center gap-2 transition-all duration-300 hover:-translate-y-0.5"
-                  style={{
-                    backgroundColor: "#a8c2b5",
-                    color: "#1a2e25",
-                    fontSize: "16px",
-                    fontWeight: 600,
-                    height: "52px",
-                    padding: "0 32px",
-                    borderRadius: "9999px",
-                    boxShadow: "0 20px 40px -10px rgba(168, 194, 181, 0.3)",
-                  }}
+                  className="hv-btn-primary inline-flex items-center justify-center gap-2 h-[52px] px-8 rounded-full text-base font-semibold"
                   onClick={() => setShowHowItWorks(false)}
                 >
                   <span>Let&apos;s get started</span>

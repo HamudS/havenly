@@ -98,17 +98,17 @@ export default function BabySetupPage() {
   ];
 
   return (
-    <div className="bg-[#FAF9F7] min-h-screen flex flex-col font-inter">
+    <div className="bg-transparent min-h-screen flex flex-col font-inter">
       {/* Header - Same width as landing page */}
       <header className="w-full flex justify-center pt-6 px-4 md:px-10">
         <div className="w-full flex items-center justify-between" style={{ maxWidth: "960px" }}>
-          <div className="flex items-center gap-2 text-[#4A4A4A]">
-            <div className="text-[#a8c2b5]">
-              <span className="material-symbols-outlined" style={{ fontSize: "28px" }}>
+          <div className="flex items-center gap-2.5 text-ink dark:text-dark-text-primary">
+            <div className="size-9 rounded-2xl hv-hero-action flex items-center justify-center">
+              <span className="material-symbols-outlined text-white relative z-10" style={{ fontSize: "20px" }}>
                 spa
               </span>
             </div>
-            <h2 className="text-xl font-semibold tracking-tight" style={{ letterSpacing: "-0.02em" }}>
+            <h2 className="font-display text-xl font-semibold tracking-tight">
               Havenly
             </h2>
           </div>
@@ -120,25 +120,26 @@ export default function BabySetupPage() {
         <div className="w-full max-w-[560px] flex flex-col gap-8">
           {/* Header Text */}
           <div className="text-center space-y-3">
-            <h1 className="text-3xl md:text-[32px] font-semibold leading-tight tracking-tight text-[#4A4A4A]">
-              Tell us a little about your baby
+            <span className="hv-eyebrow">Welcome to Havenly</span>
+            <h1 className="text-[2.1rem] md:text-[2.5rem] font-semibold leading-tight tracking-tight text-ink dark:text-dark-text-primary">
+              Tell us a little about <span className="hv-gradient-text italic">your baby</span>
             </h1>
-            <p className="text-base md:text-[17px] text-[#757575] font-normal">
+            <p className="text-base md:text-[17px] text-muted dark:text-dark-text-secondary font-normal">
               Just the basics — you can change this anytime.
             </p>
           </div>
 
           {/* Error Message */}
           {errors.submit && (
-            <div className="w-full p-4 bg-red-50 border border-red-200 rounded-xl">
-              <p className="text-red-700 text-sm">{errors.submit}</p>
+            <div className="w-full p-4 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 rounded-2xl">
+              <p className="text-red-700 dark:text-red-300 text-sm">{errors.submit}</p>
             </div>
           )}
 
           {/* Success Message */}
           {successMessage && (
-            <div className="w-full p-4 bg-green-50 border border-green-200 rounded-xl">
-              <p className="text-green-700 text-sm">{successMessage}</p>
+            <div className="w-full p-4 bg-green-50 dark:bg-green-950/40 border border-green-200 dark:border-green-900 rounded-2xl">
+              <p className="text-green-700 dark:text-green-300 text-sm">{successMessage}</p>
             </div>
           )}
 
@@ -147,17 +148,17 @@ export default function BabySetupPage() {
             {/* Baby Name Field */}
             <div className="flex flex-col gap-3 group">
               <label
-                className="text-lg font-semibold text-[#4A4A4A] pl-1"
+                className="font-display text-xl font-semibold text-ink dark:text-dark-text-primary pl-1"
                 htmlFor="babyname"
               >
                 What do you call your baby?
               </label>
               <div className="relative">
-                <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-[#757575]">
+                <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-muted">
                   <span className="material-symbols-outlined">badge</span>
                 </div>
                 <input
-                  className="w-full rounded-xl border-0 bg-white py-4 pl-12 pr-4 text-lg text-[#4A4A4A] shadow-[0_4px_20px_-2px_rgba(168,194,181,0.08)] placeholder:text-[#757575] focus:ring-2 focus:ring-[#a8c2b5]/50 focus:outline-none"
+                  className="w-full rounded-2xl border border-line dark:border-dark-border bg-white/85 dark:bg-dark-card py-4 pl-12 pr-4 text-lg text-ink dark:text-dark-text-primary shadow-[0_8px_30px_-12px_rgba(76,122,102,0.25)] placeholder:text-subtle focus:ring-2 focus:ring-sage/50 focus:outline-none"
                   id="babyname"
                   placeholder="Baby's name (Optional)"
                   type="text"
@@ -165,7 +166,7 @@ export default function BabySetupPage() {
                   onChange={(e) => handleInputChange("name", e.target.value)}
                 />
               </div>
-              <p className="text-sm text-[#757575] pl-1">
+              <p className="text-sm text-muted dark:text-dark-text-secondary pl-1">
                 This helps us speak more gently with you. (Optional — you can add this later)
               </p>
             </div>
@@ -188,7 +189,7 @@ export default function BabySetupPage() {
 
             {/* Feeding Type Selection */}
             <div className="flex flex-col gap-4">
-              <label className="text-lg font-semibold text-[#4A4A4A] pl-1">
+              <label className="font-display text-xl font-semibold text-ink dark:text-dark-text-primary pl-1">
                 How are you feeding right now?
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -199,17 +200,17 @@ export default function BabySetupPage() {
                       key={option.type}
                       type="button"
                       onClick={() => handleFeedingTypeSelect(option.type)}
-                      className={`relative flex flex-col items-center justify-center gap-3 rounded-xl p-6 transition-all hover:shadow-md focus:outline-none ring-offset-2 focus:ring-2 focus:ring-[#a8c2b5] ${
+                      className={`relative flex flex-row sm:flex-col items-center justify-start sm:justify-center gap-4 sm:gap-3 rounded-3xl p-4 sm:p-6 transition-all hover:-translate-y-0.5 focus:outline-none ring-offset-2 ring-offset-transparent focus:ring-2 focus:ring-sage ${
                         isSelected
-                          ? "border-2 border-[#a8c2b5] bg-[#a8c2b5]/5 shadow-sm"
-                          : "border border-transparent bg-white shadow-[0_4px_20px_-2px_rgba(168,194,181,0.08)] hover:bg-white"
+                          ? "border-2 border-sage bg-sage/10 dark:bg-sage/20 shadow-[0_12px_30px_-14px_rgba(76,122,102,0.55)]"
+                          : "border border-line dark:border-dark-border bg-white/80 dark:bg-dark-card shadow-sm"
                       }`}
                     >
                       <div
-                        className={`flex size-12 items-center justify-center rounded-full shadow-sm transition-colors ${
+                        className={`flex size-12 items-center justify-center rounded-2xl transition-colors ${
                           isSelected
-                            ? "bg-white text-[#a8c2b5]"
-                            : "bg-[#e0e7eb] text-[#757575] group-hover:text-[#a8c2b5]"
+                            ? "bg-sage text-white"
+                            : "hv-tile-uncertain text-sage-ink"
                         }`}
                       >
                         <span className="material-symbols-outlined text-3xl">
@@ -218,13 +219,13 @@ export default function BabySetupPage() {
                       </div>
                       <span
                         className={`font-semibold transition-colors ${
-                          isSelected ? "text-[#a8c2b5]" : "text-[#4A4A4A]"
+                          isSelected ? "text-sage-ink" : "text-ink dark:text-dark-text-primary"
                         }`}
                       >
                         {option.label}
                       </span>
                       {isSelected && (
-                        <div className="absolute top-3 right-3 text-[#a8c2b5]">
+                        <div className="absolute top-3 right-3 text-sage-ink">
                           <span className="material-symbols-outlined text-xl font-bold">
                             check_circle
                           </span>
@@ -237,27 +238,28 @@ export default function BabySetupPage() {
             </div>
 
             {/* Partner Sharing Section */}
-            <div className="flex flex-col gap-3 rounded-2xl bg-[#f8fcfc] p-6">
+            <div className="relative overflow-hidden flex flex-col gap-3 hv-card p-6">
+              <div className="pointer-events-none absolute -top-10 -right-10 size-32 rounded-full bg-peach/25 blur-2xl" />
               <div className="flex items-center gap-3">
-                <div className="flex items-center justify-center rounded-full bg-white p-2 text-[#a8c2b5] shadow-sm">
+                <div className="flex items-center justify-center rounded-2xl hv-tile-feed size-11 text-[#b5653b] dark:text-peach">
                   <span className="material-symbols-outlined">favorite</span>
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-base font-semibold text-[#4A4A4A]">
+                  <h3 className="font-display text-lg font-semibold text-ink dark:text-dark-text-primary">
                     Share the load
                   </h3>
-                  <p className="text-sm text-[#757575]">
+                  <p className="text-sm text-muted dark:text-dark-text-secondary">
                     Invite a partner to join (Optional)
                   </p>
                 </div>
               </div>
               <div className="mt-2">
                 <div className="relative">
-                  <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-[#757575]">
+                  <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-muted">
                     <span className="material-symbols-outlined">mail</span>
                   </div>
                   <input
-                    className={`w-full rounded-xl border-0 bg-white py-3.5 pl-12 pr-4 text-base text-[#4A4A4A] shadow-sm placeholder:text-[#757575] focus:ring-2 focus:ring-[#a8c2b5]/50 focus:outline-none ${
+                    className={`w-full rounded-2xl border border-line dark:border-dark-border bg-white/90 dark:bg-dark-elevated py-3.5 pl-12 pr-4 text-base text-ink dark:text-dark-text-primary placeholder:text-subtle focus:ring-2 focus:ring-sage/50 focus:outline-none ${
                       errors.partnerEmail ? "ring-2 ring-red-300" : ""
                     }`}
                     placeholder="Partner's email address"
@@ -280,7 +282,7 @@ export default function BabySetupPage() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full rounded-full bg-[#a8c2b5] hover:bg-[#97b3a4] text-white font-semibold text-lg py-4 shadow-lg shadow-[#a8c2b5]/30 transition-all transform active:scale-[0.98] flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full rounded-full hv-btn-primary font-semibold text-lg py-4 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isLoading ? (
                   <>
@@ -294,7 +296,7 @@ export default function BabySetupPage() {
                   </>
                 )}
               </button>
-              <p className="mt-4 text-center text-sm text-[#757575]">
+              <p className="mt-4 text-center text-sm text-muted dark:text-dark-text-secondary">
                 You&apos;re doing great. We&apos;ll handle the rest.
               </p>
             </div>

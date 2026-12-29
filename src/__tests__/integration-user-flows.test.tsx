@@ -176,7 +176,7 @@ describe('Core User Flow Integration Tests', () => {
       render(<AuthPage />)
 
       // Validate calming auth messaging
-      expect(screen.getByText('Let\'s get you settled')).toBeInTheDocument()
+      expect(screen.getByRole('heading', { name: "Let's get you settled" })).toBeInTheDocument()
       expect(screen.getByText('Welcome, we understand this journey can be a lot.')).toBeInTheDocument()
       expect(screen.getByText('We\'ll send you a magic link to sign in securely.')).toBeInTheDocument()
 
@@ -229,7 +229,7 @@ describe('Core User Flow Integration Tests', () => {
       
       // Verify feeding type defaults to breast (calming default)
       const breastOption = screen.getByText('Breast').closest('button')
-      expect(breastOption).toHaveClass('border-[#a8c2b5]') // Selected state
+      expect(breastOption).toHaveClass('border-sage') // Selected state
 
       // Fill out minimal required information and submit
       enterBirthDate()

@@ -75,49 +75,50 @@ function AuthContent() {
   // Show loading while checking auth state
   if (authLoading) {
     return (
-      <div className="bg-[#FAF9F7] dark:bg-dark-bg min-h-screen flex items-center justify-center transition-colors duration-200">
+      <div className="bg-transparent dark:bg-transparent min-h-screen flex items-center justify-center transition-colors duration-200">
         <div className="text-center">
-          <div className="w-12 h-12 rounded-full bg-[#a8c2b5]/20 flex items-center justify-center mx-auto mb-4">
-            <span className="material-symbols-outlined text-[#a8c2b5] animate-pulse">
+          <div className="w-12 h-12 rounded-full bg-sage/20 flex items-center justify-center mx-auto mb-4">
+            <span className="material-symbols-outlined text-sage-ink animate-pulse">
               spa
             </span>
           </div>
-          <p className="text-[#757575] dark:text-dark-text-secondary text-sm">Loading...</p>
+          <p className="text-muted dark:text-dark-text-secondary text-sm">Loading...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="bg-[#FAF9F7] dark:bg-dark-bg min-h-screen flex flex-col items-center justify-center overflow-x-hidden relative font-inter transition-colors duration-200">
+    <div className="bg-transparent dark:bg-transparent min-h-screen flex flex-col items-center justify-center overflow-x-hidden relative font-inter transition-colors duration-200">
       {/* Floating Background Elements */}
-      <div className="absolute top-[-10%] left-[-5%] w-[400px] h-[400px] bg-[#a8c2b5]/10 dark:bg-[#a8c2b5]/5 rounded-full blur-[100px] pointer-events-none animate-float opacity-60"></div>
+      <div aria-hidden className="absolute top-[8%] right-[-20%] w-[320px] h-[320px] bg-lavender/20 dark:bg-lavender/10 rounded-full blur-[90px] pointer-events-none animate-float"></div>
       <div
-        className="absolute bottom-[-10%] right-[-5%] w-[300px] h-[300px] bg-[#a8c2b5]/10 dark:bg-[#a8c2b5]/5 rounded-full blur-[80px] pointer-events-none animate-float opacity-60"
+        aria-hidden
+        className="absolute bottom-[4%] left-[-20%] w-[300px] h-[300px] bg-peach/25 dark:bg-peach/10 rounded-full blur-[90px] pointer-events-none animate-float"
         style={{ animationDelay: "2s" }}
       ></div>
 
       {/* Main Content */}
       <div className="w-full max-w-[480px] px-6 py-12 relative z-10 flex flex-col items-center">
         {/* Logo */}
-        <div className="mb-10 flex flex-col items-center gap-3">
-          <div className="size-12 rounded-full bg-white dark:bg-dark-card shadow-sm flex items-center justify-center text-[#a8c2b5]">
-            <span className="material-symbols-outlined text-3xl">
+        <div className="mb-8 flex flex-col items-center gap-3 hv-fade-up">
+          <div className="size-14 rounded-[1.25rem] hv-hero-action flex items-center justify-center">
+            <span className="material-symbols-outlined text-3xl relative z-10">
               spa
             </span>
           </div>
-          <h1 className="text-[#4A4A4A] dark:text-dark-text-primary text-xl font-medium tracking-wide">
+          <h1 className="text-ink dark:text-dark-text-primary text-2xl font-semibold tracking-tight">
             Havenly
           </h1>
         </div>
 
         {/* Auth Form */}
-        <div className="w-full flex flex-col items-center p-8 bg-white/50 dark:bg-dark-card/50 rounded-xl border border-[#a8c2b5]/20 dark:border-dark-border shadow-[0_2px_10px_rgba(168,194,181,0.1)] dark:shadow-dark-card backdrop-blur-sm">
-          <p className="text-[#757575] dark:text-dark-text-secondary text-sm mb-4 text-center">
+        <div className="w-full flex flex-col items-center p-7 sm:p-8 hv-card !rounded-[2rem] hv-fade-up hv-delay-1">
+          <p className="text-muted dark:text-dark-text-secondary text-sm mb-3 text-center max-w-[260px]">
             Welcome, we understand this journey can be a lot.
           </p>
-          <h2 className="text-[#4A4A4A] dark:text-dark-text-primary text-[24px] font-medium leading-tight text-center mb-8">
-            Let&apos;s get you settled
+          <h2 className="text-ink dark:text-dark-text-primary text-[2rem] font-semibold leading-tight text-center mb-8">
+            Let&apos;s get you <span className="hv-gradient-text italic">settled</span>
           </h2>
 
           {/* Error Messages */}
@@ -138,7 +139,7 @@ function AuthContent() {
           <button
             onClick={handleGoogleSignIn}
             disabled={loading}
-            className="w-full h-[52px] rounded-full bg-white dark:bg-dark-elevated hover:bg-gray-50 dark:hover:bg-dark-border active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2 group shadow-sm border border-[#e8e5e1] dark:border-dark-border mb-6 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full h-[52px] rounded-full bg-white dark:bg-dark-elevated hover:bg-gray-50 dark:hover:bg-dark-border active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2 group shadow-sm border border-line dark:border-dark-border mb-6 disabled:opacity-50 disabled:cursor-not-allowed"
             type="button"
           >
             <svg className="w-5 h-5" viewBox="0 0 24 24">
@@ -159,7 +160,7 @@ function AuthContent() {
                 d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
               />
             </svg>
-            <span className="text-[#4A4A4A] dark:text-dark-text-primary text-[16px] font-medium tracking-wide">
+            <span className="text-ink dark:text-dark-text-primary text-[16px] font-medium tracking-wide">
               {loading ? "Signing in..." : "Sign in with Google"}
             </span>
           </button>
@@ -170,10 +171,10 @@ function AuthContent() {
               aria-hidden="true"
               className="absolute inset-0 flex items-center"
             >
-              <div className="w-full border-t border-[#e8e5e1] dark:border-dark-border"></div>
+              <div className="w-full border-t border-line dark:border-dark-border"></div>
             </div>
             <div className="relative flex justify-center">
-              <span className="bg-white dark:bg-dark-card px-2 text-sm text-[#757575] dark:text-dark-text-secondary">Or</span>
+              <span className="bg-cream dark:bg-dark-card rounded-full px-3 text-sm text-muted dark:text-dark-text-secondary">Or</span>
             </div>
           </div>
 
@@ -183,13 +184,13 @@ function AuthContent() {
             className="w-full flex flex-col gap-5"
           >
             <div className="group relative">
-              <div className="absolute left-5 top-1/2 -translate-y-1/2 text-[#9a9a9a] dark:text-dark-text-muted pointer-events-none">
+              <div className="absolute left-5 top-1/2 -translate-y-1/2 text-subtle dark:text-dark-text-muted pointer-events-none">
                 <span className="material-symbols-outlined text-[20px]">
                   mail
                 </span>
               </div>
               <input
-                className="w-full rounded-full border border-[#e8e5e1] dark:border-dark-border bg-white dark:bg-dark-elevated h-[56px] pl-12 pr-6 text-[16px] text-[#4A4A4A] dark:text-dark-text-primary placeholder:text-[#9a9a9a] dark:placeholder:text-dark-text-muted focus:outline-none focus:ring-4 focus:ring-[#a8c2b5]/20 focus:border-[#a8c2b5] transition-all duration-300 shadow-sm"
+                className="w-full rounded-full border border-line dark:border-dark-border bg-white dark:bg-dark-elevated h-[56px] pl-12 pr-6 text-[16px] text-ink dark:text-dark-text-primary placeholder:text-subtle dark:placeholder:text-dark-text-muted focus:outline-none focus:ring-4 focus:ring-sage/20 focus:border-sage transition-all duration-300 shadow-sm"
                 placeholder="Enter your email"
                 required
                 type="email"
@@ -200,7 +201,7 @@ function AuthContent() {
               />
             </div>
             <button
-              className="w-full h-[52px] rounded-full bg-[#a8c2b5] hover:bg-[#97b3a4] active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2 group shadow-[0_4px_20px_-2px_rgba(168,194,181,0.15)] mt-2 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="hv-btn-primary w-full h-[54px] rounded-full flex items-center justify-center gap-2 group mt-1 disabled:cursor-not-allowed"
               type="submit"
               disabled={loading || !email}
             >
@@ -213,7 +214,7 @@ function AuthContent() {
             </button>
           </form>
 
-          <p className="text-[#757575] dark:text-dark-text-secondary text-[14px] font-normal mt-8 text-center max-w-xs leading-relaxed">
+          <p className="text-muted dark:text-dark-text-secondary text-[14px] font-normal mt-8 text-center max-w-xs leading-relaxed">
             We&apos;ll send you a magic link to sign in securely.
           </p>
         </div>
@@ -221,14 +222,14 @@ function AuthContent() {
 
       {/* Footer Links */}
       <div className="absolute bottom-6 w-full text-center">
-        <div className="flex justify-center gap-6 text-xs text-[#9a9a9a] dark:text-dark-text-muted">
-          <Link className="hover:text-[#a8c2b5] transition-colors" href="/privacy">
+        <div className="flex justify-center gap-6 text-xs text-subtle dark:text-dark-text-muted">
+          <Link className="hover:text-sage-ink transition-colors" href="/privacy">
             Privacy
           </Link>
-          <a className="hover:text-[#a8c2b5] transition-colors" href="#">
+          <a className="hover:text-sage-ink transition-colors" href="#">
             Terms
           </a>
-          <a className="hover:text-[#a8c2b5] transition-colors" href="#">
+          <a className="hover:text-sage-ink transition-colors" href="#">
             Help
           </a>
         </div>
@@ -241,14 +242,14 @@ export default function AuthPage() {
   return (
     <Suspense
       fallback={
-        <div className="bg-[#FAF9F7] dark:bg-dark-bg min-h-screen flex items-center justify-center transition-colors duration-200">
+        <div className="bg-transparent dark:bg-transparent min-h-screen flex items-center justify-center transition-colors duration-200">
           <div className="text-center">
-            <div className="w-12 h-12 rounded-full bg-[#a8c2b5]/20 flex items-center justify-center mx-auto mb-4">
-              <span className="material-symbols-outlined text-[#a8c2b5] animate-pulse">
+            <div className="w-12 h-12 rounded-full bg-sage/20 flex items-center justify-center mx-auto mb-4">
+              <span className="material-symbols-outlined text-sage-ink animate-pulse">
                 spa
               </span>
             </div>
-            <p className="text-[#757575] dark:text-dark-text-secondary text-sm">Loading...</p>
+            <p className="text-muted dark:text-dark-text-secondary text-sm">Loading...</p>
           </div>
         </div>
       }
