@@ -435,10 +435,22 @@ describe("Property-Based Tests: AI Response Tone and Content Standards", () => {
               "\\$&",
             );
 
+            const nameRegex = new RegExp(`\\b${escapedBabyName}\\b`, "g");
+
+            // Skip names that are also ordinary words in the response text
+            // (for example "in" or "it"), since those can't be told apart
+            // (the helper picks one of several templates at random, so sample
+            // it enough times to see every template)
+            const responseWithoutName = Array.from({ length: 60 }, () =>
+              generateCompliantResponse({ ...context, babyName: "Zephyrine" }),
+            )
+              .join(" ")
+              .toLowerCase();
+            fc.pre(!nameRegex.test(responseWithoutName));
+            nameRegex.lastIndex = 0;
+
             // Count occurrences of baby name as whole words
-            const nameOccurrences = (
-              content.match(new RegExp(`\\b${escapedBabyName}\\b`, "g")) || []
-            ).length;
+            const nameOccurrences = (content.match(nameRegex) || []).length;
 
             // Should appear at most once per response (sparingly)
             expect(nameOccurrences).toBeLessThanOrEqual(1);
