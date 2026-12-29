@@ -12,11 +12,15 @@ AI-powered reassurance app for first-time parents. We help you understand what's
 
 ## Tech Stack
 
-- **Frontend**: Next.js 14 with App Router, TypeScript, Tailwind CSS
-- **Backend**: Next.js API routes with server-side AI processing
-- **Database**: Supabase (PostgreSQL) with real-time subscriptions
-- **Authentication**: Supabase Auth with magic link email authentication
+- **Frontend**: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4
+- **Data fetching**: TanStack React Query
+- **Backend**: Next.js API routes; AI reassurance through OpenRouter
+- **Database**: Supabase (PostgreSQL) with Row Level Security
+- **Authentication**: Supabase Auth with magic link email and Google sign-in
+- **Rate limiting**: Upstash Redis, with an in-memory fallback
+- **Monitoring**: Sentry for errors, Pino for logs, Web Vitals
 - **Testing**: Jest with fast-check for property-based testing
+- **Linting**: ESLint 9 flat config (`eslint.config.mjs`)
 - **Deployment**: Vercel
 
 ## Getting Started
@@ -31,8 +35,8 @@ AI-powered reassurance app for first-time parents. We help you understand what's
 
 1. Clone the repository:
    ```bash
-   git clone <repository-url>
-   cd havenly-mvp
+   git clone https://github.com/HamudS/havenly.git
+   cd havenly
    ```
 
 2. Install dependencies:
@@ -45,14 +49,20 @@ AI-powered reassurance app for first-time parents. We help you understand what's
    cp .env.local.example .env.local
    ```
    
-   Fill in your Supabase credentials and other environment variables.
+   Fill in your Supabase credentials, your OpenRouter key and the app URL.
+   Upstash and Sentry are optional for local development.
 
-4. Run the development server:
+4. Set up the database. In the Supabase SQL editor (or with the Supabase CLI),
+   run the files in `supabase/migrations/` in order, then
+   `create-age-contexts-table.sql` for the age-based reassurance content.
+   `supabase/seed.sql` has sample data for development.
+
+5. Run the development server:
    ```bash
    npm run dev
    ```
 
-5. Open [http://localhost:3000](http://localhost:3000) in your browser.
+6. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ### Available Scripts
 
@@ -69,12 +79,22 @@ AI-powered reassurance app for first-time parents. We help you understand what's
 
 ```
 src/
-├── app/                 # Next.js App Router pages
+├── app/                 # Next.js App Router pages and API routes (app/api)
 ├── components/          # React components
-├── lib/                 # Utility functions and configurations
-├── types/               # TypeScript type definitions
-└── __tests__/           # Test files
+├── contexts/            # Auth and theme providers
+├── hooks/               # React Query and app hooks
+├── lib/                 # Utilities: database, security, validation, logging
+├── providers/           # React Query provider
+├── types/               # TypeScript types and Zod schemas
+└── __tests__/           # Unit, integration and property-based tests
+supabase/                # Migrations, RLS policies and seed data
+public/                  # PWA manifest, service worker and images
 ```
+
+## Continuous Integration
+
+GitHub Actions (`.github/workflows`) runs the type check, lint and all tests
+on every push and pull request to `main`.
 
 ## Design Philosophy
 
@@ -92,4 +112,4 @@ This is an MVP focused on core functionality. All changes must pass the quality 
 
 ## License
 
-MIT License - see LICENSE file for details.
+MIT License, as set in `package.json`.

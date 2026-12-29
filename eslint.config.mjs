@@ -36,7 +36,6 @@ const eslintConfig = defineConfig([
     "coverage/**",
     "public/sw.js",
     "next-env.d.ts",
-    "havenly-mvp/**",
   ]),
 ]);
 
