@@ -1,5 +1,10 @@
 import { createSupabaseClient } from './supabase'
+import { DEMO_MODE } from './demo/config'
+import { DEMO_USER, resetDemo } from './demo/api'
 import type { User, AuthChangeEvent, Session, AuthError } from '@supabase/supabase-js'
+
+// Every demo visitor is already signed in, as nobody in particular.
+const DEMO_SESSION = { user: DEMO_USER } as unknown as Session
 
 export interface AuthState {
   user: User | null
@@ -74,6 +79,12 @@ class AuthService {
    * Sign out the current user
    */
   async signOut(): Promise<AuthResult> {
+    if (DEMO_MODE) {
+      resetDemo()
+      window.location.assign('/')
+      return new Promise(() => {}) // the page is on its way out
+    }
+
     try {
       const supabase = createSupabaseClient()
       const { error } = await supabase.auth.signOut({ scope: 'local' })
@@ -94,6 +105,8 @@ class AuthService {
    * Get the current user
    */
   async getUser(): Promise<User | null> {
+    if (DEMO_MODE) return DEMO_SESSION.user
+
     try {
       const supabase = createSupabaseClient()
       const { data: { user }, error } = await supabase.auth.getUser()
@@ -116,6 +129,8 @@ class AuthService {
    * Get the current session
    */
   async getSession(): Promise<Session | null> {
+    if (DEMO_MODE) return DEMO_SESSION
+
     try {
       const supabase = createSupabaseClient()
       const { data: { session }, error } = await supabase.auth.getSession()
@@ -136,6 +151,8 @@ class AuthService {
    * Refresh the current session
    */
   async refreshSession(): Promise<Session | null> {
+    if (DEMO_MODE) return DEMO_SESSION
+
     try {
       const supabase = createSupabaseClient()
       const { data: { session }, error } = await supabase.auth.refreshSession()
@@ -156,6 +173,8 @@ class AuthService {
    * Listen for authentication state changes
    */
   onAuthStateChange(callback: (event: AuthChangeEvent, session: Session | null) => void) {
+    if (DEMO_MODE) return { data: { subscription: { unsubscribe() {} } } }
+
     const supabase = createSupabaseClient()
     return supabase.auth.onAuthStateChange(callback)
   }

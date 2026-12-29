@@ -1,6 +1,7 @@
 import { createServerClient, type CookieOptions } from '@supabase/ssr'
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
+import { DEMO_MODE } from '@/lib/demo/config'
 
 /**
  * Middleware for authentication and session management
@@ -10,6 +11,11 @@ import type { NextRequest } from 'next/server'
  * and could expose sensitive credentials. Use RLS-enabled client only.
  */
 export async function middleware(req: NextRequest) {
+  // The demo has no accounts, so there is no session to check
+  if (DEMO_MODE) {
+    return NextResponse.next()
+  }
+
   // Create response that we'll modify
   let response = NextResponse.next({
     request: { headers: req.headers },

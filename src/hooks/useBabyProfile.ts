@@ -24,7 +24,12 @@ export function useBabyProfile() {
         throw new Error("Failed to fetch baby profile");
       }
 
-      return response.json();
+      const data = await response.json();
+      // The API returns a database row (snake_case); the screens read birthDate.
+      return {
+        ...data,
+        baby: { ...data.baby, birthDate: data.baby.birthDate ?? data.baby.birth_date },
+      };
     },
     retry: false,
   });

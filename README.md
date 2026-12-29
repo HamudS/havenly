@@ -64,6 +64,16 @@ AI-powered reassurance app for first-time parents. We help you understand what's
 
 6. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
+### Demo mode
+
+Set `NEXT_PUBLIC_DEMO_MODE=true` to run Havenly without Supabase or an AI key.
+Visitors start with a sample baby and need no account. Their data stays in their
+browser, and answers come from `src/lib/demo/content.ts` instead of live AI.
+
+```bash
+NEXT_PUBLIC_DEMO_MODE=true npm run dev
+```
+
 ### Available Scripts
 
 - `npm run dev` - Start development server

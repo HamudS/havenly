@@ -3,10 +3,9 @@ import { createClient } from '@supabase/supabase-js'
 import { z } from 'zod'
 import { createErrorResponse } from '@/lib/error-handling'
 
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-)
+// Created per request, so the app can be built without Supabase keys (demo mode)
+const getSupabase = () =>
+  createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!)
 
 const magicLinkSchema = z.object({
   email: z.string().email('Please enter a valid email address')
@@ -17,7 +16,7 @@ export async function POST(request: NextRequest) {
     const body = await request.json()
     const { email } = magicLinkSchema.parse(body)
 
-    const { error } = await supabase.auth.signInWithOtp({
+    const { error } = await getSupabase().auth.signInWithOtp({
       email,
       options: {
         emailRedirectTo: `${process.env.NEXT_PUBLIC_APP_URL}/auth/callback`,

@@ -1,5 +1,6 @@
 import { createBrowserClient } from '@supabase/ssr'
 import type { Database } from '@/types/database.types'
+import { DEMO_MODE } from './demo/config'
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
@@ -25,7 +26,7 @@ export function createSupabaseClient() {
 }
 
 // Export singleton for convenience
-export const supabase = typeof window !== 'undefined' ? createSupabaseClient() : null!
+export const supabase = typeof window !== 'undefined' && !DEMO_MODE ? createSupabaseClient() : null!
 
 // Export type for use in components
 export type SupabaseClient = ReturnType<typeof createSupabaseClient>

@@ -3,8 +3,14 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/contexts/AuthContext";
+import { DemoDataPage } from "@/components/DemoDataPage";
+import { DEMO_MODE } from "@/lib/demo/config";
 
 export default function DataManagementPage() {
+  return DEMO_MODE ? <DemoDataPage /> : <AccountDataPage />;
+}
+
+function AccountDataPage() {
   const { user } = useAuth();
   const [isExporting, setIsExporting] = useState(false);
   const [exportSuccess, setExportSuccess] = useState(false);

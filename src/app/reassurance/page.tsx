@@ -7,6 +7,8 @@ import { useBabyProfile } from "@/hooks/useBabyProfile";
 import { ReassuranceDisclaimer } from "@/components/MedicalDisclaimer";
 
 interface ReassuranceResponse {
+  label?: string;
+  closing?: string;
   reassurance: string;
   explanation?: string;
   suggestion?: {
@@ -301,7 +303,7 @@ function ReassuranceContent() {
               favorite
             </span>
             <span className="text-white text-xs font-semibold tracking-[0.14em] uppercase">
-              All is well
+              {response?.label ?? "All is well"}
             </span>
           </div>
 
@@ -460,9 +462,7 @@ function ReassuranceContent() {
             </span>
           </div>
           <h2 className="text-[1.45rem] md:text-[1.7rem] font-semibold text-ink dark:text-dark-text-primary leading-tight max-w-md mx-auto">
-            Nothing here looks concerning.
-            <br />
-            You&apos;re doing a great job.
+            {response?.closing ?? "Nothing here looks concerning. You're doing a great job."}
           </h2>
         </section>
 

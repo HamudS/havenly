@@ -10,6 +10,8 @@ import { useErrorHandling } from '@/hooks/useErrorHandling'
 import { InstallBanner } from './InstallBanner'
 import { UpdateBanner } from './UpdateBanner'
 import { OfflineIndicator } from './OfflineIndicator'
+import { DemoBanner } from './DemoBanner'
+import { DEMO_MODE } from '@/lib/demo/config'
 import { usePerformance } from '@/hooks/usePerformance'
 
 interface AppWrapperProps {
@@ -85,10 +87,11 @@ function AppContent({ children }: AppWrapperProps) {
 
   return (
     <>
+      {DEMO_MODE && <DemoBanner />}
       <UpdateBanner />
       <ErrorDisplay error={error} position="top" />
       {children}
-      <InstallBanner />
+      {!DEMO_MODE && <InstallBanner />}
       <OfflineIndicator />
     </>
   )

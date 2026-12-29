@@ -8,6 +8,7 @@ import Link from "next/link";
 import { TouchButton } from "@/components/TouchButton";
 import { MobileInput } from "@/components/MobileInput";
 import { Navbar } from "@/components/Navbar";
+import { DEMO_MODE } from "@/lib/demo/config";
 
 interface BabyProfile {
   id: string;
@@ -126,7 +127,7 @@ function ProfileContent() {
             </div>
             <div className="flex-1">
               <p className="text-ink dark:text-dark-text-primary font-semibold break-all">{user?.email}</p>
-              <p className="text-muted dark:text-dark-text-secondary text-sm">Signed in with email</p>
+              <p className="text-muted dark:text-dark-text-secondary text-sm">{DEMO_MODE ? "No account needed" : "Signed in with email"}</p>
             </div>
           </div>
         </section>
